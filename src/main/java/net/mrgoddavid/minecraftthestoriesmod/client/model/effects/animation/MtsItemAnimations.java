@@ -1,5 +1,6 @@
-package net.mrgoddavid.minecraftthestoriesmod.client.model.effects;
+package net.mrgoddavid.minecraftthestoriesmod.client.model.effects.animation;
 
+import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsDaffiAnimator;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 

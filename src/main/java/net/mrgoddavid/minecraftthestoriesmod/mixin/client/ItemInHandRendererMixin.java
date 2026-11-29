@@ -9,7 +9,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsItemAnimations;
+import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.animation.MtsItemAnimations;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.CudgelItem;
 import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsDaffiAnimator;

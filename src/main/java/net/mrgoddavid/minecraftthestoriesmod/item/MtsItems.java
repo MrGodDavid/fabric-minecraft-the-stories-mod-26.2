@@ -15,10 +15,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.mrgoddavid.minecraftthestoriesmod.effect.MtsEffects;
 import net.mrgoddavid.minecraftthestoriesmod.fluid.MtsFluids;
 import net.mrgoddavid.minecraftthestoriesmod.food.MtsFoods;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.CudgelItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.CursedItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.HydratableItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.MtsBowItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.*;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.AnimationTestItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.StoryBookItem;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTypes;
@@ -302,7 +299,7 @@ public final class MtsItems {
 
     public static final Item STRONG_AMETHYST_LONG_KNIFE = registerItem("amethyst_long_knife", properties -> new Item(properties.sword(MtsItemToolMaterials.STRONG_AMETHYST, 3.5f, -2.2f)));
 
-    public static final Item STRONG_IRON_BIG_MACE = registerItem("strong_iron_big_mace", properties -> new CudgelItem(MtsItemToolMaterials.STRONG_IRON, 3.5F, -3.0F, 1.0F, properties));
+    public static final Item STRONG_IRON_BIG_MACE = registerItem("strong_iron_big_mace", properties -> new StrongIronBigMaceItem(MtsItemToolMaterials.STRONG_IRON, 3.5F, -3.0F, 1.0F, properties));
 
     // #################################################################################################################
     // #                                        SUPER CRAFTER INGREDIENTS                                              #

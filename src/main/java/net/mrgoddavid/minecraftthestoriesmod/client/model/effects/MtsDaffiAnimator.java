@@ -198,14 +198,14 @@ public final class MtsDaffiAnimator {
         validateParamsOrThrow(startFrame, endFrame);
         float rotationZ = MathUtils.linearInterpolation(attackTick, startFrame, endFrame, startDegrees, endDegrees);
         ModelPart targetPart = part.get(playerModel);
-        targetPart.zRot -= MathUtils.degreeToRadians(rotationZ);
+        targetPart.zRot += MathUtils.degreeToRadians(rotationZ);
     }
 
     public static void rotateHorizontallyZRight(PlayerModel playerModel, Part part, float attackTick, float startDegrees, float endDegrees, float startFrame, float endFrame) {
         validateParamsOrThrow(startFrame, endFrame);
         float rotationZ = MathUtils.linearInterpolation(attackTick, startFrame, endFrame, startDegrees, endDegrees);
         ModelPart targetPart = part.get(playerModel);
-        targetPart.zRot += MathUtils.degreeToRadians(rotationZ);
+        targetPart.zRot -= MathUtils.degreeToRadians(rotationZ);
     }
 
     public static void expandLeft(PlayerModel playerModel, Part part, float attackTick, float startScale, float endScale, float startFrame, float endFrame) {
@@ -519,7 +519,9 @@ public final class MtsDaffiAnimator {
         return part == Part.LEFT_SLEEVE
                 || part == Part.RIGHT_SLEEVE
                 || part == Part.LEFT_PANTS
-                || part == Part.RIGHT_PANTS;
+                || part == Part.RIGHT_PANTS
+                || part == Part.HAT
+                || part == Part.JACKET;
     }
 
     private static void applyVirtualHierarchy(

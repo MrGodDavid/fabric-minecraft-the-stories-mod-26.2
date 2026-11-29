@@ -1,15 +1,20 @@
 package net.mrgoddavid.minecraftthestoriesmod.mixin.client;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsDaffiAnimator;
-import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsPlayerAnimations;
+import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsPlayerAnimationHandlers;
+import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.animation.MtsPlayerAnimations;
+import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.DodgeRollAnimationManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.Optional;
 
 /**
  * @author Mr. GodDavid
@@ -22,10 +27,20 @@ public class PlayerModelMixin {
     private void mts$addPlayerAnimations(AvatarRenderState state, CallbackInfo ci) {
         PlayerModel playerModel = (PlayerModel) (Object) this;
 
+        float partialTick = MtsDaffiAnimator.getPartialTicks(state);
         if (DodgeRollAnimationManager.isRolling(state.id)) {
-            float partialTick = MtsDaffiAnimator.getPartialTicks(state);
             float animationFrame = DodgeRollAnimationManager.getProgress(state.id, partialTick);
             MtsPlayerAnimations.DODGE_ROLL.animate(playerModel, animationFrame);
         }
+
+        Optional.ofNullable(Minecraft.getInstance().player).ifPresent(localPlayer -> {
+            ItemStack mainHandItemStack = localPlayer.getMainHandItem();
+            if (mainHandItemStack.is(MtsItems.STRONG_IRON_BIG_MACE)) {
+                if (MtsPlayerAnimationHandlers.STRONG_IRON_BIG_MACE_SWING.hasAnimation(localPlayer)) {
+                    float progress = MtsPlayerAnimationHandlers.STRONG_IRON_BIG_MACE_SWING.getProgress(localPlayer,  partialTick);
+                    MtsPlayerAnimations.STRONG_IRON_BIG_MACE_SWING.animate(playerModel, progress);
+                }
+            }
+        });
     }
 }
