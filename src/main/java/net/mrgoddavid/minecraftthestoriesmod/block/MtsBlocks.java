@@ -25,6 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.crops.Blueberr
 import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.crops.StrawberryCropBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.ender_exalter.EnderExalterBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.enricher.EnricherBlock;
+import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.LemonTreeLeavesBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.ore_compressor.OreCompressorBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.squeezer.SqueezerBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.super_crafter.SuperCrafterBlock;
@@ -308,8 +309,7 @@ public class MtsBlocks {
             .sound(SoundType.WOOD)
             .ignitedByLava()));
 
-    public static final Block LEMON_TREE_LEAVES = registerBlock("lemon_tree_leaves", properties -> new TintedParticleLeavesBlock(0.01F, properties
-            .mapColor(MapColor.PLANT)
+    public static final Block LEMON_TREE_LEAVES = registerBlock("lemon_tree_leaves", properties -> new LemonTreeLeavesBlock(0.01F, properties
             .strength(0.2F)
             .randomTicks()
             .sound(SoundType.WET_GRASS)
@@ -318,8 +318,29 @@ public class MtsBlocks {
             .pushReaction(PushReaction.DESTROY)
             .isSuffocating(Blocks::never)
             .isRedstoneConductor(Blocks::never)
-            .isViewBlocking(Blocks::never))
-    );
+            .isViewBlocking(Blocks::never)));
+
+    public static final Block FLOWERING_LEMON_TREE_LEAVES = registerBlock("flowering_lemon_tree_leaves", properties -> new LemonTreeLeavesBlock(0.01F, properties
+            .strength(0.2F)
+            .randomTicks()
+            .sound(SoundType.WET_GRASS)
+            .noOcclusion()
+            .ignitedByLava()
+            .pushReaction(PushReaction.DESTROY)
+            .isSuffocating(Blocks::never)
+            .isRedstoneConductor(Blocks::never)
+            .isViewBlocking(Blocks::never)));
+
+    public static final Block MATURED_LEMON_TREE_LEAVES = registerBlock("matured_lemon_tree_leaves", properties -> new LemonTreeLeavesBlock(0.01F, properties
+            .strength(0.2F)
+            .randomTicks()
+            .sound(SoundType.WET_GRASS)
+            .noOcclusion()
+            .ignitedByLava()
+            .pushReaction(PushReaction.DESTROY)
+            .isSuffocating(Blocks::never)
+            .isRedstoneConductor(Blocks::never)
+            .isViewBlocking(Blocks::never)));
 
     public static final Block LEMON_TREE_PLANKS = registerBlock("lemon_tree_planks", properties -> new RotatedPillarBlock(properties
             .strength(2.0F)

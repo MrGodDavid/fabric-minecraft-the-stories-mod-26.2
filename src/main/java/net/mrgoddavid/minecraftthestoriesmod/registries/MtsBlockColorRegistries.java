@@ -23,27 +23,13 @@ import java.util.List;
 public final class MtsBlockColorRegistries {
 
     private static final MtsBlockColorRegisterer MTS_LEAVES_TINTED_LAYERS = new MtsBlockColorRegisterer()
-            .addBlock(new BlockTintedLayer(MtsBlocks.LEMON_TREE_LEAVES)
-                    .addTintLayer(0x819604))
+//            .addBlock(new BlockTintedLayer(MtsBlocks.LEMON_TREE_LEAVES)
+//                    .addTintLayer(0x819604))
             .addBlock(new BlockTintedLayer(MtsBlocks.ANCIENT_OAK_LEAVES)
                     .addTintLayer(0x2D6464));
 
     public static void register() {
         MtsLogger.info("Custom Block Colors");
-
-//        BlockColorRegistry.register(List.of(new BlockTintSource() {
-//
-//            @Override
-//            public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-//                return BiomeColors.getAverageFoliageColor(level, pos);
-//            }
-//
-//            @Override
-//            public int color(BlockState state) {
-//                return 0x819604;
-//            }
-//        }), MtsBlocks.LEMON_TREE_LEAVES);
-
         registerAll(MTS_LEAVES_TINTED_LAYERS);
     }
 

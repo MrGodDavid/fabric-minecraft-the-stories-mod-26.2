@@ -149,6 +149,8 @@ public class CreativeModeTabs {
 
                         output.accept(STRONG_IRON_BIG_MACE);
 
+                        output.accept(FRUIT_PICKER);
+
                         output.accept(EMERALD_HELMET);
                         output.accept(EMERALD_CHESTPLATE);
                         output.accept(EMERALD_LEGGINGS);
@@ -199,6 +201,7 @@ public class CreativeModeTabs {
                         output.accept(RAW_STRAWBERRY);
                         output.accept(BLUEBERRY);
                         output.accept(RAW_BLUEBERRY);
+                        output.accept(LEMON);
 
                         output.accept(STORY_BOOK);
 
@@ -260,6 +263,8 @@ public class CreativeModeTabs {
                         output.accept(STRIPPED_LEMON_TREE_LOG);
                         output.accept(LEMON_TREE_PLANKS);
                         output.accept(LEMON_TREE_LEAVES);
+                        output.accept(FLOWERING_LEMON_TREE_LEAVES);
+                        output.accept(MATURED_LEMON_TREE_LEAVES);
                         output.accept(LEMON_TREE_SAPLING);
 
                         output.accept(ANCIENT_OAK_WOOD);

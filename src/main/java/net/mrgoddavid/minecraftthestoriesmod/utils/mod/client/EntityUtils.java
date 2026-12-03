@@ -1,10 +1,8 @@
 package net.mrgoddavid.minecraftthestoriesmod.utils.mod.client;
 
-import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -33,7 +31,7 @@ public final class EntityUtils {
 
     private static final List<ResourceKey<Biome>> HARSH_BIOMES = ListsOperator.addition(Constants.BIOMES.DESERT_BIOMES, Constants.BIOMES.BADLAND_BIOMES);
 
-    public static boolean isInHarshEnvironment(ServerLevel level, BlockPos pos) {
+    public static boolean isFruitTreesInHarshEnvironment(ServerLevel level, BlockPos pos) {
         boolean notInOverworld = level.dimension() != Level.OVERWORLD;
         boolean inHarshEnvironment = inAnyOfForbiddenBiomes(level, HARSH_BIOMES, pos);
         return notInOverworld && inHarshEnvironment;

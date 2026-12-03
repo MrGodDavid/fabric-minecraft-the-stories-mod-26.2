@@ -1,11 +1,13 @@
 package net.mrgoddavid.minecraftthestoriesmod.utils.math;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 
 import java.awt.*;
+import java.util.List;
 
 /**
  * @author Mr. GodDavid
@@ -63,5 +65,9 @@ public final class MathUtils {
 
     public static float degreeToRadians(double degrees) {
         return (float) (degrees * Math.PI / 180.0F);
+    }
+
+    public static List<BlockPos> getSixDirections(BlockPos pos) {
+        return List.of(pos.above(), pos.below(), pos.east(), pos.north(), pos.south(), pos.west());
     }
 }

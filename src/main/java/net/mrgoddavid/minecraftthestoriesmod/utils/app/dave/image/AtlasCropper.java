@@ -15,30 +15,29 @@ import java.io.File;
  */
 public final class AtlasCropper {
 
-    private static final int WIDTH = 8;
-    private static final int HEIGHT = 8;
-
     static void crop(ImageCropperContext context) {
+        int width = context.getWidth();
+        int height = context.getHeight();
         try {
             File targetedFile = new File(context.getDirectory().toString().concat(context.getFileName()).concat("_atlas.png"));
             BufferedImage atlasImage = ImageIO.read(targetedFile);
             int atlasWidth = atlasImage.getWidth();
             int atlasHeight = atlasImage.getHeight();
-            if (atlasWidth > WIDTH) {
+            if (atlasWidth > width) {
                 throw new RuntimeException("Atlas image: " + targetedFile.getAbsolutePath() + " is too big! The width, "
-                        + atlasWidth + "exceeds the limit width: 8px!");
+                        + atlasWidth + "exceeds the limit width: " + width + "px!");
             }
-            if (atlasHeight < HEIGHT) {
+            if (atlasHeight < height) {
                 throw new RuntimeException("Atlas image: " + targetedFile.getAbsolutePath() + " is too small! The height, " +
-                        +atlasHeight + "does not exceed the minimum height: 8px!");
+                        +atlasHeight + "does not exceed the minimum height: " + height + "px!");
             }
 
-            int numOfImage = atlasHeight / HEIGHT;
+            int numOfImage = atlasHeight / height;
             final int x = 0;
             int y = 0;
             for (int i = 0; i < numOfImage; i++) {
-                BufferedImage croppedImage = atlasImage.getSubimage(x, y, WIDTH, HEIGHT);
-                BufferedImage paintedImage = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_ARGB);
+                BufferedImage croppedImage = atlasImage.getSubimage(x, y, width, height);
+                BufferedImage paintedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
                 Graphics2D g2d = paintedImage.createGraphics();
                 g2d.drawImage(croppedImage, 0, 0, null);
                 g2d.dispose();
@@ -46,7 +45,7 @@ public final class AtlasCropper {
                         .concat(context.getFileName()).concat("_")
                         .concat(String.valueOf(i).concat(".png")));
                 ImageIO.write(paintedImage, "png", paintedFile);
-                y += HEIGHT;
+                y += height;
             }
 
         } catch (Exception e) {

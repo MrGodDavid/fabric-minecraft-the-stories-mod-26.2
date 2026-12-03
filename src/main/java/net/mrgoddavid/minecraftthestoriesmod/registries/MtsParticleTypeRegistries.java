@@ -37,6 +37,8 @@ public final class MtsParticleTypeRegistries {
         ParticleProviderRegistry.getInstance().register(MtsParticleTypes.OAKIE_REGENERATION_PARTICLE, OakieRegenerationParticle.Provider::new);
         ParticleProviderRegistry.getInstance().register(MtsParticleTypes.LIGHT_OAKIE_INVISIBILITY_PARTICLE, LightOakieInvisibilityParticle.Provider::new);
         ParticleProviderRegistry.getInstance().register(MtsParticleTypes.SPRUCIA_ATTACK_SPEED_PARTICLE, SpruciaAttackSpeedParticle.Provider::new);
+
+        ParticleProviderRegistry.getInstance().register(MtsParticleTypes.LEMON_TREE_LEAF_PARTICLE, FruitTreeLeafParticle.LemonTreeLeafProvider::new);
     }
 
     private MtsParticleTypeRegistries() {

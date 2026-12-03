@@ -79,10 +79,36 @@ public final class MtsItems {
     // #                                              MTS CUSTOM FOOD                                                  #
     // #################################################################################################################
     public static final Item STRAWBERRY_SEEDS = registerItem("strawberry_seeds", properties -> new BlockItem(STRAWBERRY_CROP, properties.useBlockDescriptionPrefix()));
-    public static final Item STRAWBERRY = registerItem("strawberry", properties -> new HydratableItem(new DietaryWaterProperties.Builder().thirstRestoration(3).thirstExhaustion(-2).build(), properties.food(MtsFoods.STRAWBERRY, MtsFoods.STRAWBERRY_CONSUMABLE)));
-    public static final Item RAW_STRAWBERRY = registerItem("raw_strawberry", properties -> new HydratableItem(new DietaryWaterProperties.Builder().thirstRestoration(-2).thirstExhaustion(3).build(), properties.food(MtsFoods.RAW_STRAWBERRY, MtsFoods.RAW_STRAWBERRY_CONSUMABLE)));
-    public static final Item RAW_BLUEBERRY = registerItem("raw_blueberry", properties -> new HydratableItem(new DietaryWaterProperties.Builder().thirstRestoration(-2).thirstExhaustion(3).build(), properties.food(MtsFoods.RAW_BLUEBERRY, MtsFoods.RAW_BLUEBERRY_CONSUMABLE)));
-    public static final Item BLUEBERRY = registerItem("blueberry", properties -> new HydratableItem(new DietaryWaterProperties.Builder().thirstRestoration(2).thirstExhaustion(-2).build(), BLUEBERRY_BUSH, properties.useBlockDescriptionPrefix().food(MtsFoods.BLUEBERRY, MtsFoods.BLUEBERRY_CONSUMABLE)));
+    public static final Item STRAWBERRY = registerItem("strawberry", properties -> new HydratableItem(
+            new DietaryWaterProperties.Builder()
+                    .thirstRestoration(3)
+                    .thirstExhaustion(-2)
+                    .build(),
+            properties.food(MtsFoods.STRAWBERRY, MtsFoods.STRAWBERRY_CONSUMABLE)));
+    public static final Item RAW_STRAWBERRY = registerItem("raw_strawberry", properties -> new HydratableItem(
+            new DietaryWaterProperties.Builder()
+                    .thirstRestoration(-2)
+                    .thirstExhaustion(3)
+                    .build(),
+            properties.food(MtsFoods.RAW_STRAWBERRY, MtsFoods.RAW_STRAWBERRY_CONSUMABLE)));
+    public static final Item RAW_BLUEBERRY = registerItem("raw_blueberry", properties -> new HydratableItem(
+            new DietaryWaterProperties.Builder()
+                    .thirstRestoration(-2
+                    ).thirstExhaustion(3)
+                    .build(),
+            properties.food(MtsFoods.RAW_BLUEBERRY, MtsFoods.RAW_BLUEBERRY_CONSUMABLE)));
+    public static final Item BLUEBERRY = registerItem("blueberry", properties -> new HydratableItem(
+            new DietaryWaterProperties.Builder()
+                    .thirstRestoration(2)
+                    .thirstExhaustion(-2)
+                    .build(),
+            BLUEBERRY_BUSH, properties.useBlockDescriptionPrefix().food(MtsFoods.BLUEBERRY, MtsFoods.BLUEBERRY_CONSUMABLE)));
+    public static final Item LEMON = registerItem("lemon", properties -> new HydratableItem(
+            new DietaryWaterProperties.Builder()
+                    .thirstRestoration(1)
+                    .thirstExhaustion(-2)
+                    .build(),
+            properties.useBlockDescriptionPrefix().food(MtsFoods.LEMON, MtsFoods.LEMON_CONSUMABLE)));
 
     // #################################################################################################################
     // #                                                NATURAL ITEMS                                                  #
@@ -228,6 +254,11 @@ public final class MtsItems {
     public static final Item SPRUCE_BOW = registerItem("spruce_bow", properties -> new MtsBowItem(MtsItemToolMaterials.SPRUCE_BOW, properties, new MtsBowItem.Attribute.Builder().damage(1.5F).chargeDuration(8.0F).uncertainty(1.25F).build()));
 
     // #################################################################################################################
+    // #                                           CUSTOM WOODEN TOOLS                                                 #
+    // #################################################################################################################
+    public static final Item FRUIT_PICKER = registerItem("fruit_picker", FruitPickerItem::new);
+
+    // #################################################################################################################
     // #                                          CUSTOM WOODEN WEAPONS                                                #
     // #################################################################################################################
     public static final Item ACACIA_AXE = registerItem("acacia_axe", properties -> new AxeItem(MtsItemToolMaterials.ACACIA, 6.0F, -3.2F, properties));
@@ -321,7 +352,7 @@ public final class MtsItems {
     public static final Item DENSE_OAKIE_SPAWN_EGG = registerItem("dense_oakie_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.DENSE_OAKIE).rarity(Rarity.EPIC)));
     public static final Item JUNMI_SPAWN_EGG = registerItem("junmi_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.JUNMI).rarity(Rarity.EPIC)));
     public static final Item MANGROLINO_SPAWN_EGG = registerItem("mangrolino_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.MANGROLINO).rarity(Rarity.EPIC)));
-    public static final Item OAKIE_SPAWN_EGG = registerItem("oakie_spawn_egg", properties ->  new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.OAKIE).rarity(Rarity.EPIC)));
+    public static final Item OAKIE_SPAWN_EGG = registerItem("oakie_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.OAKIE).rarity(Rarity.EPIC)));
     public static final Item OAKIE_HEALING_BALL_SPAWN_EGG = registerItem("oakie_healing_ball_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.OAKIE_HEALING_BALL).rarity(Rarity.EPIC)));
     public static final Item LIGHT_OAKIE_SPAWN_EGG = registerItem("light_oakie_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.LIGHT_OAKIE).rarity(Rarity.EPIC)));
     public static final Item SPRUCIA_SPAWN_EGG = registerItem("sprucia_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.SPRUCIA).rarity(Rarity.EPIC)));
@@ -551,6 +582,7 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(STRONG_AMETHYST_HOE);
             fabricCreativeModeTabOutput.accept(STRONG_AMETHYST_PICKAXE);
             fabricCreativeModeTabOutput.accept(STRONG_AMETHYST_SHOVEL);
+            fabricCreativeModeTabOutput.accept(FRUIT_PICKER);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(fabricCreativeModeTabOutput -> {
@@ -613,6 +645,7 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(RAW_STRAWBERRY);
             fabricCreativeModeTabOutput.accept(BLUEBERRY);
             fabricCreativeModeTabOutput.accept(RAW_BLUEBERRY);
+            fabricCreativeModeTabOutput.accept(LEMON);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(fabricCreativeModeTabOutput -> {

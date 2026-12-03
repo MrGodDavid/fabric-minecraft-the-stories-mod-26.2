@@ -21,7 +21,7 @@ ed118e85a4650a026259eb54509b8a5ef32121a3 assets/minecraft-the-stories-mod/blocks
 c0ffc9fa4a5ffd2446abbeaf19f54451e191b72e assets/minecraft-the-stories-mod/blockstates/end_amethyst_ore.json
 eff5b0da6bd0ebdd61ec4a309e3d1bf60022b020 assets/minecraft-the-stories-mod/blockstates/ender_exalter.json
 1ed0af23fbfcc4340be0c8f9c56cb254d2ab1325 assets/minecraft-the-stories-mod/blockstates/enricher_default.json
-6d7097844107652fdda44f51b10b5cfc67b7d81b assets/minecraft-the-stories-mod/blockstates/lemon_tree_leaves.json
+ea13fcbf668bcd071fff110fadb86c1f76bd451d assets/minecraft-the-stories-mod/blockstates/lemon_tree_leaves.json
 f4157673b5d4676ad3ea437631745fc03760bcf9 assets/minecraft-the-stories-mod/blockstates/lemon_tree_log.json
 2d42177d3a6b600638056608dc3c9da7ef6da1ba assets/minecraft-the-stories-mod/blockstates/lemon_tree_planks.json
 1315b1c8eba7f412cdd3f7c1810e8907083f5a7f assets/minecraft-the-stories-mod/blockstates/lemon_tree_sapling.json
@@ -143,6 +143,7 @@ ba5df2339021623385361dda678bc2e129ff6779 assets/minecraft-the-stories-mod/items/
 1fd81cce3cf70b7f0025af8dcf510b605d3056f9 assets/minecraft-the-stories-mod/items/epic_upgrade_scroll_stage_one.json
 69640f5651b05161debab7c462a1e690948fdd38 assets/minecraft-the-stories-mod/items/epic_upgrade_scroll_stage_three.json
 f9a91bb7f833c627531ff958e7a7fd3048fe51ff assets/minecraft-the-stories-mod/items/epic_upgrade_scroll_stage_two.json
+2bd0b71ace178d43d09f681eeb73f15eb5291043 assets/minecraft-the-stories-mod/items/fruit_picker.json
 9016cc6239528163d23457c95ba3699b39d93552 assets/minecraft-the-stories-mod/items/hammer_of_crafter.json
 0748aeed9d7a6aa4f98527cf01479f95cdf59792 assets/minecraft-the-stories-mod/items/iron_long_knife.json
 b62ff294a05bdb6984308f86aba0fdbbd1af35c7 assets/minecraft-the-stories-mod/items/jungle_axe.json
@@ -160,7 +161,8 @@ bbf3d239ab6e7b6ae6425d09b5032d325931e67b assets/minecraft-the-stories-mod/items/
 d0aa118378520b5fa0ece776bf639fe4d8fe82f8 assets/minecraft-the-stories-mod/items/legendary_upgrade_scroll_stage_one.json
 b6d46deccfeed4edd61d342b27373126a24c521f assets/minecraft-the-stories-mod/items/legendary_upgrade_scroll_stage_three.json
 653dbbab709a9236483344af19467b829db61020 assets/minecraft-the-stories-mod/items/legendary_upgrade_scroll_stage_two.json
-4df69a4f6b766d199cfda888f32e495861ac49b2 assets/minecraft-the-stories-mod/items/lemon_tree_leaves.json
+88b50ec7a09c7d8e1cf17cca39fddbc7a0a9b494 assets/minecraft-the-stories-mod/items/lemon.json
+21a80f0cff401e4b447fcd1d563f50ad672ce03b assets/minecraft-the-stories-mod/items/lemon_tree_leaves.json
 ff957ed358913332c700acec316c7b1ad77eb0dc assets/minecraft-the-stories-mod/items/lemon_tree_log.json
 06ac827b22a0278832315110c397e072ca4ea5b3 assets/minecraft-the-stories-mod/items/lemon_tree_planks.json
 72158091d4c08a782d3c65f1766aa967cccecc5b assets/minecraft-the-stories-mod/items/lemon_tree_sapling.json
@@ -331,11 +333,13 @@ da2e7f4574554694abfa16eaf12bb89c47fc6cc9 assets/minecraft-the-stories-mod/models
 fa2f445011337707bc00c56cd0b30bb721953498 assets/minecraft-the-stories-mod/models/block/dense_oaklin_grass_block_snow.json
 64306586fdef1f90a1f4439ab6d6728c16d5d2ea assets/minecraft-the-stories-mod/models/block/dense_oaklin_mycelium.json
 de701846bc8c1bd541047f9a296b48903beb5e2f assets/minecraft-the-stories-mod/models/block/end_amethyst_ore.json
+a4311ee67e9ce5128d081bf147dc2652a020a18d assets/minecraft-the-stories-mod/models/block/flowering_lemon_tree_leaves.json
 52824523086327c465cffc0db1a6ba4c6c94e9c8 assets/minecraft-the-stories-mod/models/block/lemon_tree_leaves.json
 459d3bb9196877dff2bd8d1f81690cd482c0fb53 assets/minecraft-the-stories-mod/models/block/lemon_tree_log.json
 f792d8cf8eec6ca75bd1ce87b153e71aa54e479d assets/minecraft-the-stories-mod/models/block/lemon_tree_planks.json
 3b0a42e88ae044d892335309033601a995450ec5 assets/minecraft-the-stories-mod/models/block/lemon_tree_sapling.json
 abdf3169f16c945695bb05181ac1e9ca6d73cb74 assets/minecraft-the-stories-mod/models/block/lemon_tree_wood.json
+e2372e293cd600ec623622abd1ec73b19e0859e4 assets/minecraft-the-stories-mod/models/block/matured_lemon_tree_leaves.json
 c8915bde60d33ccb3aee9a041d71fe4050a99eb0 assets/minecraft-the-stories-mod/models/block/nether_ruby_ore.json
 24d18ca1bbd0a7c9bd1f233fd7effdb665fbfd63 assets/minecraft-the-stories-mod/models/block/potted_ancient_oak_sapling.json
 f547cf0dc2d6a2b9bee3b81c050e8b3a94e4b9b0 assets/minecraft-the-stories-mod/models/block/potted_lemon-tree_sapling.json
@@ -500,6 +504,7 @@ b92867d0cb4c32ceeb570bae926c6a2bcb9363e7 assets/minecraft-the-stories-mod/models
 bdebeebb38e016a264fde8c47fb6ff2e0e70af46 assets/minecraft-the-stories-mod/models/item/epic_upgrade_scroll_stage_one.json
 81b59fa5ca373e4e13501f385f2d3e698d1eaee6 assets/minecraft-the-stories-mod/models/item/epic_upgrade_scroll_stage_three.json
 9d463778bc4731a731372c0881072cab50efb227 assets/minecraft-the-stories-mod/models/item/epic_upgrade_scroll_stage_two.json
+1690b858f1f4a6e94707ca4c0716376f81740718 assets/minecraft-the-stories-mod/models/item/fruit_picker.json
 824d678c891ee48aef2b1341e916a65e1878bcd3 assets/minecraft-the-stories-mod/models/item/jungle_axe.json
 f779cd75f2a85f5c9891fabfc0a6a84d30211d3a assets/minecraft-the-stories-mod/models/item/jungle_bow.json
 756a715c53f527a76867a3592afba54d67e79d0b assets/minecraft-the-stories-mod/models/item/jungle_bow_pulling_0.json
@@ -518,6 +523,7 @@ faaa854d930ce814af404b81e887ade971f96f6c assets/minecraft-the-stories-mod/models
 e3d89c61e30f93da80472740328852be72f00d1e assets/minecraft-the-stories-mod/models/item/legendary_upgrade_scroll_stage_one.json
 ff4b7b790be5c695508e5c12544078c311bd3b1d assets/minecraft-the-stories-mod/models/item/legendary_upgrade_scroll_stage_three.json
 73f6532bf45a61cfe2c3d0403737c61e31f0bd76 assets/minecraft-the-stories-mod/models/item/legendary_upgrade_scroll_stage_two.json
+28bae0f1e53da4fccb584c1fa221ba293fa01716 assets/minecraft-the-stories-mod/models/item/lemon.json
 e20f5c9714bc08d44df85ca5f2eb2f445625fd91 assets/minecraft-the-stories-mod/models/item/lemon_tree_sapling.json
 c9083df7ee699244c3a4cf1dee855f2cb614627c assets/minecraft-the-stories-mod/models/item/light_oakie_spawn_egg.json
 0510c818acc56d0cbad9dec4620c59869056d8c0 assets/minecraft-the-stories-mod/models/item/mangrolino_spawn_egg.json

@@ -3,6 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.datagen;
 import com.mojang.math.Quadrant;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.color.item.Constant;
 import net.minecraft.client.color.item.GrassColorSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -21,9 +22,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.FruitTreeLeavesBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.crops.BlueberryBushBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.crops.StrawberryCropBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.enricher.EnricherBlock;
+import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.LemonTreeLeavesBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.ore_compressor.OreCompressorBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.squeezer.SqueezerBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.super_crafter.SuperCrafterBlock;
@@ -97,7 +100,10 @@ public class MtsModelProvider extends FabricModelProvider {
         blockModelGenerators.woodProvider(LEMON_TREE_LOG).log(LEMON_TREE_LOG);
         blockModelGenerators.woodProvider(STRIPPED_LEMON_TREE_LOG).log(STRIPPED_LEMON_TREE_LOG);
         blockModelGenerators.family(LEMON_TREE_PLANKS);
-        blockModelGenerators.createTintedLeaves(LEMON_TREE_LEAVES, TexturedModel.LEAVES, 0x819604);
+//        blockModelGenerators.createTintedLeaves(LEMON_TREE_LEAVES, TexturedModel.LEAVES, 0x819604);
+//        blockModelGenerators.createTintedLeaves(FLOWERING_LEMON_TREE_LEAVES, TexturedModel.LEAVES, 0x819604);
+//        blockModelGenerators.createTintedLeaves(MATURED_LEMON_TREE_LEAVES, TexturedModel.LEAVES, 0x819604);
+        this.generateFruitTreeLeavesModels(LEMON_TREE_LEAVES, blockModelGenerators);
         blockModelGenerators.createPlantWithDefaultItem(LEMON_TREE_SAPLING, POTTED_LEMON_TREE_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
         // ANCIENT OAK
         blockModelGenerators.createAxisAlignedPillarBlock(ANCIENT_OAK_WOOD, TexturedModel.CUBE);
@@ -127,6 +133,39 @@ public class MtsModelProvider extends FabricModelProvider {
 
         blockModelGenerators.createCropBlock(STRAWBERRY_CROP, StrawberryCropBlock.AGE, 0, 1, 2, 3, 4, 5);
         blockModelGenerators.createCrossBlock(BLUEBERRY_BUSH, BlockModelGenerators.PlantType.NOT_TINTED, BlueberryBushBlock.AGE, 0, 1, 2, 3);
+    }
+
+    public void generateFruitTreeLeavesModels(Block leaves, BlockModelGenerators blockModelGenerators) {
+        if (!(leaves instanceof FruitTreeLeavesBlock)) {
+            MtsLogger.warn("Bad usage of generateFruitTreeLeavesModels() since the input block is not an instance " +
+                    "of FruitTreeLeavesBlock class!");
+            return;
+        }
+
+        if (leaves instanceof LemonTreeLeavesBlock lemonTreeLeaves) {
+            Identifier normalModel = this.createFruitTreeLeavesModel(blockModelGenerators, lemonTreeLeaves, LemonTreeLeavesBlock.TYPE.NORMAL);
+            Identifier floweringModel = this.createFruitTreeLeavesModel(blockModelGenerators, lemonTreeLeaves, LemonTreeLeavesBlock.TYPE.FLOWERING);
+            Identifier maturedModel = this.createFruitTreeLeavesModel(blockModelGenerators, lemonTreeLeaves, LemonTreeLeavesBlock.TYPE.MATURED);
+            blockModelGenerators.blockStateOutput.accept(
+                    MultiVariantGenerator.dispatch(lemonTreeLeaves)
+                            .with(PropertyDispatch.initial(LemonTreeLeavesBlock.AGE)
+                                    .select(0, BlockModelGenerators.plainVariant(normalModel))
+                                    .select(1, BlockModelGenerators.plainVariant(normalModel))
+                                    .select(2, BlockModelGenerators.plainVariant(normalModel))
+                                    .select(3, BlockModelGenerators.plainVariant(floweringModel))
+                                    .select(4, BlockModelGenerators.plainVariant(floweringModel))
+                                    .select(5, BlockModelGenerators.plainVariant(maturedModel))
+                            )
+            );
+            blockModelGenerators.registerSimpleTintedItemModel(lemonTreeLeaves, normalModel, new Constant(0xFFFFFF));
+        }
+    }
+
+    private <L extends FruitTreeLeavesBlock> Identifier createFruitTreeLeavesModel(BlockModelGenerators blockModelGenerators, L block, L.TYPE type) {
+        String name = type.path(block.getFruitTreeName());
+        Identifier modId = Constants.modId(name);
+        TextureMapping textures = TextureMapping.singleSlot(TextureSlot.ALL, new Material(modId));
+        return ModelTemplates.LEAVES.create(modId, textures, blockModelGenerators.modelOutput);
     }
 
     public void createSnowyMyceliumVariation(BlockModelGenerators blockModelGenerators, Block mtsGrassBlock, Block mtsMyceliumBlock, Block bottomTextureMappingBlock) {
@@ -361,6 +400,7 @@ public class MtsModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(STRAWBERRY, flatItemTemplate);
         itemModelGenerators.generateFlatItem(RAW_STRAWBERRY, flatItemTemplate);
         itemModelGenerators.generateFlatItem(RAW_BLUEBERRY, flatItemTemplate);
+        itemModelGenerators.generateFlatItem(LEMON, flatItemTemplate);
 
         itemModelGenerators.generateFlatItem(STORY_BOOK, flatItemTemplate);
 
@@ -375,6 +415,8 @@ public class MtsModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(OAKIE_HEALING_BALL_SPAWN_EGG, flatItemTemplate);
         itemModelGenerators.generateFlatItem(LIGHT_OAKIE_SPAWN_EGG, flatItemTemplate);
         itemModelGenerators.generateFlatItem(SPRUCIA_SPAWN_EGG, flatItemTemplate);
+
+        itemModelGenerators.generateFlatItem(FRUIT_PICKER, flatItemTemplate);
     }
 
     public void generateMtsBow(final ItemModelGenerators itemModelGenerators, final Item mtsBowItem) {

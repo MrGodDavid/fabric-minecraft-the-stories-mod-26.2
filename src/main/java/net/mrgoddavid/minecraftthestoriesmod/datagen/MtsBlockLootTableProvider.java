@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -21,12 +22,15 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesMod;
+import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.LemonTreeLeavesBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.crops.BlueberryBushBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.nature.crops.StrawberryCropBlock;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsNonnullElementSetLists;
+import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 
 import static net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks.*;
 import static net.mrgoddavid.minecraftthestoriesmod.item.MtsItems.*;
@@ -79,9 +83,9 @@ public class MtsBlockLootTableProvider extends FabricBlockLootSubProvider {
         this.dropSelf(STRIPPED_LEMON_TREE_WOOD);
         this.dropSelf(STRIPPED_LEMON_TREE_LOG);
         this.dropSelf(LEMON_TREE_PLANKS);
-        this.add(LEMON_TREE_LEAVES, block -> createLeavesDrops(block, LEMON_TREE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(LEMON_TREE_LEAVES, this.createLemonLeavesLootDropRules(enchantments));
         this.dropSelf(LEMON_TREE_SAPLING);
-        this.add(POTTED_LEMON_TREE_SAPLING, block -> createPotFlowerItemTable(POTTED_LEMON_TREE_SAPLING));
+        this.add(POTTED_LEMON_TREE_SAPLING, _ -> createPotFlowerItemTable(POTTED_LEMON_TREE_SAPLING));
 
         this.dropSelf(STRONG_AMETHYST_FENCE);
         this.dropSelf(STRONG_AMETHYST_FENCE_GATE);
@@ -108,7 +112,33 @@ public class MtsBlockLootTableProvider extends FabricBlockLootSubProvider {
         this.createCropDrops(BLUEBERRY_BUSH, this.defineBlueberryBushDropsRules(), enchantments);
     }
 
-    private MtsNonnullElementSetLists.NonnullQuartetList<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> defineStrawberryDropsRules() {
+    private @NonNull Function<Block, LootTable.Builder> createLemonLeavesLootDropRules(HolderLookup.RegistryLookup<Enchantment> enchantments) {
+        return block -> {
+            LootTable.Builder builder = this.createLeavesDrops(block, LEMON_TREE_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES);
+            var element = this.defineLemonTreeLeafDropRules();
+            builder.withPool(LootPool.lootPool()
+                    .when(element.first())
+                    .add(LootItem.lootTableItem(element.second()))
+                    .apply(SetItemCountFunction.setCount(element.third()))
+                    .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(element.fourth()))));
+            return builder;
+        };
+    }
+
+    private MtsElementSets.Quartet<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> defineLemonTreeLeafDropRules() {
+        LootItemCondition.Builder maturedLemonDropsCriteria =
+                LootItemBlockStatePropertyCondition.hasBlockStateProperties(LEMON_TREE_LEAVES)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(LemonTreeLeavesBlock.GROWTH_STATE, LemonTreeLeavesBlock.TYPE.MATURED));
+
+        return new MtsElementSets.Quartet<>(
+                maturedLemonDropsCriteria,
+                LEMON,
+                UniformGenerator.between(1.0F, 2.0F),
+                Enchantments.FORTUNE
+        );
+    }
+
+    private MtsNonnullElementSetLists.NonnullQuartetList<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> defineStrawberryDropsRules() {
         LootItemCondition.Builder rawStrawberryDropsCriteria =
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(STRAWBERRY_CROP)
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(StrawberryCropBlock.AGE, StrawberryCropBlock.RAW_STRAWBERRY_AGE));
@@ -119,19 +149,19 @@ public class MtsBlockLootTableProvider extends FabricBlockLootSubProvider {
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(STRAWBERRY_CROP)
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(StrawberryCropBlock.AGE, StrawberryCropBlock.MAX_AGE));
 
-        MtsElementSets.Quartet<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> rawStrawberryDropsCondition = new MtsElementSets.Quartet<>(
+        MtsElementSets.Quartet<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> rawStrawberryDropsCondition = new MtsElementSets.Quartet<>(
                 rawStrawberryDropsCriteria,
                 RAW_STRAWBERRY,
                 UniformGenerator.between(1.0F, 2.0F),
                 Enchantments.FORTUNE
         );
-        MtsElementSets.Quartet<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> strawberryDropsCondition = new MtsElementSets.Quartet<>(
+        MtsElementSets.Quartet<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> strawberryDropsCondition = new MtsElementSets.Quartet<>(
                 strawberryDropsCriteria,
                 STRAWBERRY,
                 UniformGenerator.between(1.0F, 3.0F),
                 Enchantments.FORTUNE
         );
-        MtsElementSets.Quartet<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> strawberrySeedsDropsCondition = new MtsElementSets.Quartet<>(
+        MtsElementSets.Quartet<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> strawberrySeedsDropsCondition = new MtsElementSets.Quartet<>(
                 strawberrySeedsDropsCriteria,
                 STRAWBERRY_SEEDS,
                 UniformGenerator.between(1.0F, 3.0F),
@@ -141,15 +171,15 @@ public class MtsBlockLootTableProvider extends FabricBlockLootSubProvider {
         return MtsNonnullElementSetLists.NonnullQuartetList.of(rawStrawberryDropsCondition, strawberryDropsCondition, strawberrySeedsDropsCondition);
     }
 
-    private MtsNonnullElementSetLists.NonnullQuartetList<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> defineBlueberryBushDropsRules() {
-        MtsElementSets.Quartet<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> harvestBlueberryCondition = new MtsElementSets.Quartet<>(
+    private MtsNonnullElementSetLists.NonnullQuartetList<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> defineBlueberryBushDropsRules() {
+        MtsElementSets.Quartet<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> harvestBlueberryCondition = new MtsElementSets.Quartet<>(
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(BLUEBERRY_BUSH)
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlueberryBushBlock.AGE, BlueberryBushBlock.MAX_AGE)),
                 BLUEBERRY,
                 UniformGenerator.between(2.0F, 3.0F),
                 Enchantments.FORTUNE
         );
-        MtsElementSets.Quartet<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> harvestRawBlueberryCondition = new MtsElementSets.Quartet<>(
+        MtsElementSets.Quartet<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> harvestRawBlueberryCondition = new MtsElementSets.Quartet<>(
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(BLUEBERRY_BUSH)
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BlueberryBushBlock.AGE, BlueberryBushBlock.AGE_NOT_FULLY_GROWN)),
                 RAW_BLUEBERRY,
@@ -159,9 +189,13 @@ public class MtsBlockLootTableProvider extends FabricBlockLootSubProvider {
         return MtsNonnullElementSetLists.NonnullQuartetList.of(harvestBlueberryCondition, harvestRawBlueberryCondition);
     }
 
-    private void createCropDrops(Block cropBlock, MtsNonnullElementSetLists.NonnullQuartetList<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> drops, HolderLookup.RegistryLookup<Enchantment> enchantments) {
+    private void createCropDrops(
+            Block cropBlock,
+            MtsNonnullElementSetLists.NonnullQuartetList<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> drops,
+            HolderLookup.RegistryLookup<Enchantment> enchantments
+    ) {
         LootTable.Builder cropDropsBuilder = LootTable.lootTable();
-        for (MtsElementSets.Quartet<LootItemCondition.Builder, Item, NumberProvider, ResourceKey<Enchantment>> element : drops) {
+        for (MtsElementSets.Quartet<LootItemCondition.Builder, ItemLike, NumberProvider, ResourceKey<Enchantment>> element : drops) {
             cropDropsBuilder.withPool(LootPool.lootPool()
                     .when(element.first())
                     .add(LootItem.lootTableItem(element.second()))
@@ -171,7 +205,10 @@ public class MtsBlockLootTableProvider extends FabricBlockLootSubProvider {
         this.add(cropBlock, cropDropsBuilder);
     }
 
-    private void createCropDrops(Block cropBlock, MtsNonnullElementSetLists.NonnullPairList<LootItemCondition.Builder, Item> lootCropDropsRules) {
+    private void createCropDrops(
+            Block cropBlock,
+            MtsNonnullElementSetLists.NonnullPairList<LootItemCondition.Builder, Item> lootCropDropsRules
+    ) {
         LootTable.Builder cropDropsBuilder = LootTable.lootTable();
         for (MtsElementSets.Pair<LootItemCondition.Builder, Item> pair : lootCropDropsRules) {
             cropDropsBuilder.withPool(LootPool.lootPool()
@@ -181,7 +218,12 @@ public class MtsBlockLootTableProvider extends FabricBlockLootSubProvider {
         this.add(cropBlock, cropDropsBuilder);
     }
 
-    public LootTable.Builder createMultipleOreDrops(final Block block, Item item, float minDrops, float maxDrops) {
+    public LootTable.Builder createMultipleOreDrops(
+            final Block block,
+            Item item,
+            float minDrops,
+            float maxDrops
+    ) {
         HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(
                         block, LootItem.lootTableItem(item)

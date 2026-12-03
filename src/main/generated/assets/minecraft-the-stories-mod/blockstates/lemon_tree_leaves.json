@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
+    "age=0": {
       "model": "minecraft-the-stories-mod:block/lemon_tree_leaves"
+    },
+    "age=1": {
+      "model": "minecraft-the-stories-mod:block/lemon_tree_leaves"
+    },
+    "age=2": {
+      "model": "minecraft-the-stories-mod:block/lemon_tree_leaves"
+    },
+    "age=3": {
+      "model": "minecraft-the-stories-mod:block/flowering_lemon_tree_leaves"
+    },
+    "age=4": {
+      "model": "minecraft-the-stories-mod:block/flowering_lemon_tree_leaves"
+    },
+    "age=5": {
+      "model": "minecraft-the-stories-mod:block/matured_lemon_tree_leaves"
     }
   }
 }

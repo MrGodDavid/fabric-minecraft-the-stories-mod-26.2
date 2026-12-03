@@ -19,7 +19,9 @@
       "state": {
         "Name": "minecraft-the-stories-mod:lemon_tree_leaves",
         "Properties": {
+          "age": "0",
           "distance": "7",
+          "lemon_leaf_growth_state": "_leaves",
           "persistent": "false",
           "waterlogged": "false"
         }

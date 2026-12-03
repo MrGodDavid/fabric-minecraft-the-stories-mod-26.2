@@ -10,6 +10,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
  * @author Mr. GodDavid
  * @since 8/30/2026
  */
+@SuppressWarnings("SpellCheckingInspection")
 public final class MtsParticleTypes {
 
     public static final SimpleParticleType ENRICHER_WASTE_PARTICLE = FabricParticleTypes.simple();
@@ -30,6 +31,8 @@ public final class MtsParticleTypes {
     public static final SimpleParticleType OAKIE_REGENERATION_PARTICLE = FabricParticleTypes.simple();
     public static final SimpleParticleType LIGHT_OAKIE_INVISIBILITY_PARTICLE = FabricParticleTypes.simple();
     public static final SimpleParticleType SPRUCIA_ATTACK_SPEED_PARTICLE = FabricParticleTypes.simple();
+
+    public static final SimpleParticleType LEMON_TREE_LEAF_PARTICLE =  FabricParticleTypes.simple();
 
     public static void register() {
         MtsLogger.info("Particle Types");

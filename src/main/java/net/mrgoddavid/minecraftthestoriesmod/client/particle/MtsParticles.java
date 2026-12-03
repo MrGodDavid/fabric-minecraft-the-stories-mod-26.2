@@ -37,6 +37,8 @@ public final class MtsParticles {
         registerParticle("oakie_regeneration_particle", MtsParticleTypes.OAKIE_REGENERATION_PARTICLE);
         registerParticle("light_oakie_invisibility_particle", MtsParticleTypes.LIGHT_OAKIE_INVISIBILITY_PARTICLE);
         registerParticle("sprucia_attack_speed_particle", MtsParticleTypes.SPRUCIA_ATTACK_SPEED_PARTICLE);
+
+        registerParticle("lemon_tree_leaf_particle", MtsParticleTypes.LEMON_TREE_LEAF_PARTICLE);
     }
 
     private static <T extends ParticleType<SimpleParticleType>> void registerParticle(final String name, final T particle) {
