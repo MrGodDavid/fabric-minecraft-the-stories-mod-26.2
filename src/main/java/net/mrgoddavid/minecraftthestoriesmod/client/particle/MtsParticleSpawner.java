@@ -95,7 +95,7 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double size,
             final int density,
-            final ParticleSpawnMode mode,
+            final ParticleSpawnRules.EQUILIBRIUM_TRIANGLE_FILL_RULES rules,
             final boolean randomness
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
@@ -104,7 +104,7 @@ public final class MtsParticleSpawner {
         float minimumDistance = halfBoundingBoxWidth * halfBoundingBoxWidth * 1.5f;
 
         if (effectTimer.pass(() -> true)) {
-            switch (mode) {
+            switch (rules) {
                 case FILL_EQUILIBRIUM_TRIANGLE_VERTEX ->
                         doFillPatternedEquilibriumTriangle(mc, pulse, particleType, renderState, yOffset, size, randomness, minimumDistance, step);
                 case FILL_EQUILIBRIUM_TRIANGLE_CONTINUOUS ->
@@ -159,7 +159,7 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double radius,
             final int density,
-            final ParticleSpawnMode mode,
+            final ParticleSpawnRules.CIRCLE_FILL_RULES mode,
             final boolean randomness
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
@@ -236,10 +236,10 @@ public final class MtsParticleSpawner {
      * @param size         how large the pattern of the particle is.
      * @param times        the number of particles IN BETWEEN the two vertices.
      * @param vertexRule   the rule in which defines the coordinates of each vertex in the spawning pattern.
-     * @param mode         spawning mode.
+     * @param rules        spawning mode.
      * @param randomness   a boolean variable that controls whether the particle should have a bit of randomness while
      *                     spawning.
-     * @apiNote If you are using the {@link ParticleSpawnMode#TRIANGLE_VERTEX} mode, fills
+     * @apiNote If you are using the {@link ParticleSpawnRules.TRIANGLE_SPAWN_RULES#TRIANGLE_VERTEX} mode, fills
      * {@link Constants.Universal#DOUBLE_PLACEHOLDER} to the parameter "size" and
      * {@link Constants.Universal#INTEGER_PLACEHOLDER} to the parameter "times" since we don't need these two
      * parameters.
@@ -256,15 +256,15 @@ public final class MtsParticleSpawner {
             final double size,
             final int times,
             final VertexRule vertexRule,
-            final ParticleSpawnMode mode,
+            final ParticleSpawnRules.TRIANGLE_SPAWN_RULES rules,
             final boolean randomness
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
 
         if (effectTimer.pass(() -> true)) {
-            if (mode == ParticleSpawnMode.TRIANGLE_VERTEX) {
+            if (rules == ParticleSpawnRules.TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX) {
                 doSpawnTriangleWithGivenVertices(mc, randomPulse, particleType, renderState, yOffset, 1, vertexRule, randomness);
-            } else if (mode == ParticleSpawnMode.TRIANGLE_VERTEX_CONTINUOUS) {
+            } else if (rules == ParticleSpawnRules.TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX_CONTINUOUS) {
                 doSpawnParticleInContinuousNormalTriangle(mc, randomPulse, particleType, renderState, yOffset, size, vertexRule.buildRule(), times, randomness);
             }
             effectTimer.reset();
@@ -299,12 +299,12 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double size,
             final int times,
-            final ParticleSpawnMode mode,
+            final ParticleSpawnRules.EQUILIBRIUM_SPAWN_RULES rules,
             final boolean randomness
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
         if (effectTimer.pass(() -> true)) {
-            switch (mode) {
+            switch (rules) {
                 case EQUILIBRIUM_TRIANGLE_VERTEX ->
                         doSpawnParticleInEquilibriumTriangle(mc, randomPulse, particleType, renderState, yOffset, size, randomness);
                 case EQUILIBRIUM_TRIANGLE_CONTINUOUS ->
@@ -397,10 +397,10 @@ public final class MtsParticleSpawner {
             final LivingEntityRenderState renderState,
             final double yOffset,
             final double size,
-            final ParticleSpawnMode mode,
+            final ParticleSpawnRules.SQUARE_SPAWN_RULES rules,
             final boolean randomness
     ) {
-        square(mc, pulse, particleType, entityUUID, effectId, timer, renderState, yOffset, size, 1, mode, randomness);
+        square(mc, pulse, particleType, entityUUID, effectId, timer, renderState, yOffset, size, 1, rules, randomness);
     }
 
     /**
@@ -413,7 +413,7 @@ public final class MtsParticleSpawner {
      * @param yOffset      the height, relatives to the entity's world position, of the y position of the particles.
      * @param size         how large the pattern of the particle is.
      * @param times        the number of particles IN BETWEEN the two vertices.
-     * @param mode         spawning mode.
+     * @param rules         spawning mode.
      * @param randomness   a boolean variable that controls whether the particle should have a bit of randomness while
      *                     spawning.
      */
@@ -428,17 +428,17 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double size,
             final int times,
-            final ParticleSpawnMode mode,
+            final ParticleSpawnRules.SQUARE_SPAWN_RULES rules,
             final boolean randomness
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
         if (effectTimer.pass(() -> true)) {
-            switch (mode) {
+            switch (rules) {
                 case SQUARE_CORNER_DIR ->
                         doSpawnSquareCornerParticle(mc, pulse, particleType, renderState, yOffset, size, randomness);
                 case SQUARE_EIGHT_PARTICLES_DIR ->
                         doSpawnSquareEightParticle(mc, pulse, particleType, renderState, yOffset, size, randomness);
-                case SQUARE_FILL_IN -> {
+                case SQUARE_SIDES_FILL_IN -> {
                     if (times <= 0) {
                         throw new IllegalArgumentException("Trying to spawn 0 particles per one side using continuous spawning. " +
                                 "Times under continuous mode: [" + times + "] must be positive!");
@@ -499,7 +499,7 @@ public final class MtsParticleSpawner {
      * @param renderState  contains information of the living entity in the center of the pattern.
      * @param yOffset      the height, relatives to the entity's world position, of the y position of the particles.
      * @param radius       how large the pattern of the particle is.
-     * @param mode         spawning mode.
+     * @param rules        spawning mode.
      * @param randomness   a boolean variable that controls whether the particle should have a bit of randomness while
      *                     spawning.
      */
@@ -513,12 +513,12 @@ public final class MtsParticleSpawner {
             final LivingEntityRenderState renderState,
             final double yOffset,
             final double radius,
-            final ParticleSpawnMode mode,
+            final ParticleSpawnRules.CIRCLE_SPAWN_RULES rules,
             final boolean randomness
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
         if (effectTimer.pass(() -> true)) {
-            switch (mode) {
+            switch (rules) {
                 case CIRCLE_EIGHT_DIR ->
                         doSpawnEightDirParticle(mc, pulse, particleType, renderState, yOffset, radius, randomness);
                 case CIRCLE_SIXTEEN_DIR ->

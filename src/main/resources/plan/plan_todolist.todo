@@ -165,6 +165,17 @@
 		 		Add more combat weapons.
 		 		Add more animations for each unique weapon.
 		 		
+		 		Major change:
+		 		Supercrafter should be changed to a crafting block that allows players to put different "block" of weapon components and craft corresponded weapons. Looks like a Block Blast game, except goal is to fit the entire rectangular region with different shapes of weapon components.
+		 				Each weapon component has some unique attributes. There're beneficial attributes and harmful attributes. Certain components will result an overall beneficial effect while others might will result a harmful effect. 
+		 				Forger is a custom block entity that allows players to forge weapon components.
+		 		Need to change the UI of Supercrafter, as well as the model of the Supercrafter.
+		 		Order of crafting a powerful weapon:
+		 				1. Players need to mine different types of ore and collect different stages/rarities of Update Scrolls.
+		 				2. Players need to craft Forger to forge raw materials to usable weapon component. Unfortunately, player cannot design custom shaped weapon components. Forger automatically determines the shape of each weapon component.
+		 				3. Players use the Supercrafter to fit up to 3 weapon components in a 3 x 4 grid cells. Player cannot rotate or scale each piece during supercrafting. Supercrafter gives players warning messages if it cannot recognize current recipe.
+		 				4. A crafted weapon will display in the output slot. Player click on the crafted weapon to finish crafting.
+		 		
 		 @UPDATE TARGET_DUMMY (@WIP)
 		 		Fix target dummy died when player use falling mace attack.
 		 		

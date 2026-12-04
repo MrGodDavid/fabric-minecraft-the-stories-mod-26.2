@@ -6,7 +6,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
-import net.mrgoddavid.minecraftthestoriesmod.client.particle.ParticleSpawnMode;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.ParticleSpawnRules;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
@@ -59,7 +59,7 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 state,
                 0.0,
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
-                ParticleSpawnMode.CIRCLE_EIGHT_DIR,
+                ParticleSpawnRules.CIRCLE_SPAWN_RULES.CIRCLE_EIGHT_DIR,
                 true
         );
     }
@@ -78,7 +78,7 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 0.0,
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
                 2,
-                ParticleSpawnMode.FILL_CIRCLE_EIGHT_DIR,
+                ParticleSpawnRules.CIRCLE_FILL_RULES.FILL_CIRCLE_EIGHT_DIR,
                 true
         );
     }

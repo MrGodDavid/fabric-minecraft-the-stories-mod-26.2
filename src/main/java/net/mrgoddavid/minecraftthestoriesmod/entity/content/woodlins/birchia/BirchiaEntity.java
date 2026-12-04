@@ -3,6 +3,8 @@ package net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.birchia;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,6 +12,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -96,12 +99,23 @@ public class BirchiaEntity extends AbstractWoodlinEntity {
 
     @Override
     protected void grantsEffectsToLivingEntitiesInEnchantingRegion(LivingEntity entity) {
+        if (entity instanceof Enemy) {
+            boolean isEnchanting = this.isEnchanting();
+            entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, (isEnchanting ? 160 : 100), (isEnchanting ? 2 : 1), false, true, true));
+            this.cursedEntities.add(entity.getUUID());
 
+        } else if (entity instanceof BirchiaEntity birchia) {
+            birchia.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 160, 1, false, true, true));
+        }
     }
 
     @Override
     protected void grantsEffectToPlayersInEnchantingRegion(ServerPlayer player) {
+        if (this.isOwnedBy(player) && this.isEnchanting()) {
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 600, 1, false, true, true));
+        } else {
 
+        }
     }
 
     @Override

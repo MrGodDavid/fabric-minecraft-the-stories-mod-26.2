@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.ParticleSpawnRules;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.TargetDummyDamageManager;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
@@ -65,7 +66,7 @@ public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummyE
 //                        .add(1, 0).build(),
 //                ParticleSpawnMode.TRIANGLE_VERTEX, false);
 //
-         // debug
+        //region debug purposes
         if (false) {
             MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.ACACIANIA_SWIFTNESS_PARTICLE, state.entityUUID, "spawn_point_particle_1", new Timer(40), state, 1, 10, 0, false);
             MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.BIRCHIA_JUMPING_BOOST_PARTICLE, state.entityUUID, "spawn_point_particle_2", new Timer(40), state, 2, 10, 0, false);
@@ -85,6 +86,25 @@ public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummyE
             MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.INDIGO_CLOUD_PARTICLE, state.entityUUID, "indigo_cloud_particle", new Timer(40), state, 15, 10, 0, false);
             MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.VIOLET_CLOUD_PARTICLE, state.entityUUID, "violet_cloud_particle", new Timer(40), state, 16, 10, 0, false);
         }
+
+        if (true) {
+            MtsParticleSpawner.fillEquilibriumTriangle(
+                    mc,
+                    pulse,
+                    MtsParticleTypes.BIRCHIA_JUMPING_BOOST_PARTICLE,
+                    state.entityUUID,
+                    "equilibrium_triangle_testing",
+                    new Timer(300),
+                    state,
+                    0.0D,
+                    10,
+                    2,
+                    ParticleSpawnRules.EQUILIBRIUM_TRIANGLE_FILL_RULES.FILL_EQUILIBRIUM_TRIANGLE_CONTINUOUS,
+                    false
+            );
+        }
+        //endregion
+
 //        MtsParticleSpawner.fillCircle(mc, pulse, MtsParticleTypes.OAKIE_REGENERATION_PARTICLE, state.entityUUID, "spawn_filling_circle_1", new Timer(40), state, 0, 5, 2, ParticleSpawnMode.FILL_CIRCLE_SIXTEEN_DIR, false);
 
         // If the entity was hurt by the player.
