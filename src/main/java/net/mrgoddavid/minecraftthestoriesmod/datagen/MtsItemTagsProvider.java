@@ -9,9 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagEntry;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesMod;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.tags.MtsTags;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
@@ -328,7 +326,7 @@ public class MtsItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MtsItems.getResourceKey(STRONG_AMETHYST_SWORD));
 
         tag(MtsTags.Items.MTS_RARE_WEAPONS_SWORDS)
-                .add(MtsItems.getResourceKey(STRONG_IRON_LONG_KNIFE))
+                .add(MtsItems.getResourceKey(STRONG_IRON_LONG_SHARP_KNIFE))
                 .add(MtsItems.getResourceKey(STRONG_AMETHYST_LONG_KNIFE))
                 .add(MtsItems.getResourceKey(STRONG_IRON_DOUBLE_BLADE));
 

@@ -6,6 +6,7 @@
 		"0": "minecraft-the-stories-mod:item/strong_iron_big_mace_ted_37412",
 		"particle": "minecraft-the-stories-mod:item/strong_iron_big_mace_ted_37412"
 	},
+	"gui_light": "front",
 	"elements": [
 		{
 			"name": "big_mace_ted_37412",

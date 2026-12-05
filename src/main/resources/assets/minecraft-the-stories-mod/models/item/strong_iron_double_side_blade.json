@@ -6,6 +6,7 @@
 		"0": "minecraft-the-stories-mod:item/double_side_chop_iron_ted37412",
 		"particle": "minecraft-the-stories-mod:item/double_side_chop_iron_ted37412"
 	},
+	"gui_light": "front",
 	"elements": [
 		{
 			"name": "double_side_chop_iron_ted37412_0",

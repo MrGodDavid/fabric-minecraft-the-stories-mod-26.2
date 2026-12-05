@@ -26,7 +26,21 @@ public class MtsAnimationHandler {
 
     public void start(Player player) {
         UUID uuid = player.getUUID();
-        this.animations.computeIfAbsent(uuid, ignored -> new MtsAnimationTimer(this.durationTicks)).start(player.level().getGameTime());
+        MtsAnimationTimer timer = new MtsAnimationTimer(this.durationTicks);
+        timer.start(player.level().getGameTime());
+        this.animations.put(uuid, timer);
+    }
+
+    /**
+     * Use this when I don't want repeated hits to reset the animation
+     *
+     * @param player player who is playing this animation.
+     * @return true if the animation is not playing.
+     */
+    public boolean startIfNotPlaying(Player player) {
+        if (this.isPlaying(player)) return false;
+        this.start(player);
+        return true;
     }
 
     public float getProgress(Player player, float partialTicks) {

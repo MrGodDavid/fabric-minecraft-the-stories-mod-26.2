@@ -10,6 +10,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 public class MtsPlayerAnimationHandlers {
 
     public static final MtsAnimationHandler STRONG_IRON_BIG_MACE_SWING = new MtsAnimationHandler(20);
+    public static final MtsAnimationHandler STRONG_IRON_LONG_SHARP_KNIFE_SWING =  new MtsAnimationHandler(20);
 
     private MtsPlayerAnimationHandlers() {
         ErrorMessageBuilder.infoAndThrow(this.getClass(), ThrowReason.INSTANTIATE_UTIL_CLASS);

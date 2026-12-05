@@ -16,6 +16,9 @@ import net.mrgoddavid.minecraftthestoriesmod.effect.MtsEffects;
 import net.mrgoddavid.minecraftthestoriesmod.fluid.MtsFluids;
 import net.mrgoddavid.minecraftthestoriesmod.food.MtsFoods;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.*;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.combat.CudgelItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.combat.StrongIronBigMaceItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.combat.StrongIronLongSharpKnifeItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.AnimationTestItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.StoryBookItem;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTypes;
@@ -320,7 +323,7 @@ public final class MtsItems {
     public static final Item SPRUCE_CUDGEL = registerItem("spruce_cudgel", properties -> new CudgelItem(MtsItemToolMaterials.SPRUCE, 1.0F, -1.0F, 1.0F, properties));
 
     public static final Item TEST_LONG_STICK = registerItem("animation_test_long_stick", properties -> new AnimationTestItem(MtsItemToolMaterials.OAK, 1.0F, -1.0F, 1.0F, properties));
-    public static final Item STRONG_IRON_LONG_KNIFE = registerItem("iron_long_knife", properties -> new Item(properties.sword(MtsItemToolMaterials.STRONG_IRON, 3.5f, -2.2f)));
+    public static final Item STRONG_IRON_LONG_SHARP_KNIFE = registerItem("iron_long_knife", properties -> new StrongIronLongSharpKnifeItem(properties.sword(MtsItemToolMaterials.STRONG_IRON, 3.5f, -2.2f)));
     public static final Item STRONG_IRON_ZEN_STAFF = registerItem("strong_iron_zen_staff", properties -> new Item(properties.spear(MtsItemToolMaterials.STRONG_IRON, 0.95F, 0.95F, 0.6F, 2.5F, 11.0F, 6.75F, 5.1F, 11.25F, 4.6F)));
     public static final Item STRONG_IRON_DOUBLE_BLADE = registerItem("strong_iron_double_blade", properties -> new Item(properties.sword(MtsItemToolMaterials.STRONG_IRON, 3.3f, -2.0f)));
 
@@ -523,7 +526,7 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(PALE_OAK_BOW);
             fabricCreativeModeTabOutput.accept(SPRUCE_BOW);
 
-            fabricCreativeModeTabOutput.accept(STRONG_IRON_LONG_KNIFE);
+            fabricCreativeModeTabOutput.accept(STRONG_IRON_LONG_SHARP_KNIFE);
             fabricCreativeModeTabOutput.accept(STRONG_IRON_ZEN_STAFF);
             fabricCreativeModeTabOutput.accept(STRONG_IRON_DOUBLE_BLADE);
             fabricCreativeModeTabOutput.accept(STRONG_DIAMOND_BATTLE_AXE);

@@ -6,6 +6,7 @@
 		"0": "minecraft-the-stories-mod:item/first_pov_animation_test",
 		"particle": "minecraft-the-stories-mod:item/first_pov_animation_test"
 	},
+	"gui_light": "front",
 	"elements": [
 		{
 			"name": "first_pov_animation_test",

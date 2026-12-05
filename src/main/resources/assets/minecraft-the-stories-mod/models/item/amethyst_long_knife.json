@@ -6,6 +6,7 @@
 		"0": "minecraft-the-stories-mod:item/sharp_amethyst_long_knife_ted37412",
 		"particle": "minecraft-the-stories-mod:item/sharp_amethyst_long_knife_ted37412"
 	},
+	"gui_light": "front",
 	"elements": [
 		{
 			"name": "sharp_amethyst_long_knife_ted37412_0",

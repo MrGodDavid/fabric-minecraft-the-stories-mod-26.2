@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsDaffiAnimator;
 import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsPlayerAnimationHandlers;
 import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.animation.MtsPlayerAnimations;
+import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.animation.StrongIronLongSharpKnifeSwingAnimation;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.DodgeRollAnimationManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -39,6 +40,20 @@ public class PlayerModelMixin {
                 if (MtsPlayerAnimationHandlers.STRONG_IRON_BIG_MACE_SWING.hasAnimation(localPlayer)) {
                     float progress = MtsPlayerAnimationHandlers.STRONG_IRON_BIG_MACE_SWING.getProgress(localPlayer,  partialTick);
                     MtsPlayerAnimations.STRONG_IRON_BIG_MACE_SWING.animate(playerModel, progress);
+                }
+            } else if (mainHandItemStack.is(MtsItems.STRONG_IRON_LONG_SHARP_KNIFE)) {
+                if (MtsPlayerAnimationHandlers.STRONG_IRON_LONG_SHARP_KNIFE_SWING.hasAnimation(localPlayer)) {
+                    float progress = MtsPlayerAnimationHandlers.STRONG_IRON_LONG_SHARP_KNIFE_SWING.getProgress(localPlayer,  partialTick);
+                    StrongIronLongSharpKnifeSwingAnimation.STRONG_IRON_SHARP_LONG_KNIFE_SWING_ANIMATION.animate(playerModel, progress);
+//                    MtsDaffiAnimator.thirdPersonAnimator()
+//                            .addKeyFrame(MtsDaffiAnimator.thirdPersonAnimationKeyFrame()
+//                                    .rotateXForward(MtsDaffiAnimator.Part.RIGHT_ARM, 0.0F, 269.0F, 0, 3, null)
+//                                    .rotateYLeft(MtsDaffiAnimator.Part.RIGHT_ARM, 0.0F, 89.9F, 0, 3, null)
+//                            )
+//                            .addKeyFrame(MtsDaffiAnimator.thirdPersonAnimationKeyFrame()
+//                                    .rotateXBackward(MtsDaffiAnimator.Part.RIGHT_ARM, 0.0F, 269.0F, 3, 6, null)
+//                            )
+//                            .animate(playerModel, progress);
                 }
             }
         });

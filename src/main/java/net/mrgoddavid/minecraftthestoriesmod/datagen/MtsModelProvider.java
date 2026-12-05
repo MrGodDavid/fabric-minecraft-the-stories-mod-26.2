@@ -368,7 +368,7 @@ public class MtsModelProvider extends FabricModelProvider {
         itemModelGenerators.declareCustomModelItem(HAMMER_OF_CRAFTER);
         itemModelGenerators.declareCustomModelItem(TEST_LONG_STICK);
 
-        itemModelGenerators.declareCustomModelItem(STRONG_IRON_LONG_KNIFE);
+        itemModelGenerators.declareCustomModelItem(STRONG_IRON_LONG_SHARP_KNIFE);
         itemModelGenerators.declareCustomModelItem(STRONG_IRON_ZEN_STAFF);
         itemModelGenerators.declareCustomModelItem(STRONG_IRON_DOUBLE_BLADE);
 

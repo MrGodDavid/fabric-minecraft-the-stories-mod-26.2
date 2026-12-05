@@ -6,7 +6,7 @@
     import net.minecraft.world.level.storage.ValueInput;
     import net.minecraft.world.level.storage.ValueOutput;
     import net.mrgoddavid.minecraftthestoriesmod.event.content.PlayerFluidEvents;
-    import net.mrgoddavid.minecraftthestoriesmod.item.content.CudgelItem;
+    import net.mrgoddavid.minecraftthestoriesmod.item.content.combat.CudgelItem;
     import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.progress.StoryBookProgress;
     import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.progress.StoryBookProgressHolder;
     import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;

@@ -87,7 +87,7 @@ public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummyE
             MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.VIOLET_CLOUD_PARTICLE, state.entityUUID, "violet_cloud_particle", new Timer(40), state, 16, 10, 0, false);
         }
 
-        if (true) {
+        if (false) {
             MtsParticleSpawner.fillEquilibriumTriangle(
                     mc,
                     pulse,

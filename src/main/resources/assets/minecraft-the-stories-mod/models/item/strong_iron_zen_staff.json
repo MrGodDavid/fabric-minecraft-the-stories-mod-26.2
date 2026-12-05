@@ -5,6 +5,7 @@
 		"0": "minecraft-the-stories-mod:item/zen_ataff_iron_design_001_ted37412",
 		"particle": "minecraft-the-stories-mod:item/zen_ataff_iron_design_001_ted37412"
 	},
+	"gui_light": "front",
 	"elements": [
 		{
 			"name": "zen_ataff_iron_design_001_ted37412_0",

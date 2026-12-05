@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.item.content;
+package net.mrgoddavid.minecraftthestoriesmod.item.content.combat;
 
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
