@@ -86,7 +86,8 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
                 OakieEntity.HEALING_RADIUS,
                 2,
                 ParticleSpawnRules.CIRCLE_FILL_RULES.FILL_CIRCLE_EIGHT_DIR,
-                true
+                true,
+                false
         );
     }
 
@@ -103,7 +104,8 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
                 0.5,
                 OakieEntity.HEALING_RADIUS,
                 ParticleSpawnRules.CIRCLE_SPAWN_RULES.CIRCLE_SIXTEEN_DIR,
-                true
+                true,
+                false
         );
     }
 }

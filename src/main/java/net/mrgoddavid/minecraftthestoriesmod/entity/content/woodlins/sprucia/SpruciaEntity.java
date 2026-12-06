@@ -94,16 +94,6 @@ public class SpruciaEntity extends AbstractWoodlinEntity {
     }
 
     @Override
-    protected void grantsEffectsToLivingEntitiesInEnchantingRegion(LivingEntity entity) {
-
-    }
-
-    @Override
-    protected void grantsEffectToPlayersInEnchantingRegion(ServerPlayer player) {
-
-    }
-
-    @Override
     protected void additionalEntityClientSideTick() {
         super.updateAbilityUsageAnimationHelper(this.mercuryAnimationState);
     }

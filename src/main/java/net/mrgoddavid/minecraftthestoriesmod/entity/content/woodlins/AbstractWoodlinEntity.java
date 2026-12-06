@@ -24,13 +24,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.mrgoddavid.minecraftthestoriesmod.effect.MtsEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBiomeGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.oakie.OakieEntity;
+import net.mrgoddavid.minecraftthestoriesmod.event.content.WoodlinEntityInteractionEvents;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.ListsOperator;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
@@ -55,6 +55,7 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
     private final MtsElementSets.Trio<Item, Item, Item> woodlinInteractableItems;
     private final WoodlinContext woodlinContext;
     protected final Set<UUID> cursedEntities = new HashSet<>();
+    protected final Set<UUID> livingEntitiesInsideAOE = new HashSet<>();
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState enchantingAnimationState = new AnimationState();
     public final AnimationState disenchantingAnimationState = new AnimationState();
@@ -83,6 +84,7 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.store("enemies_are_cursed", Codec.list(Codec.STRING), this.cursedEntities.stream().map(UUID::toString).toList());
+        output.store("players_inside_aoe", Codec.list(Codec.STRING), this.livingEntitiesInsideAOE.stream().map(UUID::toString).toList());
     }
 
     @Override
@@ -93,6 +95,13 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
         for (String uuid : savedUUIDs) {
             try {
                 this.cursedEntities.add(UUID.fromString(uuid));
+            } catch (IllegalArgumentException _) {
+            }
+        }
+        List<String> playersInsideAOE = input.read("players_inside_aoe", Codec.list(Codec.STRING)).orElse(List.of());
+        for (String uuid : playersInsideAOE) {
+            try {
+                this.livingEntitiesInsideAOE.add(UUID.fromString(uuid));
             } catch (IllegalArgumentException _) {
             }
         }
@@ -258,11 +267,43 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
         // Server side.
         else {
             ServerLevel level = (ServerLevel) this.level();
-            this.grantsPlayersInEnchantingRegionEffects(level);
-            this.grantsEntitiesInEnchantingRegionEffects(level);
+            this.updateEnchantingRegionEntities(level);
             this.checkIfAlerting(level);
 
             this.addAdditionalEntityServerSideTick(level);
+        }
+    }
+
+    private void updateEnchantingRegionEntities(ServerLevel level) {
+        Set<UUID> currentEntities = new HashSet<>();
+        List<LivingEntity> entities = this.getEntitiesInEnchantingRegion(level, LivingEntity.class);
+        for (LivingEntity entity : entities) {
+            UUID uuid = entity.getUUID();
+            currentEntities.add(uuid);
+            if (this.livingEntitiesInsideAOE.add(uuid)) {
+                if (entity instanceof ServerPlayer player) {
+                    WoodlinEntityInteractionEvents.PLAYER_ENTER.invoker().onPlayerProximity(player, this);
+                } else {
+                    WoodlinEntityInteractionEvents.NONPLAYER_LIVING_ENTITY_ENTER.invoker().onNonPlayerLivingEntityProximity(entity, this);
+                }
+            }
+        }
+
+
+        Iterator<UUID> iterator = this.livingEntitiesInsideAOE.iterator();
+        while (iterator.hasNext()) {
+            UUID uuid = iterator.next();
+            if (!currentEntities.contains(uuid)) {
+                Entity entity = level.getEntity(uuid);
+                if (entity instanceof ServerPlayer player) {
+                    WoodlinEntityInteractionEvents.PLAYER_ENTER.invoker().onPlayerProximity(player, this);
+                    iterator.remove();
+
+                } else if (entity instanceof LivingEntity livingEntity) {
+                    WoodlinEntityInteractionEvents.NONPLAYER_LIVING_ENTITY_ENTER.invoker().onNonPlayerLivingEntityProximity(livingEntity, this);
+                    iterator.remove();
+                }
+            }
         }
     }
 
@@ -301,19 +342,11 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
         }
     }
 
-    private void grantsEntitiesInEnchantingRegionEffects(ServerLevel level) {
-        List<LivingEntity> entitiesInEnchantingRegion = Lists.newArrayList();
-        level.getEntities(EntityTypeTest.forClass(LivingEntity.class), this::selectEntities, entitiesInEnchantingRegion);
-        entitiesInEnchantingRegion.forEach(this::grantsEffectsToLivingEntitiesInEnchantingRegion);
+    private <T extends LivingEntity> @NonNull List<T> getEntitiesInEnchantingRegion(ServerLevel level, Class<T> clazz) {
+        List<T> entitiesInEnchantingRegion = Lists.newArrayList();
+        level.getEntities(EntityTypeTest.forClass(clazz), this::selectEntities, entitiesInEnchantingRegion);
+        return entitiesInEnchantingRegion;
     }
-
-    protected abstract void grantsEffectsToLivingEntitiesInEnchantingRegion(LivingEntity entity);
-
-    private void grantsPlayersInEnchantingRegionEffects(ServerLevel level) {
-        level.getPlayers(this::selectPlayerInEnchantingRegion).forEach(this::grantsEffectToPlayersInEnchantingRegion);
-    }
-
-    protected abstract void grantsEffectToPlayersInEnchantingRegion(ServerPlayer player);
 
     private void updateDisenchantingAnimation() {
         if (this.disenchantingAnimationState.isStarted() && this.disenchantingAnimationState.getTimeInMillis(this.tickCount) > 1000L) {
@@ -414,7 +447,7 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
     public abstract class WoodlinCurseAttackerGoal extends Goal {
 
         private final Timer coolDownTimer = new Timer(60);
-        private final Timer persistedTimer = new Timer(300);
+        private final Timer persistedTimer = new Timer(120);
 
         private @Nullable LivingEntity attacker;
         private int processAttackTimeStamp = Integer.MIN_VALUE;
@@ -476,9 +509,9 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
 
         @Override
         public boolean canUse() {
-            if (this.isOwnedByPlayers() || !this.isValidAttacker(this.attacker)) return false;
+            if (this.isOwnedByPlayers()) return false;
             LivingEntity lastAttacker = AbstractWoodlinEntity.this.getLastHurtByMob();
-            if (lastAttacker == null) return false;
+            if (!this.isValidAttacker(lastAttacker)) return false;
 
             int timeStamp = AbstractWoodlinEntity.this.getLastHurtMobTimestamp();
             if (timeStamp == this.processAttackTimeStamp) return false;

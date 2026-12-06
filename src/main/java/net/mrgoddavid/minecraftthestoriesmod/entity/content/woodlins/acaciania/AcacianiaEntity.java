@@ -130,29 +130,6 @@ public class AcacianiaEntity extends AbstractWoodlinEntity {
     }
 
     @Override
-    protected void grantsEffectsToLivingEntitiesInEnchantingRegion(LivingEntity entity) {
-        if (entity instanceof Enemy) {
-            boolean isEnchanting = this.isEnchanting();
-            entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, (isEnchanting ? 160 : 100), (isEnchanting ? 2 : 1), false, true, true));
-            this.cursedEntities.add(entity.getUUID());
-
-        } else if (entity instanceof AcacianiaEntity acaciania) {
-            acaciania.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 1, false, true, true));
-        }
-    }
-
-    @Override
-    protected void grantsEffectToPlayersInEnchantingRegion(ServerPlayer player) {
-        if (this.isOwnedBy(player) && this.isEnchanting()) {
-            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 600, 1, false, true, true));
-            player.addEffect(new MobEffectInstance(MtsEffects.ENERGETIC, 600, 1, false, true, true));
-
-        } else {
-            player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 600, 1, false, true, true));
-        }
-    }
-
-    @Override
     protected void additionalEntityClientSideTick() {
         super.updateAbilityUsageAnimationHelper(this.hydrateAnimationState);
     }

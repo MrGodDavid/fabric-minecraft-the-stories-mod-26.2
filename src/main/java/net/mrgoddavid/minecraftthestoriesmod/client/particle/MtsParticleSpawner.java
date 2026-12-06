@@ -61,13 +61,13 @@ public final class MtsParticleSpawner {
             final double localX,
             final double localY,
             final double localZ,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
         if (mc.level == null) return;
-        if (pulse.isLock()) return;
 
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
-        if (effectTimer.pass(() -> true)) {
+        if (canSpawn(pulse, effectTimer, disableRandomPulse)) {
             RandomSource randomSource = mc.level.getRandom();
             double randomXOffset = Mth.randomBetween(randomSource, -RANDOMNESS, RANDOMNESS);
             double randomYOffset = Mth.randomBetween(randomSource, -RANDOMNESS, RANDOMNESS);
@@ -96,14 +96,15 @@ public final class MtsParticleSpawner {
             final double size,
             final int density,
             final ParticleSpawnRules.EQUILIBRIUM_TRIANGLE_FILL_RULES rules,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
         double step = size / (density + 1.0D);
         float halfBoundingBoxWidth = renderState.boundingBoxWidth / 2f;
         float minimumDistance = halfBoundingBoxWidth * halfBoundingBoxWidth * 1.5f;
 
-        if (effectTimer.pass(() -> true)) {
+        if (canSpawn(pulse, effectTimer, disableRandomPulse)) {
             switch (rules) {
                 case FILL_EQUILIBRIUM_TRIANGLE_VERTEX ->
                         doFillPatternedEquilibriumTriangle(mc, pulse, particleType, renderState, yOffset, size, randomness, minimumDistance, step);
@@ -112,6 +113,7 @@ public final class MtsParticleSpawner {
                 default ->
                         ErrorMessageBuilder.infoAndThrowAtLivingEntity(renderState, ThrowReason.SWITCH_CASE_OUT_OF_SCOPE);
             }
+            effectTimer.reset();
         }
     }
 
@@ -160,14 +162,15 @@ public final class MtsParticleSpawner {
             final double radius,
             final int density,
             final ParticleSpawnRules.CIRCLE_FILL_RULES mode,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
         double step = radius / (density + 1.0D);
         float halfBoundingBoxWidth = renderState.boundingBoxWidth / 2f;
         float minimumDistance = halfBoundingBoxWidth * halfBoundingBoxWidth * 1.5f;
 
-        if (effectTimer.pass(() -> true)) {
+        if (canSpawn(pulse, effectTimer, disableRandomPulse)) {
             switch (mode) {
                 case FILL_CIRCLE_EIGHT_DIR ->
                         doFillPatternedEightDirCircle(mc, pulse, particleType, renderState, yOffset, radius, randomness, minimumDistance, step);
@@ -257,11 +260,12 @@ public final class MtsParticleSpawner {
             final int times,
             final VertexRule vertexRule,
             final ParticleSpawnRules.TRIANGLE_SPAWN_RULES rules,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
 
-        if (effectTimer.pass(() -> true)) {
+        if (canSpawn(randomPulse, effectTimer,  disableRandomPulse)) {
             if (rules == ParticleSpawnRules.TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX) {
                 doSpawnTriangleWithGivenVertices(mc, randomPulse, particleType, renderState, yOffset, 1, vertexRule, randomness);
             } else if (rules == ParticleSpawnRules.TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX_CONTINUOUS) {
@@ -300,10 +304,11 @@ public final class MtsParticleSpawner {
             final double size,
             final int times,
             final ParticleSpawnRules.EQUILIBRIUM_SPAWN_RULES rules,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
-        if (effectTimer.pass(() -> true)) {
+        if (canSpawn(randomPulse, effectTimer,  disableRandomPulse)) {
             switch (rules) {
                 case EQUILIBRIUM_TRIANGLE_VERTEX ->
                         doSpawnParticleInEquilibriumTriangle(mc, randomPulse, particleType, renderState, yOffset, size, randomness);
@@ -347,9 +352,7 @@ public final class MtsParticleSpawner {
             double xOffset = firstPoint.first() * size;
             double zOffset = firstPoint.second() * size;
             for (int point = 0; point <= times; point++) {
-                if (randomPulse.isLock()) {
-                    break;
-                }
+                if (randomPulse.isLock()) return;
                 mc.level.addParticle(particleType,
                         centerX + xOffset + randomX,
                         centerY + yOffset,
@@ -382,7 +385,8 @@ public final class MtsParticleSpawner {
             final LivingEntityRenderState renderState,
             final double yOffset,
             final double size,
-            final boolean randomness) {
+            final boolean randomness
+    ) {
 
         doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, Constants.ParticleSpawnOffsets.EQUILIBRIUM_TRIANGLE_VERTEX_OFFSET, yOffset, size, randomness);
     }
@@ -398,9 +402,10 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double size,
             final ParticleSpawnRules.SQUARE_SPAWN_RULES rules,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
-        square(mc, pulse, particleType, entityUUID, effectId, timer, renderState, yOffset, size, 1, rules, randomness);
+        square(mc, pulse, particleType, entityUUID, effectId, timer, renderState, yOffset, size, 1, rules, randomness, disableRandomPulse);
     }
 
     /**
@@ -429,10 +434,11 @@ public final class MtsParticleSpawner {
             final double size,
             final int times,
             final ParticleSpawnRules.SQUARE_SPAWN_RULES rules,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
-        if (effectTimer.pass(() -> true)) {
+        if (canSpawn(pulse, effectTimer, disableRandomPulse)) {
             switch (rules) {
                 case SQUARE_CORNER_DIR ->
                         doSpawnSquareCornerParticle(mc, pulse, particleType, renderState, yOffset, size, randomness);
@@ -514,10 +520,11 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double radius,
             final ParticleSpawnRules.CIRCLE_SPAWN_RULES rules,
-            final boolean randomness
+            final boolean randomness,
+            final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
-        if (effectTimer.pass(() -> true)) {
+        if (canSpawn(pulse, effectTimer, disableRandomPulse)) {
             switch (rules) {
                 case CIRCLE_EIGHT_DIR ->
                         doSpawnEightDirParticle(mc, pulse, particleType, renderState, yOffset, radius, randomness);
@@ -578,7 +585,7 @@ public final class MtsParticleSpawner {
         double step = size * 2 / ((double) (countOfPointPerSide + 1));
 
         for (int side = 0; side < 4; side++) {
-//            if (pulse.isLock()) continue;
+            if (pulse.isLock()) return;
             // include the corner. (corner is the starting point of each side.)
             double xOffset = squareCornerOffset[side].first() * size;
             double zOffset = squareCornerOffset[side].second() * size;
@@ -622,7 +629,7 @@ public final class MtsParticleSpawner {
         double centerZ = renderState.z;
 
         for (MtsElementSets.Pair<Double, Double> offsetXZCoordinate : offsetPresets) {
-            if (pulse.isLock()) continue;
+            if (pulse.isLock()) return;
             mc.level.addParticle(particleType,
                     centerX + offsetXZCoordinate.first() * size + (randomness ? randomX : 0.0d),
                     centerY,
@@ -638,6 +645,13 @@ public final class MtsParticleSpawner {
      */
     public static VertexRuleBuilder vertexRuleBuilder() {
         return new VertexRuleBuilder();
+    }
+
+    private static boolean canSpawn(RandomPulse pulse, Timer timer, boolean disableRandomPulse) {
+        if (!disableRandomPulse) {
+            if (pulse.isLock()) return false;
+        }
+        return timer.pass(Timer.Criterion.ALWAYS_TRUE);
     }
 
     /**

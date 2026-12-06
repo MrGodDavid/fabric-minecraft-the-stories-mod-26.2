@@ -60,7 +60,8 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 0.0,
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
                 ParticleSpawnRules.CIRCLE_SPAWN_RULES.CIRCLE_EIGHT_DIR,
-                true
+                true,
+                false
         );
     }
 
@@ -79,7 +80,8 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
                 2,
                 ParticleSpawnRules.CIRCLE_FILL_RULES.FILL_CIRCLE_EIGHT_DIR,
-                true
+                true,
+                false
         );
     }
 

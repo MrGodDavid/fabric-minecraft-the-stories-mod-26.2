@@ -40,7 +40,7 @@ public abstract class ServerPlayerMixin {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void mts$onTickCheckStructures(CallbackInfo ci) {
-        if (this.cooldownTimer.pass(() -> true)) {
+        if (this.cooldownTimer.pass(Timer.Criterion.ALWAYS_TRUE)) {
             this.cooldownTimer.reset();
 
             ServerPlayer serverPlayer = (ServerPlayer) (Object) this;

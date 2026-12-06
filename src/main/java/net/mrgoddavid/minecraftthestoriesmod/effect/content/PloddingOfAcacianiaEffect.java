@@ -22,14 +22,14 @@ import java.util.WeakHashMap;
  * @since 11/22/2026
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class PloddingOfAcaciania extends MobEffect {
+public class PloddingOfAcacianiaEffect extends MobEffect {
 
     private static final Identifier SPEED_MODIFIER_ID = Constants.modId("plodding_of_acaciania");
     private static final Map<UUID, MovementTracker> TRACKERS = new WeakHashMap<>();
     private static final double MIN_DELTA_MOVEMENT = com.mrgoddavid.utils.Constants.EPSILON;
     private static final double MAX_DELTA_MOVEMENT = 10.0D;
 
-    public PloddingOfAcaciania(MobEffectCategory category, int color) {
+    public PloddingOfAcacianiaEffect(MobEffectCategory category, int color) {
         super(category, color);
     }
 

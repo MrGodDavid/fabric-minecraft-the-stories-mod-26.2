@@ -68,38 +68,54 @@ public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummyE
 //
         //region debug purposes
         if (false) {
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.ACACIANIA_SWIFTNESS_PARTICLE, state.entityUUID, "spawn_point_particle_1", new Timer(40), state, 1, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.BIRCHIA_JUMPING_BOOST_PARTICLE, state.entityUUID, "spawn_point_particle_2", new Timer(40), state, 2, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.CHERRINIA_ENTICEMENT_PARTICLE, state.entityUUID, "spawn_point_particle_3", new Timer(40), state, 3, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.DENSE_OAKIE_STRENGTH_PARTICLE, state.entityUUID, "spawn_point_particle_4", new Timer(40), state, 4, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.JUNMI_HYDRATION_PARTICLE, state.entityUUID, "spawn_point_particle_5", new Timer(40), state, 5, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.MANGROLINO_SWIMMER_BOOST_PARTICLE, state.entityUUID, "spawn_point_particle_6", new Timer(40), state, 6, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.OAKIE_REGENERATION_PARTICLE, state.entityUUID, "spawn_point_particle_7", new Timer(40), state, 7, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.LIGHT_OAKIE_INVISIBILITY_PARTICLE, state.entityUUID, "spawn_point_particle_8", new Timer(40), state, 8, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.SPRUCIA_ATTACK_SPEED_PARTICLE, state.entityUUID, "spawn_point_particle_9", new Timer(40), state, 9, 10, 0, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.ACACIANIA_SWIFTNESS_PARTICLE, state.entityUUID, "spawn_point_particle_1", new Timer(40), state, 1, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.BIRCHIA_JUMPING_BOOST_PARTICLE, state.entityUUID, "spawn_point_particle_2", new Timer(40), state, 2, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.CHERRINIA_ENTICEMENT_PARTICLE, state.entityUUID, "spawn_point_particle_3", new Timer(40), state, 3, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.DENSE_OAKIE_STRENGTH_PARTICLE, state.entityUUID, "spawn_point_particle_4", new Timer(40), state, 4, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.JUNMI_HYDRATION_PARTICLE, state.entityUUID, "spawn_point_particle_5", new Timer(40), state, 5, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.MANGROLINO_SWIMMER_BOOST_PARTICLE, state.entityUUID, "spawn_point_particle_6", new Timer(40), state, 6, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.OAKIE_REGENERATION_PARTICLE, state.entityUUID, "spawn_point_particle_7", new Timer(40), state, 7, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.LIGHT_OAKIE_INVISIBILITY_PARTICLE, state.entityUUID, "spawn_point_particle_8", new Timer(40), state, 8, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.SPRUCIA_ATTACK_SPEED_PARTICLE, state.entityUUID, "spawn_point_particle_9", new Timer(40), state, 9, 10, 0, false, false);
 
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.RED_CLOUD_PARTICLE, state.entityUUID, "red_cloud_particle", new Timer(40), state, 10, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.ORANGE_CLOUD_PARTICLE, state.entityUUID, "orange_cloud_particle", new Timer(40), state, 11, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.YELLOW_CLOUD_PARTICLE, state.entityUUID, "yellow_cloud_particle", new Timer(40), state, 12, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.GREEN_CLOUD_PARTICLE, state.entityUUID, "green_cloud_particle", new Timer(40), state, 13, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.BLUE_CLOUD_PARTICLE, state.entityUUID, "blue_cloud_particle", new Timer(40), state, 14, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.INDIGO_CLOUD_PARTICLE, state.entityUUID, "indigo_cloud_particle", new Timer(40), state, 15, 10, 0, false);
-            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.VIOLET_CLOUD_PARTICLE, state.entityUUID, "violet_cloud_particle", new Timer(40), state, 16, 10, 0, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.RED_CLOUD_PARTICLE, state.entityUUID, "red_cloud_particle", new Timer(40), state, 10, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.ORANGE_CLOUD_PARTICLE, state.entityUUID, "orange_cloud_particle", new Timer(40), state, 11, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.YELLOW_CLOUD_PARTICLE, state.entityUUID, "yellow_cloud_particle", new Timer(40), state, 12, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.GREEN_CLOUD_PARTICLE, state.entityUUID, "green_cloud_particle", new Timer(40), state, 13, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.BLUE_CLOUD_PARTICLE, state.entityUUID, "blue_cloud_particle", new Timer(40), state, 14, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.INDIGO_CLOUD_PARTICLE, state.entityUUID, "indigo_cloud_particle", new Timer(40), state, 15, 10, 0, false, false);
+            MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.VIOLET_CLOUD_PARTICLE, state.entityUUID, "violet_cloud_particle", new Timer(40), state, 16, 10, 0, false, false);
         }
 
-        if (false) {
+        if (true) {
+            MtsParticleSpawner.equilibriumTriangle(
+                    mc,
+                    pulse,
+                    MtsParticleTypes.RED_CLOUD_PARTICLE,
+                    state.entityUUID,
+                    "equilibrium_triangle_border_testing",
+                    new Timer(40),
+                    state,
+                    0.0D,
+                    10,
+                    4,
+                    ParticleSpawnRules.EQUILIBRIUM_SPAWN_RULES.EQUILIBRIUM_TRIANGLE_CONTINUOUS,
+                    false,
+                    true
+            );
             MtsParticleSpawner.fillEquilibriumTriangle(
                     mc,
                     pulse,
                     MtsParticleTypes.BIRCHIA_JUMPING_BOOST_PARTICLE,
                     state.entityUUID,
                     "equilibrium_triangle_testing",
-                    new Timer(300),
+                    new Timer(120),
                     state,
                     0.0D,
                     10,
                     2,
                     ParticleSpawnRules.EQUILIBRIUM_TRIANGLE_FILL_RULES.FILL_EQUILIBRIUM_TRIANGLE_CONTINUOUS,
+                    false,
                     false
             );
         }

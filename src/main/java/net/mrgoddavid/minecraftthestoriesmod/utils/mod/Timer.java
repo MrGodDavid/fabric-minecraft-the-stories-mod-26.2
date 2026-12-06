@@ -53,7 +53,7 @@ public class Timer {
             return this.hasReachedMaxTick();
         }
         this.tick(criterion);
-        return hasReachedMaxTick();
+        return this.hasReachedMaxTick();
     }
 
     public boolean hasReachedMaxTick() {

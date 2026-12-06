@@ -216,33 +216,6 @@ public class OakieEntity extends AbstractWoodlinEntity {
         return this.isFireblocks(blockState) || this.isCampfires(blockState) || this.isLava(blockState);
     }
 
-    @Override
-    protected void grantsEffectsToLivingEntitiesInEnchantingRegion(LivingEntity entity) {
-        if (entity instanceof OakieEntity oakie) {
-            oakie.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 2, false, true, true));
-
-        } else if (entity instanceof Enemy) {
-            if (this.getOwner() != null) {
-                boolean isEnchanting = this.isEnchanting();
-                entity.addEffect(new MobEffectInstance(MtsEffects.LEECH_OF_OAKIE, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1), false, true, true));
-                this.cursedEntities.add(entity.getUUID());
-            }
-        }
-    }
-
-    @Override
-    protected void grantsEffectToPlayersInEnchantingRegion(ServerPlayer player) {
-        if (this.isOwnedBy(player) && this.isEnchanting()) {
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 1, false, true, true));
-            player.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 0, false, true, true));
-
-        } else {
-            if (!player.hasEffect(MtsEffects.LEECH_OF_OAKIE)) {
-                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 0, false, true, true));
-            }
-        }
-    }
-
     /**
      * @author Mr. GodDavid
      * @since 10/21/2026
