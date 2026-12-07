@@ -301,6 +301,10 @@
   "key.category.minecraftthestoriesmod.gameplay": "MTS Gameplay",
   "key.minecraft-the-stories-mod.dodge_roll": "Dodge Roll",
 
+  "effect.minecraft-the-stories-mod.plodding_of_acaciania": "Plodding Of Acaciania",
+  "effect.minecraft-the-stories-mod.plodding_of_acaciania.description": "How could you do such things to the cute Acaciania? It had so much antics! As punishment, you walk slower while you are walking...",
+  "effect.minecraft-the-stories-mod.thirsty": "Thirsty",
+  "effect.minecraft-the-stories-mod.thirsty.description": "Quickly dropping hydration level.",
   "effect.minecraft-the-stories-mod.public_enemy": "Public Enemy",
   "effect.minecraft-the-stories-mod.public_enemy.description": "You are too strong, so everyone hates you, including all the passive mobs...",
   "effect.minecraft-the-stories-mod.leech_of_oakie": "Leech Of Oakie",

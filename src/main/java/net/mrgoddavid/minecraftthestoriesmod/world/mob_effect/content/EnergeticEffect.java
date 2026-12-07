@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.effect.content;
+package net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.content;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ColorParticleOption;

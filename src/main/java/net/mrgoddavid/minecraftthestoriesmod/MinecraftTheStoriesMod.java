@@ -9,7 +9,7 @@ import net.mrgoddavid.minecraftthestoriesmod.block.screen.MtsScreenTextures;
 import net.mrgoddavid.minecraftthestoriesmod.block.entity.MtsBlockEntities;
 import net.mrgoddavid.minecraftthestoriesmod.component.MtsDataComponentTypes;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsDamageTypes;
-import net.mrgoddavid.minecraftthestoriesmod.effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.DodgeRollAnimationManager;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.DodgeRollManager;
 import net.mrgoddavid.minecraftthestoriesmod.registries.client.MtsMenuTypes;

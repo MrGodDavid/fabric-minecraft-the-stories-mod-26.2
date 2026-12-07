@@ -3,7 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.player.Player;
-import net.mrgoddavid.minecraftthestoriesmod.effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
 
 /**
  * @author Mr. GodDavid

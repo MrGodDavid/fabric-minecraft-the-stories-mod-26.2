@@ -5,25 +5,34 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstClientManager;
+import net.mrgoddavid.minecraftthestoriesmod.utils.directory.Directory;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.app.dave.RandomPulse;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author Mr. GodDavid
  * @since 9/17/2026
  */
 public class ThirstHud {
+    private static final Identifier THIRST_FULL = Constants.hudTextureId("thirst_full");
+    private static final Identifier THIRST_EMPTY = Constants.hudTextureId("thirst_empty");
+    private static final Identifier THIRST_HALF = Constants.hudTextureId("thirst_half");
 
-    private static final Identifier THIRST_FULL = Constants.modId("textures/gui/sprites/hud/thirst_full.png");
-    private static final Identifier THIRST_EMPTY = Constants.modId("textures/gui/sprites/hud/thirst_empty.png");
-    private static final Identifier THIRST_HALF = Constants.modId("textures/gui/sprites/hud/thirst_half.png");
+    private static final Identifier THIRST_FULL_THIRSTY = Constants.hudTextureId("thirst_full_thirsty");
+    private static final Identifier THIRST_EMPTY_THIRSTY = Constants.hudTextureId("thirst_empty_thirsty");
+    private static final Identifier THIRST_HALF_THIRSTY = Constants.hudTextureId("thirst_half_thirsty");
 
     private static final int SIZE = 9;
 
     private static final RandomPulse randomPulse = RandomPulse.builder(100)
-            .origin(0).bound(100).probability(5).build();
+            .origin(0)
+            .bound(100)
+            .probability(5)
+            .build();
+
     private static int counter = 0;
     private static boolean updateOnce = false;
 
@@ -39,6 +48,8 @@ public class ThirstHud {
      */
     public static void extractRenderState(GuiGraphicsExtractor graphics, @SuppressWarnings("unused") DeltaTracker deltaTracker) {
         int thirst = ThirstClientManager.getThirst();
+        boolean hasThirstyEffect = ThirstClientManager.hasThirstyEffect();
+//        System.out.println("thirst: " + hasThirstyEffect);
 
         randomPulse.tick();
 
@@ -67,13 +78,13 @@ public class ThirstHud {
             int color;
 
             if (thirstForIcon >= 2) {
-                texture = THIRST_FULL;
+                texture = hasThirstyEffect ? THIRST_FULL_THIRSTY : THIRST_FULL;
                 color = 0xFFFFFFFF;
             } else if (thirstForIcon == 1) {
-                texture = THIRST_HALF;
+                texture = hasThirstyEffect ? THIRST_HALF_THIRSTY : THIRST_HALF;
                 color = 0xFFFF67FF; // <--- You love to see it ;) Boring joke, bruh...
             } else {
-                texture = THIRST_EMPTY;
+                texture = hasThirstyEffect ? THIRST_EMPTY_THIRSTY : THIRST_EMPTY;
                 color = 0xFFFF00FF;
             }
 

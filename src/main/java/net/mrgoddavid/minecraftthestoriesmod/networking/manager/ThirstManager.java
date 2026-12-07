@@ -2,7 +2,6 @@ package net.mrgoddavid.minecraftthestoriesmod.networking.manager;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.mrgoddavid.minecraftthestoriesmod.effect.MtsEffects;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 
 /**

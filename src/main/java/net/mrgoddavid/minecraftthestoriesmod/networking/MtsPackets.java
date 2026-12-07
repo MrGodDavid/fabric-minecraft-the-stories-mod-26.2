@@ -16,6 +16,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
  * @author Mr. GodDavid
  * @since 9/17/2026
  */
+@SuppressWarnings("SpellCheckingInspection")
 public class MtsPackets {
 
     // These payloads are sent from Server to Client (S2C) ---> CLIENTBOUND

@@ -25,6 +25,8 @@ import java.util.List;
 @SuppressWarnings({"SpellCheckingInspection"})
 public final class Constants {
 
+    private static final String PATH = Constants.Paths.PATH_TO_HUD_TEXTURES.toString();
+
     public static void initialize() {
         MtsLogger.init("Constants");
         Universal.initialize();
@@ -60,6 +62,10 @@ public final class Constants {
         return "key." + MinecraftTheStoriesMod.MOD_ID + "." + name;
     }
 
+    public static Identifier hudTextureId(@NonNull final String name) {
+        return Constants.modId(Constants.Paths.PATH_TO_HUD_TEXTURES.toString().concat(name).concat(".png"));
+    }
+
     /**
      * @author Mr. GodDavid
      * @since 11/25/2026
@@ -87,24 +93,27 @@ public final class Constants {
 
     public static final class Paths {
 
-        public static final Directory PATH_TO_PARTICLE_ATLAS;
-        public static final Directory PATH_TO_PARTICLE_FRAMES;
+        public static final Directory PATH_TO_PARTICLE_ATLAS = Directory.builder()
+                .src().main_dir().resources()
+                .assets()
+                .minecraft_the_stories_mod()
+                .textures()
+                .atlases().build();
 
-        static {
-            PATH_TO_PARTICLE_ATLAS = Directory.builder()
-                    .src().main_dir().resources()
-                    .assets()
-                    .minecraft_the_stories_mod()
-                    .textures()
-                    .atlases().build();
-            PATH_TO_PARTICLE_FRAMES = Directory.builder()
-                    .src().main_dir().resources()
-                    .assets()
-                    .minecraft_the_stories_mod()
-                    .textures()
-                    .particle()
-                    .build();
-        }
+        public static final Directory PATH_TO_PARTICLE_FRAMES = Directory.builder()
+                .src().main_dir().resources()
+                .assets()
+                .minecraft_the_stories_mod()
+                .textures()
+                .particle()
+                .build();
+
+        public static final Directory PATH_TO_HUD_TEXTURES = Directory.builder()
+                .textures()
+                .gui()
+                .sprites()
+                .hud()
+                .build();
     }
 
     /**
