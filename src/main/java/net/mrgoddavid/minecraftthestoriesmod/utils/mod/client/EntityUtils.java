@@ -97,7 +97,7 @@ public final class EntityUtils {
      * @param self               the centered living entity. The center of the searching area.
      * @param searchedClass      the class of entity will be searched.
      * @param selectionPredicate rules for filtering the valid target living entities.
-     * @param radius             search radius/distance.
+     * @param radius             search radius or distance.
      * @param <S>                type of the living entity in the center of the search circle.
      * @param <T>                type of the targeted living entity that is being searched.
      * @return the closets entity that fits all the previous criteria.s
@@ -150,6 +150,13 @@ public final class EntityUtils {
         double x = mob.getX() - pos.getX();
         double y = mob.getY() - pos.getY();
         double z = mob.getZ() - pos.getZ();
+        return x * x + y * y + z * z;
+    }
+
+    public static double distanceSqBetweenMobAndMob(LivingEntity mob1, LivingEntity mob2) {
+        double x = mob1.getX() - mob2.getX();
+        double y = mob1.getY() - mob2.getY();
+        double z = mob1.getZ() - mob2.getZ();
         return x * x + y * y + z * z;
     }
 

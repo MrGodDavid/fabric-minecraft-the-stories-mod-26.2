@@ -51,6 +51,7 @@ public final class WoodlinEventRegistries {
                         player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 600, 1, false, true, true));
                     } else {
                         // TODO
+                        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 600, 1, false, true, true));
                     }
                 }
                 // CHERRINIA

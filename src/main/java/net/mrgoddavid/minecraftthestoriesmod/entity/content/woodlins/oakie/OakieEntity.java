@@ -15,12 +15,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsDamageTypes;
+import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.PrimitiveShapedAOEWoodlin;
+import net.mrgoddavid.minecraftthestoriesmod.utils.list.ListsOperator;
+import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBiomeGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBlockGoal;
@@ -68,14 +70,13 @@ import java.util.function.Predicate;
  * @since 10/16/2026
  */
 @SuppressWarnings({"NullableProblems", "resource", "SpellCheckingInspection"})
-public class OakieEntity extends AbstractWoodlinEntity {
+public class OakieEntity extends AbstractWoodlinEntity implements PrimitiveShapedAOEWoodlin<OakieEntity> {
 
     public static final int HEALING_RADIUS = 5;
     public static final float MIN_NOTICE_NEEDS_HEALING_DISTANCE = 6.0F;
     public static final float MAX_NOTICE_NEEDS_HEALING_DISTANCE = 18.0F;
-    private static final List<ResourceKey<Biome>> OAKIE_FORBIDDEN_BIOMES = List.of(
-            Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.SNOWY_SLOPES, Biomes.SNOWY_TAIGA,
-            Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA
+    private static final List<ResourceKey<Biome>> OAKIE_FORBIDDEN_BIOMES = ListsOperator.addition(
+            Constants.BIOMES.SNOWY_BIOMES, Constants.BIOMES.SAVANNA_BIOMES
     );
     public final AnimationState healAnimationState = new AnimationState();
     private final Timer campFireHurtCoolDown = new Timer(40);
@@ -164,6 +165,7 @@ public class OakieEntity extends AbstractWoodlinEntity {
     @Override
     protected void addAdditionalEntityServerSideTick(ServerLevel level) {
         this.burnByFireSourceBlocks(level);
+
     }
 
     @Override
@@ -210,6 +212,16 @@ public class OakieEntity extends AbstractWoodlinEntity {
 
     private boolean anyFireSourceBlock(BlockState blockState) {
         return this.isFireblocks(blockState) || this.isCampfires(blockState) || this.isLava(blockState);
+    }
+
+    @Override
+    protected boolean selectLivingEntitiesInAOE(LivingEntity entity) {
+        return this.circularAOESelection(entity);
+    }
+
+    @Override
+    public @NonNull OakieEntity self() {
+        return this;
     }
 
     /**

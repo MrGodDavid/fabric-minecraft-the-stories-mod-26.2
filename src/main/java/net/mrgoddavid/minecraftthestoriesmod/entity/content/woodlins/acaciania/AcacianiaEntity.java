@@ -21,6 +21,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.PrimitiveShapedAOEWoodlin;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBiomeGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBlockGoal;
@@ -48,7 +49,7 @@ import java.util.function.Predicate;
  * @since 11/6/2026
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class AcacianiaEntity extends AbstractWoodlinEntity {
+public class AcacianiaEntity extends AbstractWoodlinEntity implements PrimitiveShapedAOEWoodlin<AcacianiaEntity> {
 
     private static final List<ResourceKey<Biome>> ACACIANIA_FORBIDDEN_BIOMES = List.of(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, Biomes.SPARSE_JUNGLE);
     public static final int SPEED_BOOST_RADIUS = 5;
@@ -132,6 +133,16 @@ public class AcacianiaEntity extends AbstractWoodlinEntity {
 
     @Override
     protected void addAdditionalEntityServerSideTick(ServerLevel level) {
+    }
+
+    @Override
+    protected boolean selectLivingEntitiesInAOE(LivingEntity entity) {
+        return this.circularAOESelection(entity);
+    }
+
+    @Override
+    public @NonNull AcacianiaEntity self() {
+        return this;
     }
 
     /**

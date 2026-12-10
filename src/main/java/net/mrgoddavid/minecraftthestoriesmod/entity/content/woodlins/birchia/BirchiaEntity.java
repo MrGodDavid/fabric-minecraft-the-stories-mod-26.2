@@ -17,16 +17,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntity;
+import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.PrimitiveShapedAOEWoodlin;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.WoodlinContext;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author Mr. GodDavid
  * @since 11/15/2026
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class BirchiaEntity extends AbstractWoodlinEntity {
+public class BirchiaEntity extends AbstractWoodlinEntity implements PrimitiveShapedAOEWoodlin<BirchiaEntity> {
 
     public static final double JUMP_BOOSE_RADIUS = 15.0D;
     public final AnimationState jumpBoostAnimationState = new AnimationState();
@@ -105,5 +107,15 @@ public class BirchiaEntity extends AbstractWoodlinEntity {
     @Override
     protected void addAdditionalEntityServerSideTick(ServerLevel level) {
 
+    }
+
+    @Override
+    public @NonNull BirchiaEntity self() {
+        return this;
+    }
+
+    @Override
+    protected boolean selectLivingEntitiesInAOE(LivingEntity entity) {
+        return this.equilibriumTriangleAOESelection(entity);
     }
 }

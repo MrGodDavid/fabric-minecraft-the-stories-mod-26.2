@@ -25,8 +25,6 @@ import java.util.List;
 @SuppressWarnings({"SpellCheckingInspection"})
 public final class Constants {
 
-    private static final String PATH = Constants.Paths.PATH_TO_HUD_TEXTURES.toString();
-
     public static void initialize() {
         MtsLogger.init("Constants");
         Universal.initialize();
@@ -78,6 +76,14 @@ public final class Constants {
 
         public static final List<ResourceKey<Biome>> BADLAND_BIOMES = Lists.newArrayList(
                 Biomes.BADLANDS, Biomes.WOODED_BADLANDS, Biomes.ERODED_BADLANDS
+        );
+
+        public static final List<ResourceKey<Biome>> SNOWY_BIOMES = Lists.newArrayList(
+                Biomes.SNOWY_BEACH, Biomes.SNOWY_PLAINS, Biomes.SNOWY_SLOPES, Biomes.SNOWY_TAIGA
+        );
+
+        public static final List<ResourceKey<Biome>> SAVANNA_BIOMES = Lists.newArrayList(
+                Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.WINDSWEPT_SAVANNA
         );
     }
 

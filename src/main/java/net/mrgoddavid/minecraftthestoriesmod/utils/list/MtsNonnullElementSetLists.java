@@ -32,8 +32,17 @@ public class MtsNonnullElementSetLists {
         }
 
         @SafeVarargs
-        public static <A, B> NonnullPairList<A, B> of (final MtsElementSets.Pair<A, B> defaultValue, MtsElementSets.Pair<A, B>... elements) {
+        public static <A, B> NonnullPairList<A, B> of(final MtsElementSets.Pair<A, B> defaultValue, MtsElementSets.Pair<A, B>... elements) {
             return new NonnullPairList<>(Arrays.asList(elements), defaultValue);
+        }
+
+        @SafeVarargs
+        public static <A, B> NonnullPairList<A, B> of(MtsElementSets.Pair<A, B>... elements) {
+            return new NonnullPairList<>(Arrays.asList(elements), elements[0]);
+        }
+
+        public static <A, B> NonnullPairList<A, B> asNonnullList(List<MtsElementSets.Pair<A, B>> elements) {
+            return new NonnullPairList<>(elements, elements.getFirst());
         }
     }
 
@@ -52,7 +61,7 @@ public class MtsNonnullElementSetLists {
         }
 
         @SafeVarargs
-        public static <A, B, C> NonnullTrioList<A, B, C> of (final MtsElementSets.Trio<A, B, C> defaultValue, MtsElementSets.Trio<A, B, C>... elements) {
+        public static <A, B, C> NonnullTrioList<A, B, C> of(final MtsElementSets.Trio<A, B, C> defaultValue, MtsElementSets.Trio<A, B, C>... elements) {
             return new NonnullTrioList<>(Arrays.asList(elements), defaultValue);
         }
     }

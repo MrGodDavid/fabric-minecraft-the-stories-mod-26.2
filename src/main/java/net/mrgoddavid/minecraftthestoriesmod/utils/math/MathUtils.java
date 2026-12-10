@@ -2,7 +2,10 @@ package net.mrgoddavid.minecraftthestoriesmod.utils.math;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
+import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsNonnullElementSetLists;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 
@@ -19,20 +22,30 @@ public final class MathUtils {
         ErrorMessageBuilder.infoAndThrow(this.getClass(), ThrowReason.INSTANTIATE_UTIL_CLASS);
     }
 
-//    public static Vec3 slerp(Vector3f a, Vector3f b, float t) {
-//        Vector3f aHat = new Vector3f(a).normalize();
-//        Vector3f bHat = new Vector3f(b).normalize();
-//        float dot = Math.clamp(aHat.dot(bHat), -1.0F, 1.0F);
-//        float theta = (float) Math.acos(dot);
-//        if (theta < 1.0E-6F) {
-//            return new Vec3(new Vector3f(aHat).lerp(bHat, t).normalize());
-//        }
-//        float sinTheta = (float) Math.sin(theta);
-//        float c = (float) (Math.sin((1.0F - t) * theta) / sinTheta);
-//        float d = (float) (Math.sin(t * theta) / sinTheta);
-//        Vector3f v = new Vector3f(aHat).mul(c).add(new Vector3f(bHat).mul(d)).normalize();
-//        return new Vec3(v);
-//    }
+    public static <T extends Double, S extends Double> boolean pointInsidePolygon(Vec3 point, MtsNonnullElementSetLists.NonnullPairList<T, S> points) {
+        int vertexCount = points.size();
+        if (vertexCount < 2) return false;
+
+        double px = point.x;
+        double pz = point.z;
+        boolean inside = false;
+        int j = vertexCount - 1;
+        for (int i = 0; i < vertexCount; i++) {
+            double xi = points.get(i).first();
+            double zi = points.get(i).second();
+            double xj = points.get(j).first();
+            double zj = points.get(j).second();
+            boolean straddlesZ = (zi > pz) != (zj > pz);
+            if (straddlesZ) {
+                double intersectX = xi + (pz - zi) * (xj - xi) / (zj - zi);
+                if (px < intersectX) {
+                    inside = !inside;
+                }
+            }
+            j = i;
+        }
+        return inside;
+    }
 
     public static double magnitudeSqOf(Vec3 v) {
         return v.x() * v.x() + v.y() * v.y() + v.z() * v.z();
