@@ -3,7 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.player.Player;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 
 /**
  * @author Mr. GodDavid
@@ -33,6 +33,6 @@ public class AnimalAggressionMeleeGoal extends MeleeAttackGoal {
     }
 
     private boolean animalAggression(Player player) {
-        return player.isAlive() && !player.isSpectator() && !player.isCreative() && player.hasEffect(MtsEffects.PUBLIC_ENEMY);
+        return player.isAlive() && !player.isSpectator() && !player.isCreative() && player.hasEffect(MtsMobEffects.PUBLIC_ENEMY);
     }
 }

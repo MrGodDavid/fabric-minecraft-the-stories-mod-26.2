@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsDamageTypes;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntity;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffect;
 
 import java.util.List;
 
@@ -15,17 +16,17 @@ import java.util.List;
  * @author Mr. GodDavid
  * @since 10/18/2026
  */
-public class LeechOfOakieEffect extends MobEffect {
+public class LeechOfOakieEffect extends MtsMobEffect {
 
     public LeechOfOakieEffect(MobEffectCategory category, int color) {
         super(category, color);
     }
 
     @Override
-    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    protected boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         mob.hurtServer(serverLevel, MtsDamageTypes.create(serverLevel, MtsDamageTypes.LEECH_OF_OAKIE), 0.25f * (amplification + 1));
         this.spreadEffectToOtherEnemies(serverLevel, mob, amplification);
-        return super.applyEffectTick(serverLevel, mob, amplification);
+        return true;
     }
 
     private void spreadEffectToOtherEnemies(ServerLevel serverLevel, LivingEntity livingEntity, int amplification) {
@@ -41,10 +42,5 @@ public class LeechOfOakieEffect extends MobEffect {
                 }
             }
         }
-    }
-
-    @Override
-    public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
-        return true;
     }
 }

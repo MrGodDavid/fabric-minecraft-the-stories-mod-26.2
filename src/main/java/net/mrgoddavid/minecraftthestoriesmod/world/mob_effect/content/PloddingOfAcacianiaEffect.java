@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffect;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Map;
@@ -22,7 +23,7 @@ import java.util.WeakHashMap;
  * @since 11/22/2026
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class PloddingOfAcacianiaEffect extends MobEffect {
+public class PloddingOfAcacianiaEffect extends MtsMobEffect {
 
     private static final Identifier SPEED_MODIFIER_ID = Constants.modId("plodding_of_acaciania");
     private static final Map<UUID, MovementTracker> TRACKERS = new WeakHashMap<>();
@@ -34,7 +35,7 @@ public class PloddingOfAcacianiaEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(@NonNull ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    protected boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         MovementTracker tracker = TRACKERS.computeIfAbsent(mob.getUUID(), id -> new MovementTracker(mob.position()));
         Vec3 currentPos = mob.position();
         double dx = currentPos.x() - tracker.lastPos.x();
@@ -45,7 +46,7 @@ public class PloddingOfAcacianiaEffect extends MobEffect {
             tracker.totalDistance += horizontalDistance;
             this.updateSpeedMofidier(mob, tracker.totalDistance, amplification);
         }
-        return super.applyEffectTick(serverLevel, mob, amplification);
+        return true;
     }
 
     private void updateSpeedMofidier(LivingEntity mob, double distance, int amplification) {
@@ -65,11 +66,6 @@ public class PloddingOfAcacianiaEffect extends MobEffect {
         if (speedAttribute != null) {
             speedAttribute.removeModifier(SPEED_MODIFIER_ID);
         }
-    }
-
-    @Override
-    public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
-        return true;
     }
 
     /**

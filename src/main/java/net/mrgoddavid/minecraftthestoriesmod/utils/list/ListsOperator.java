@@ -20,7 +20,11 @@ public final class ListsOperator {
         return sum;
     }
 
-    public static List<MtsElementSets.Pair<Double, Double>> operationMap(Stream<MtsElementSets.Pair<Double, Double>> list, Function<Double, Double> mappingFunctionX,  Function<Double, Double> mappingFunctionZ) {
+    public static List<MtsElementSets.Pair<Double, Double>> operationMap(
+            Stream<MtsElementSets.Pair<Double, Double>> list,
+            Function<Double, Double> mappingFunctionX,
+            Function<Double, Double> mappingFunctionZ
+    ) {
         return list.map(point -> {
             double scaledX = mappingFunctionX.apply(point.first());
             double scaledZ = mappingFunctionZ.apply(point.second());

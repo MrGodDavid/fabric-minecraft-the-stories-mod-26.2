@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.mrgoddavid.minecraftthestoriesmod.advancement_trigger.MtsAdvancementTriggers;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsDamageTypes;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntity;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.oakie.OakieEntity;
 import net.mrgoddavid.minecraftthestoriesmod.event.content.StructureEnterCallback;
@@ -151,7 +151,7 @@ public final class MtsServerTickEventRegistries {
 
     private static void grantsPublicEnemyEffectIfWearingFullAmethystArmor(ServerPlayer player) {
         if (hasFullAmethystArmor(player)) {
-            player.addEffect(new MobEffectInstance(MtsEffects.PUBLIC_ENEMY, 40, 0, true, true, true));
+            player.addEffect(new MobEffectInstance(MtsMobEffects.PUBLIC_ENEMY, 40, 0, true, true, true));
         }
 
     }

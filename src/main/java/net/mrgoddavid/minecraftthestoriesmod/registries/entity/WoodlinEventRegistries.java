@@ -3,7 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.registries.entity;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.monster.Enemy;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntity;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.acaciania.AcacianiaEntity;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.birchia.BirchiaEntity;
@@ -37,10 +37,10 @@ public final class WoodlinEventRegistries {
                 case AcacianiaEntity _ -> {
                     if (grantExtraEffects) {
                         player.addEffect(new MobEffectInstance(MobEffects.SPEED, 600, 1, false, true, true));
-                        player.addEffect(new MobEffectInstance(MtsEffects.ENERGETIC, 600, 1, false, true, true));
+                        player.addEffect(new MobEffectInstance(MtsMobEffects.ENERGETIC, 600, 1, false, true, true));
 
                     } else {
-                        if (!player.hasEffect(MtsEffects.PLODDING_OF_ACACIANIA)) {
+                        if (!player.hasEffect(MtsMobEffects.PLODDING_OF_ACACIANIA)) {
                             player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 600, 1, false, true, true));
                         }
                     }
@@ -49,15 +49,17 @@ public final class WoodlinEventRegistries {
                 case BirchiaEntity _ -> {
                     if (grantExtraEffects) {
                         player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 600, 1, false, true, true));
+
                     } else {
-                        // TODO
-                        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 600, 1, false, true, true));
+                        player.addEffect(new MobEffectInstance(MtsMobEffects.CRAWLING_OF_BIRCHIA, 600, 1, false, true, true));
                     }
                 }
                 // CHERRINIA
                 case CherriniaEntity _ -> {
                     if (grantExtraEffects) {
                         player.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 300, 2, false, true, true));
+                    } else {
+                        player.addEffect(new MobEffectInstance(MtsMobEffects.ENTICING_OF_CHERRINIA, 300, 2, false, true, true));
                     }
                 }
                 // DENSE OAKIE
@@ -79,7 +81,7 @@ public final class WoodlinEventRegistries {
                         player.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 0, false, true, true));
 
                     } else {
-                        if (!player.hasEffect(MtsEffects.LEECH_OF_OAKIE)) {
+                        if (!player.hasEffect(MtsMobEffects.LEECH_OF_OAKIE)) {
                             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 0, false, true, true));
                         }
                     }
@@ -108,8 +110,21 @@ public final class WoodlinEventRegistries {
                     }
                 }
                 case BirchiaEntity _ -> {
+                    if (entity instanceof Enemy) {
+                        entity.addEffect(new MobEffectInstance(MtsMobEffects.CRAWLING_OF_BIRCHIA, 160, 1, false, true, true));
+
+                    } else if (entity instanceof AbstractWoodlinEntity otherWoodlin) {
+                        if (!(entity instanceof DenseOakieEntity || entity instanceof LightOakieEntity)) {
+                            otherWoodlin.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 160, 1, false, true, true));
+                        }
+                    }
                 }
                 case CherriniaEntity _ -> {
+                    if (isEnchanting) {
+                        if (entity instanceof Enemy) {
+                            entity.addEffect(new MobEffectInstance(MtsMobEffects.ENTICING_OF_CHERRINIA, 160, 2, false, true, true));
+                        }
+                    }
                 }
                 case DenseOakieEntity _ -> {
                 }
@@ -122,7 +137,7 @@ public final class WoodlinEventRegistries {
                         oakie.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 2, false, true, true));
 
                     } else if (entity instanceof Enemy) {
-                        entity.addEffect(new MobEffectInstance(MtsEffects.LEECH_OF_OAKIE, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1), false, true, true));
+                        entity.addEffect(new MobEffectInstance(MtsMobEffects.LEECH_OF_OAKIE, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1), false, true, true));
                     }
                 }
                 case LightOakieEntity _ -> {

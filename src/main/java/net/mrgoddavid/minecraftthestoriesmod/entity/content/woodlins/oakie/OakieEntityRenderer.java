@@ -20,7 +20,8 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.math.MathUtils;
 @SuppressWarnings({"NullableProblems", "SpellCheckingInspection"})
 public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEntity, OakieEntityRenderState, OakieEntityModel> {
 
-    private static final int OAKIE_ENCHANTING_STAFF_GLOWING_COLOR = MathUtils.argbToColor(255, 3, 2, 8);
+    private static final int OAKIE_ENCHANTING_STAFF_GLOWING_COLOR = MathUtils.argbToColor(255, 182, 232, 23);
+    private static final int OAKIE_NORMAL_STAFF_GLOWING_COLOR = MathUtils.argbToColor(255, 85, 148, 26);
 
     public OakieEntityRenderer(EntityRendererProvider.Context context) {
         super(context, new OakieEntityModel(context.bakeLayer(MtsEntityModelLayers.OAKIE)), 0.2f);
@@ -64,7 +65,7 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
      * Y = (R x 0.299) + (G x 0.587) + (B x 0.114)
      */
     private int selectStaffGlowingColor(OakieEntity oakie) {
-        return oakie.isEnchanting() ? OAKIE_ENCHANTING_STAFF_GLOWING_COLOR : 0;
+        return oakie.isEnchanting() ? OAKIE_ENCHANTING_STAFF_GLOWING_COLOR : OAKIE_NORMAL_STAFF_GLOWING_COLOR;
     }
 
     @Override

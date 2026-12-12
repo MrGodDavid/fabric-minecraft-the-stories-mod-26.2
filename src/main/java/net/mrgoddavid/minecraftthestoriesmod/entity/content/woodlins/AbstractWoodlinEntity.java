@@ -28,7 +28,7 @@ import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.client.EntityUtils;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBiomeGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.oakie.OakieEntity;
 import net.mrgoddavid.minecraftthestoriesmod.event.content.WoodlinEntityInteractionEvents;
@@ -353,7 +353,7 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
 
     // todo add special effects for other woodlins.
     private boolean livingEntityNotCursedByWoodlins(LivingEntity livingEntity) {
-        return !livingEntity.hasEffect(MtsEffects.LEECH_OF_OAKIE);
+        return !livingEntity.hasEffect(MtsMobEffects.LEECH_OF_OAKIE);
     }
 
     protected final void tryToTame(Player player) {
@@ -516,7 +516,7 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
                 return;
             }
 
-            if (this.coolDownTimer.pass(() -> true)) {
+            if (this.coolDownTimer.pass(Timer.Criterion.ALWAYS_TRUE)) {
                 this.applyCurse();
                 this.coolDownTimer.reset();
             }

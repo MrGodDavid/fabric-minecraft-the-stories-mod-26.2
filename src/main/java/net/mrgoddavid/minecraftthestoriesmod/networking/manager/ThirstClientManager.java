@@ -3,7 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.networking.manager;
 import net.minecraft.world.entity.player.Player;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 
 /**
  * @author Mr. GodDavid
@@ -31,7 +31,7 @@ public class ThirstClientManager {
     }
 
     public static void tick(Player player) {
-        setHasThirstyEffect(player.hasEffect(MtsEffects.THIRSTY));
+        setHasThirstyEffect(player.hasEffect(MtsMobEffects.THIRSTY));
     }
 
     public static void setHasThirstyEffect(boolean hasThirstyEffect) {

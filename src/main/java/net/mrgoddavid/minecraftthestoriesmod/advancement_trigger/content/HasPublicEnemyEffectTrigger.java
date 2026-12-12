@@ -1,7 +1,7 @@
 package net.mrgoddavid.minecraftthestoriesmod.advancement_trigger.content;
 
 import net.mrgoddavid.minecraftthestoriesmod.advancement_trigger.AbstractHasMobEffectTrigger;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 
 /**
  * @author Mr. GodDavid
@@ -10,6 +10,6 @@ import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
 public class HasPublicEnemyEffectTrigger extends AbstractHasMobEffectTrigger {
 
     public HasPublicEnemyEffectTrigger() {
-        super(MtsEffects.PUBLIC_ENEMY);
+        super(MtsMobEffects.PUBLIC_ENEMY);
     }
 }

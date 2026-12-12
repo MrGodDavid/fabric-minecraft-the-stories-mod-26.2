@@ -23,7 +23,7 @@ import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsDamageTypes;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.PrimitiveShapedAOEWoodlin;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.ListsOperator;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBiomeGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBlockGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntity;
@@ -270,7 +270,7 @@ public class OakieEntity extends AbstractWoodlinEntity implements PrimitiveShape
 
         @Override
         protected @NonNull Holder<MobEffect> getTypeOfPunishmentEffect() {
-            return MtsEffects.LEECH_OF_OAKIE;
+            return MtsMobEffects.LEECH_OF_OAKIE;
         }
     }
 

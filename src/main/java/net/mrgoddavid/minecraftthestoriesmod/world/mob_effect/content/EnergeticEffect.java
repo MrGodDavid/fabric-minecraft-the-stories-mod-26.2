@@ -13,6 +13,7 @@ import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
 import net.mrgoddavid.minecraftthestoriesmod.utils.math.MathUtils;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffect;
 
 import java.util.ArrayList;
 
@@ -21,7 +22,7 @@ import java.util.ArrayList;
  * @since 11/11/2026
  */
 @SuppressWarnings("NullableProblems")
-public class EnergeticEffect extends MobEffect {
+public class EnergeticEffect extends MtsMobEffect {
 
     private static final int GOLDEN_COLOR = MathUtils.rgbaToArgb(0xFFD505FF);
     private static final int BLUE_COLOR = MathUtils.rgbaToArgb(0x00B0D4FF);
@@ -33,13 +34,13 @@ public class EnergeticEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    protected boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         if (mob instanceof Player player) {
             this.restoreHungerAndHydration(player);
             this.accelerateHarmfulEffects(player);
             this.spawnDualColorParticles(serverLevel, mob);
         }
-        return super.applyEffectTick(serverLevel, mob, amplification);
+        return true;
     }
 
     private void spawnDualColorParticles(ServerLevel serverLevel, LivingEntity mob) {
@@ -52,7 +53,7 @@ public class EnergeticEffect extends MobEffect {
     private void accelerateHarmfulEffects(Player player) {
         if (player.level().isClientSide()) return;
 
-        if (TICK_TIMER.pass(() -> true)) {
+        if (TICK_TIMER.pass(Timer.Criterion.ALWAYS_TRUE)) {
             TICK_TIMER.reset();
             for (MobEffectInstance instance : new ArrayList<>(player.getActiveEffects())) {
                 Holder<MobEffect> effectHolder = instance.getEffect();
@@ -78,10 +79,5 @@ public class EnergeticEffect extends MobEffect {
         if (thirstManager != null) {
             thirstManager.restoreHydration();
         }
-    }
-
-    @Override
-    public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
-        return true;
     }
 }

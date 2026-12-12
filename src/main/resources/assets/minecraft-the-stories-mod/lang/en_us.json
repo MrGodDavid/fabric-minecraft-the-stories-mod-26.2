@@ -18,11 +18,9 @@
   "item.minecraft-the-stories-mod.strong_iron_ingot": "Strong Iron Ingot",
   "item.minecraft-the-stories-mod.strong_ruby_ingot": "Strong Ruby Ingot",
   "item.minecraft-the-stories-mod.strong_topaz_ingot": "Strong Topaz Ingot",
-
   "item.minecraft-the-stories-mod.broken_iron_pickaxe": "Broken Iron Pickaxe",
   "item.minecraft-the-stories-mod.broken_diamond_pickaxe": "Broken Diamond Pickaxe",
   "item.minecraft-the-stories-mod.public_enemy": "Public Enemy Icon",
-
   "item.minecraft-the-stories-mod.brown_bear_spawn_egg": "Brown Bear Spawn Egg",
   "item.minecraft-the-stories-mod.acaciania_spawn_egg": "Acaciania Spawn Egg",
   "item.minecraft-the-stories-mod.birchia_spawn_egg": "Birchia Spawn Egg",
@@ -34,7 +32,6 @@
   "item.minecraft-the-stories-mod.oakie_healing_ball_spawn_egg": "Oakie's Healing Ball Spawn Egg",
   "item.minecraft-the-stories-mod.light_oakie_spawn_egg": "Light Oakie Spawn Egg",
   "item.minecraft-the-stories-mod.sprucia_spawn_egg": "Sprucia Spawn Egg",
-
   "item.minecraft-the-stories-mod.strong_amethyst_axe": "Strong Amethyst Axe",
   "item.minecraft-the-stories-mod.strong_amethyst_hoe": "Strong Amethyst Hoe",
   "item.minecraft-the-stories-mod.strong_amethyst_pickaxe": "Strong Amethyst Pickaxe",
@@ -148,7 +145,6 @@
   "item.minecraft-the-stories-mod.spruce_cudgel": "Spruce Cudgel",
   "item.minecraft-the-stories-mod.spruce_stick": "Spruce Stick",
   "item.minecraft-the-stories-mod.oak_cudgel": "Oak Cudgel",
-
   "item.minecraft-the-stories-mod.rare_upgrade_scroll_stage_one": "Rare Upgrade Scroll Stage One",
   "item.minecraft-the-stories-mod.rare_upgrade_scroll_stage_two": "Rare Upgrade Scroll Stage Two",
   "item.minecraft-the-stories-mod.rare_upgrade_scroll_stage_three": "Rare Upgrade Scroll Stage Three",
@@ -161,7 +157,6 @@
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_three": "Legendary Upgrade Scroll Stage Three",
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_four": "Legendary Upgrade Scroll Stage Four",
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_five": "Legendary Upgrade Scroll Stage Five",
-
   "item.minecraft-the-stories-mod.hammer_of_crafter": "Hammer Of Crafter",
   "item.minecraft-the-stories-mod.animation_test_long_stick": "Long Stick",
   "item.minecraft-the-stories-mod.strong_iron_big_mace": "Strong Iron Big Mace",
@@ -175,16 +170,11 @@
   "item.minecraft-the-stories-mod.diamond_battle_axe": "Strong Diamond Battle Axe",
   "item.minecraft-the-stories-mod.strong_diamond_chop": "Strong Diamond Chop",
   "item.minecraft-the-stories-mod.strong_diamond_villager_soldier_axe": "Strong Diamond Villager Solider Axe",
-
   "item.minecraft-the-stories-mod.amethyst_long_knife": "Strong Amethyst Long Knife",
-
   "item.minecraft-the-stories-mod.big_mace": "Big Mace",
-
   "item.minecraft-the-stories-mod.enricher_waste_bucket": "Enricher Waste Bucket",
   "item.minecraft-the-stories-mod.blue_fuel_bucket": "Blue Fuel Bucket",
-
   "item.minecraft-the-stories-mod.story_book": "Story Book",
-
   "item.minecraft-the-stories-mod.strawberry": "Strawberry",
   "item.minecraft-the-stories-mod.raw_strawberry": "Raw Strawberry",
   "block.minecraft-the-stories-mod.strawberry_seeds": "Strawberry Seeds",
@@ -192,6 +182,10 @@
   "item.minecraft-the-stories-mod.raw_blueberry": "Raw Blueberry",
   "block.minecraft-the-stories-mod.lemon": "Lemon",
   "item.minecraft-the-stories-mod.fruit_picker": "Fruit Picker",
+
+  "item.minecraft.potion.effect.public_enemy_potion": "Potion of Public Enemy",
+  "item.minecraft.splash_potion.effect.public_enemy_potion": "Splash Potion of Public Enemy",
+  "item.minecraft.lingering_potion.effect.public_enemy_potion": "Lingering Potion of Public Enemy",
 
   "block.minecraft-the-stories-mod.deepslate_amethyst_ore": "Deepslate Amethyst Ore",
   "block.minecraft-the-stories-mod.deepslate_ruby_ore": "Deepslate Ruby Ore",
@@ -213,7 +207,6 @@
   "block.minecraft-the-stories-mod.strong_gold_block": "Strong Gold Block",
   "block.minecraft-the-stories-mod.strong_ruby_block": "Strong Ruby Block",
   "block.minecraft-the-stories-mod.strong_topaz_block": "Strong Topaz Block",
-
   "block.minecraft-the-stories-mod.compressed_wood": "Compressed Wood",
   "block.minecraft-the-stories-mod.stripped_compressed_wood": "Stripped Compressed Wood",
   "block.minecraft-the-stories-mod.compressed_wood_log": "Compressed Wood Log",
@@ -243,27 +236,24 @@
   "block.minecraft-the-stories-mod.dense_oaklin_dirt": "Dense Oaklin Dirt",
   "block.minecraft-the-stories-mod.dense_oaklin_grass_block_snow": "Snowy Dense Oaklin Grass Block",
   "block.minecraft-the-stories-mod.dense_oaklin_mycelium": "Dense Oaklin Mycelium",
-
   "block.minecraft-the-stories-mod.strong_amethyst_fence": "Strong Amethyst Fence",
   "block.minecraft-the-stories-mod.strong_amethyst_fence_gate": "Strong Amethyst Fence Gate",
   "block.minecraft-the-stories-mod.strong_amethyst_wall": "Strong Amethyst Wall",
   "block.minecraft-the-stories-mod.raw_strong_amethyst_wall": "Strong Amethyst Wall",
-
   "block.minecraft-the-stories-mod.super_crafter_default": "Super Crafter",
   "block.minecraft-the-stories-mod.enricher_default": "Enricher",
   "block.minecraft-the-stories-mod.ender_exalter": "Ender Exalter",
   "block.minecraft-the-stories-mod.ore_compressor_default": "Ore Compressor",
   "block.minecraft-the-stories-mod.squeezer_default": "Squeezer",
   "block.minecraft-the-stories-mod.woodlin_pot_default": "Woodlin Pot",
-
   "block.minecraft-the-stories-mod.strawberry_crop": "Strawberry Crop",
 
   "creative_mode_tab.mts.strong_diamond_items": "MTS Overworld Items",
   "creative_mode_tab.mts.strong_diamond_blocks": "MTS Overworld Blocks",
   "creative_mode_tab.mts.epic_upgrade_scroll_stage_four": "Mts Upgrade Scrolls",
 
-  "death.attack.leech_of_oakie":"%s was too happy about being cursed by the Oakies.",
-  "death.attack.leech_of_oakie.player":"%1s was cursed to death while trying to flee from %2s.",
+  "death.attack.leech_of_oakie": "%s was too happy about being cursed by the Oakies.",
+  "death.attack.leech_of_oakie.player": "%1s was cursed to death while trying to flee from %2s.",
   "death.attack.thirst": "%s forgot to drink water.",
   "death.attack.thirst.player": "%2s forgot to remind %1s to drink water.",
   "death.attack.cudgel_bonk": "%s experienced Bonk Force.",
@@ -271,11 +261,10 @@
   "death.attack.oakie_burn": "%s turned into a piece of charcoal.",
   "death.attack.oakie_burn.player": "%2s turned %1s into a piece of charcoal.",
   "death.attack.end_suffocation": "%s forgot his astronomy class in high school.",
-  "death.attack.end_suffocation.player": "%2s forgot to notice %1s to wear oxygen helmet",
+  "death.attack.end_suffocation.player": "%2s forgot to notice %1s to wear oxygen helmet...",
 
   "entity.minecraft-the-stories-mod.brown_bear": "Brown Bear",
   "entity.minecraft-the-stories-mod.target_dummy": "Target Dummy",
-
   "entity.minecraft-the-stories-mod.acaciania": "Acaciania",
   "entity.minecraft-the-stories-mod.birchia": "Birchia",
   "entity.minecraft-the-stories-mod.cherrinia": "Cherrinia",
@@ -291,16 +280,18 @@
   "tooltip.minecraft-the-stories.blue_fuel_bucket.shift_down": "A bucket of organic fuel, which is used for powering strange machines. Do not underestimate the power of nature.",
   "tooltip.minecraft-the-stories-mod.shift_down": "Press §eShift§r for more information!",
   "container.minecraft-the-stories.story_book": "Story Book",
-
   "book.minecraft-the-stories-mod.page_next": "Next Page",
   "book.minecraft-the-stories-mod.page_previous": "Previous Page",
   "book.minecraft-the-stories-mod.pageIndicator": "%1$s",
-
   "sound.minecraft-the-stories-mod.bonk": "Bonk",
 
   "key.category.minecraftthestoriesmod.gameplay": "MTS Gameplay",
   "key.minecraft-the-stories-mod.dodge_roll": "Dodge Roll",
 
+  "effect.minecraft-the-stories-mod.enticing_of_cherrinia": "Enticing Of Cherrinia",
+  "effect.minecraft-the-stories-mod.enticing_of_cherrinia.description": "A great effect of confusing your enemy so that they attack each other. However, it is not a great idea to try it by yourself! ;)",
+  "effect.minecraft-the-stories-mod.crawling_of_birchia": "Crawling Of Birchia",
+  "effect.minecraft-the-stories-mod.crawling_of_birchia.description": "Birchia would never grant precious jump boost to strangers... You must do something to impress him. :)",
   "effect.minecraft-the-stories-mod.plodding_of_acaciania": "Plodding Of Acaciania",
   "effect.minecraft-the-stories-mod.plodding_of_acaciania.description": "How could you do such things to the cute Acaciania? It had so much antics! As punishment, you walk slower while you are walking...",
   "effect.minecraft-the-stories-mod.thirsty": "Thirsty",

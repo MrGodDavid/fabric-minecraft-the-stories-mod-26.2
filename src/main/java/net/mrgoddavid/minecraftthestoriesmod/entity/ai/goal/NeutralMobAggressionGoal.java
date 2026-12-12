@@ -3,7 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -60,7 +60,7 @@ public class NeutralMobAggressionGoal extends Goal {
         return player.isAlive()
                 && !player.isSpectator()
                 && !player.isCreative()
-                && player.hasEffect(MtsEffects.PUBLIC_ENEMY)
+                && player.hasEffect(MtsMobEffects.PUBLIC_ENEMY)
                 && this.neutralMob.distanceToSqr(player) <= TARGET_RANGE * TARGET_RANGE;
     }
 }

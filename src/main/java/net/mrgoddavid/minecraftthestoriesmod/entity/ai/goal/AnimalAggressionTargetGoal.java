@@ -3,7 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -52,6 +52,6 @@ public class AnimalAggressionTargetGoal extends Goal {
     }
 
     private boolean animalAggression(Player player) {
-        return player.isAlive() && !player.isSpectator() && !player.isCreative() && player.hasEffect(MtsEffects.PUBLIC_ENEMY);
+        return player.isAlive() && !player.isSpectator() && !player.isCreative() && player.hasEffect(MtsMobEffects.PUBLIC_ENEMY);
     }
 }

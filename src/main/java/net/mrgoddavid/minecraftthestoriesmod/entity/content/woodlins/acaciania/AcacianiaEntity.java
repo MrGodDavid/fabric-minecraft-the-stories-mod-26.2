@@ -22,7 +22,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.PrimitiveShapedAOEWoodlin;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsEffects;
+import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBiomeGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBlockGoal;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.brown_bear.BrownBearEntity;
@@ -158,7 +158,7 @@ public class AcacianiaEntity extends AbstractWoodlinEntity implements PrimitiveS
 
         @Override
         protected @NonNull Holder<MobEffect> getTypeOfPunishmentEffect() {
-            return MtsEffects.PLODDING_OF_ACACIANIA;
+            return MtsMobEffects.PLODDING_OF_ACACIANIA;
         }
     }
 

@@ -21,7 +21,18 @@ public class OakieStaffGlowingLayer extends EyesLayer<OakieEntityRenderState, Oa
 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, OakieEntityRenderState state, float yRot, float xRot) {
-        submitNodeCollector.order(1).submitModel(this.getParentModel(), state, poseStack, this.renderType(), lightCoords, OverlayTexture.NO_OVERLAY, state.staffGlowingColor, null, state.outlineColor, null);
+        submitNodeCollector.order(1).submitModel(
+                this.getParentModel(),
+                state,
+                poseStack,
+                this.renderType(),
+                lightCoords,
+                OverlayTexture.NO_OVERLAY,
+                state.staffGlowingColor,
+                null,
+                state.outlineColor,
+                null
+        );
     }
 
     @Override
