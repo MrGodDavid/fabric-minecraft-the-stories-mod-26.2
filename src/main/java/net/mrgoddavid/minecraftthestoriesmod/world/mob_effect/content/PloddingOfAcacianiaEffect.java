@@ -35,7 +35,7 @@ public class PloddingOfAcacianiaEffect extends MtsMobEffect {
     }
 
     @Override
-    protected boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    protected boolean defineBehaviorInThisTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         MovementTracker tracker = TRACKERS.computeIfAbsent(mob.getUUID(), id -> new MovementTracker(mob.position()));
         Vec3 currentPos = mob.position();
         double dx = currentPos.x() - tracker.lastPos.x();

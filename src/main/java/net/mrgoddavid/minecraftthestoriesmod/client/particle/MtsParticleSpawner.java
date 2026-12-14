@@ -11,6 +11,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.app.dave.RandomPulse;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
+import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
@@ -21,7 +22,7 @@ import java.util.*;
  * @author Mr. GodDavid
  * @since 10/7/2026
  */
-public final class MtsParticleSpawner {
+public final class MtsParticleSpawner implements ParticleSpawnRules {
 
     private static final float RANDOMNESS = 0.5f;
     private static final Map<EffectKey, Timer> PARTICLE_OPTIONS_TIMER_MAP = new HashMap<>();
@@ -38,17 +39,18 @@ public final class MtsParticleSpawner {
     /**
      * Spawn a particle at a point (x, y, z) in local space that is relative to the living entity.
      *
-     * @param mc           an instance of Minecraft class.
-     * @param pulse        random pulse.
-     * @param particleType type of the particle.
-     * @param entityUUID   entity's unique UUID.
-     * @param effectId     a custom string id of this effect.
-     * @param timer        custom timer.
-     * @param renderState  entity's render state.
-     * @param localX       x coordinate in the space that is relative to the living entity (spawner).
-     * @param localY       y coordinate in the space that is relative to the living entity (spawner).
-     * @param localZ       z coordinate in the space that is relative to the living entity (spawner).
-     * @param randomness   a boolean flag that gives a bit randomness to the particles.
+     * @param mc                 an instance of Minecraft class.
+     * @param pulse              random pulse.
+     * @param particleType       type of the particle.
+     * @param entityUUID         entity's unique UUID.
+     * @param effectId           a custom string id of this effect.
+     * @param timer              custom timer.
+     * @param renderState        entity's render state.
+     * @param localX             x coordinate in the space that is relative to the living entity (spawner).
+     * @param localY             y coordinate in the space that is relative to the living entity (spawner).
+     * @param localZ             z coordinate in the space that is relative to the living entity (spawner).
+     * @param randomness         a boolean flag that gives a bit of randomness to the particles.
+     * @param disableRandomPulse true if intending to disable random pulse.
      */
     public static void point(
             final Minecraft mc,
@@ -84,6 +86,23 @@ public final class MtsParticleSpawner {
         }
     }
 
+    /**
+     * Spawn the particles in a pattern of an equilibrium triangle.
+     *
+     * @param mc                 instance of Minecraft.
+     * @param pulse              the random pulse.
+     * @param particleType       type of the particle to be spawned.
+     * @param entityUUID         uuid of a living entity.
+     * @param effectID           a custom string for identifying the spawn cooldown timer.
+     * @param timer              particle spawning cooldown timer.
+     * @param renderState        render state of living entity.
+     * @param yOffset            the offset in y-axis from the source living entity's y position.
+     * @param size               the size of the triangle. (Note that th side length = 2 * size).
+     * @param density            how many particles are in between two vertices.
+     * @param rules              spawning rule.
+     * @param randomness         true if intending to have randomness for each particle.
+     * @param disableRandomPulse true if intending to disable the random pulse.
+     */
     public static void fillEquilibriumTriangle(
             final Minecraft mc,
             final RandomPulse pulse,
@@ -95,7 +114,7 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double size,
             final int density,
-            final ParticleSpawnRules.EQUILIBRIUM_TRIANGLE_FILL_RULES rules,
+            final EQUILIBRIUM_TRIANGLE_FILL_RULES rules,
             final boolean randomness,
             final boolean disableRandomPulse
     ) {
@@ -150,6 +169,23 @@ public final class MtsParticleSpawner {
         }
     }
 
+    /**
+     * Fill particle in a circular pattern.
+     *
+     * @param mc                 instance of Minecraft.
+     * @param pulse              the random pulse.
+     * @param particleType       type of the particle to be spawned.
+     * @param entityUUID         uuid of a living entity.
+     * @param effectId           a custom string for identifying the spawn cooldown timer.
+     * @param timer              particle spawning cooldown timer.
+     * @param renderState        render state of living entity.
+     * @param yOffset            the offset in y-axis from the source living entity's y position.
+     * @param radius             the size of the triangle. (Note that th side length = 2 * size).
+     * @param density            how many particles are in between two vertices.
+     * @param mode               spawning rule.
+     * @param randomness         true if intending to have randomness for each particle.
+     * @param disableRandomPulse true if intending to disable the random pulse.
+     */
     public static void fillCircle(
             final Minecraft mc,
             final RandomPulse pulse,
@@ -157,11 +193,11 @@ public final class MtsParticleSpawner {
             final UUID entityUUID,
             final String effectId,
             final Timer timer,
-            final LivingEntityRenderState renderState,
+            final @NonNull LivingEntityRenderState renderState,
             final double yOffset,
             final double radius,
             final int density,
-            final ParticleSpawnRules.CIRCLE_FILL_RULES mode,
+            final CIRCLE_FILL_RULES mode,
             final boolean randomness,
             final boolean disableRandomPulse
     ) {
@@ -228,6 +264,300 @@ public final class MtsParticleSpawner {
         }
     }
 
+    public static void regularOctagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectID,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final double size,
+            final int times,
+            final OCTAGON_SPAWN_RULES rules,
+            final boolean randomness,
+            final boolean disableRandomness
+    ) {
+        Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
+        if (canSpawn(randomPulse, effectTimer, disableRandomness)) {
+            switch (rules) {
+                case REGULAR_OCTAGON_VERTEX ->
+                        doSpawnParticleInRegularOctagon(mc, randomPulse, particleType, renderState, yOffset, size, randomness);
+                case REGULAR_OCTAGON_VERTEX_CONTINUOUS ->
+                        doSpawnParticleInContinuousRegularOctagon(mc, randomPulse, particleType, renderState, yOffset, size, times, randomness);
+                default ->
+                        ErrorMessageBuilder.infoAndThrowAtLivingEntity(renderState, ThrowReason.SWITCH_CASE_OUT_OF_SCOPE);
+            }
+            effectTimer.reset();
+        }
+    }
+
+    private static void doSpawnParticleInContinuousRegularOctagon(
+            Minecraft mc,
+            RandomPulse randomPulse,
+            ParticleOptions particleType,
+            LivingEntityRenderState renderState,
+            double yOffset,
+            double size,
+            int times,
+            boolean randomness
+    ) {
+        doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, Constants.ParticleSpawnOffsets.REGULAR_HEXAGON_CORNERS, times, randomness);
+    }
+
+    private static void doSpawnParticleInRegularOctagon(
+            Minecraft mc,
+            RandomPulse randomPulse,
+            ParticleOptions particleType,
+            LivingEntityRenderState renderState,
+            double yOffset,
+            double size,
+            boolean randomness
+    ) {
+        doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, Constants.ParticleSpawnOffsets.REGULAR_HEXAGON_CORNERS, yOffset, size, randomness);
+    }
+
+    public static void octagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectID,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final double size,
+            final int times,
+            final VertexRule vertexRule,
+            final OCTAGON_SPAWN_RULES rules,
+            final boolean randomness,
+            final boolean disableRandomness
+    ) {
+        Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
+        if (canSpawn(randomPulse, effectTimer, disableRandomness)) {
+            if (rules == OCTAGON_SPAWN_RULES.OCTAGON_VERTEX) {
+                doSpawnOctagonWithGivenVertices(mc, randomPulse, particleType, renderState, yOffset, 1, vertexRule, randomness);
+            } else if (rules == OCTAGON_SPAWN_RULES.OCTAGON_VERTEX_CONTINUOUS) {
+                doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, vertexRule.buildRule(), times, randomness);
+            }
+        }
+    }
+
+    private static void doSpawnOctagonWithGivenVertices(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final VertexRule vertexRule,
+            final boolean randomness
+    ) {
+        MtsElementSets.Pair<Double, Double>[] vertices = vertexRule.buildRule();
+        if (vertices.length > 8) {
+            throw new IllegalArgumentException("Bad argument because trying to spawn a octagonal pattern with more " +
+                    "than five vertices! :( Current number of vertices: " + vertices.length);
+        }
+        doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, vertexRule.buildRule(), yOffset, size, randomness);
+    }
+
+    public static void regularHexagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectID,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final double size,
+            final int times,
+            final HEXAGON_SPAWN_RULES rules,
+            final boolean randomness,
+            final boolean disableRandomness
+    ) {
+        Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
+        if (canSpawn(randomPulse, effectTimer, disableRandomness)) {
+            switch (rules) {
+                case REGULAR_HEXAGON_VERTEX ->
+                        doSpawnParticleInRegularHexagon(mc, randomPulse, particleType, renderState, yOffset, size, randomness);
+                case REGULAR_HEXAGON_VERTEX_CONTINUOUS ->
+                        doSpawnParticleInContinuousRegularHexagon(mc, randomPulse, particleType, renderState, yOffset, size, times, randomness);
+                default ->
+                        ErrorMessageBuilder.infoAndThrowAtLivingEntity(renderState, ThrowReason.SWITCH_CASE_OUT_OF_SCOPE);
+            }
+            effectTimer.reset();
+        }
+    }
+
+    private static void doSpawnParticleInContinuousRegularHexagon(
+            Minecraft mc,
+            RandomPulse randomPulse,
+            ParticleOptions particleType,
+            LivingEntityRenderState renderState,
+            double yOffset,
+            double size,
+            int times,
+            boolean randomness
+    ) {
+        doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, Constants.ParticleSpawnOffsets.REGULAR_HEXAGON_CORNERS, times, randomness);
+    }
+
+    private static void doSpawnParticleInRegularHexagon(
+            Minecraft mc,
+            RandomPulse randomPulse,
+            ParticleOptions particleType,
+            LivingEntityRenderState renderState,
+            double yOffset,
+            double size,
+            boolean randomness
+    ) {
+        doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, Constants.ParticleSpawnOffsets.REGULAR_HEXAGON_CORNERS, yOffset, size, randomness);
+    }
+
+    public static void hexagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectID,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final double size,
+            final int times,
+            final VertexRule vertexRule,
+            final HEXAGON_SPAWN_RULES rules,
+            final boolean randomness,
+            final boolean disableRandomness
+    ) {
+        Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
+        if (canSpawn(randomPulse, effectTimer, disableRandomness)) {
+            if (rules == HEXAGON_SPAWN_RULES.HEXAGON_VERTEX) {
+                doSpawnHexagonWithGivenVertices(mc, randomPulse, particleType, renderState, yOffset, 1, vertexRule, randomness);
+            } else if (rules == HEXAGON_SPAWN_RULES.HEXAGON_VERTEX_CONTINUOUS) {
+                doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, vertexRule.buildRule(), times, randomness);
+            }
+        }
+    }
+
+    private static void doSpawnHexagonWithGivenVertices(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final VertexRule vertexRule,
+            final boolean randomness
+    ) {
+        MtsElementSets.Pair<Double, Double>[] vertices = vertexRule.buildRule();
+        if (vertices.length > 6) {
+            throw new IllegalArgumentException("Bad argument because trying to spawn a hexagonal pattern with more " +
+                    "than five vertices! :( Current number of vertices: " + vertices.length);
+        }
+        doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, vertexRule.buildRule(), yOffset, size, randomness);
+    }
+
+    public static void regularPentagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectID,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final double size,
+            final int times,
+            final PENTAGON_SPAWN_RULES rules,
+            final boolean randomness,
+            final boolean disableRandomness
+    ) {
+        Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
+        if (canSpawn(randomPulse, effectTimer, disableRandomness)) {
+            switch (rules) {
+                case REGULAR_PENTAGON_VERTEX ->
+                        doSpawnParticleInRegularPentagon(mc, randomPulse, particleType, renderState, yOffset, size, randomness);
+                case REGULAR_PENTAGON_VERTEX_CONTINUOUS ->
+                        doSpawnParticleInContinuousRegularPentagon(mc, randomPulse, particleType, renderState, yOffset, size, times, randomness);
+                default ->
+                        ErrorMessageBuilder.infoAndThrowAtLivingEntity(renderState, ThrowReason.SWITCH_CASE_OUT_OF_SCOPE);
+            }
+            effectTimer.reset();
+        }
+    }
+
+    private static void doSpawnParticleInContinuousRegularPentagon(
+            Minecraft mc,
+            RandomPulse randomPulse,
+            ParticleOptions particleType,
+            LivingEntityRenderState renderState,
+            double yOffset,
+            double size,
+            int times,
+            boolean randomness
+    ) {
+        doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, Constants.ParticleSpawnOffsets.REGULAR_PENTAGON_CORNERS, times, randomness);
+    }
+
+    private static void doSpawnParticleInRegularPentagon(
+            Minecraft mc,
+            RandomPulse randomPulse,
+            ParticleOptions particleType,
+            LivingEntityRenderState renderState,
+            double yOffset,
+            double size,
+            boolean randomness
+    ) {
+        doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, Constants.ParticleSpawnOffsets.REGULAR_PENTAGON_CORNERS, yOffset, size, randomness);
+    }
+
+    public static void pentagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectID,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final double size,
+            final int times,
+            final VertexRule vertexRule,
+            final PENTAGON_SPAWN_RULES rules,
+            final boolean randomness,
+            final boolean disableRandomness
+    ) {
+        Timer effectTimer = getOrCreateTimer(entityUUID, effectID, timer);
+        if (canSpawn(randomPulse, effectTimer, disableRandomness)) {
+            if (rules == PENTAGON_SPAWN_RULES.PENTAGON_VERTEX) {
+                doSpawnPentagonWithGivenVertices(mc, randomPulse, particleType, renderState, yOffset, 1, vertexRule, randomness);
+            } else if (rules == PENTAGON_SPAWN_RULES.PENTAGON_VERTEX_CONTINUOUS) {
+                doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, vertexRule.buildRule(), times, randomness);
+            }
+        }
+    }
+
+    private static void doSpawnPentagonWithGivenVertices(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final VertexRule vertexRule,
+            final boolean randomness
+    ) {
+        MtsElementSets.Pair<Double, Double>[] vertices = vertexRule.buildRule();
+        if (vertices.length > 5) {
+            throw new IllegalArgumentException("Bad argument because trying to spawn a pentagonal pattern with more " +
+                    "than five vertices! :( Current number of vertices: " + vertices.length);
+        }
+        doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, vertexRule.buildRule(), yOffset, size, randomness);
+    }
+
     /**
      * Spawn particles in a triangular pattern.
      *
@@ -259,17 +589,17 @@ public final class MtsParticleSpawner {
             final double size,
             final int times,
             final VertexRule vertexRule,
-            final ParticleSpawnRules.TRIANGLE_SPAWN_RULES rules,
+            final TRIANGLE_SPAWN_RULES rules,
             final boolean randomness,
             final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
 
-        if (canSpawn(randomPulse, effectTimer,  disableRandomPulse)) {
-            if (rules == ParticleSpawnRules.TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX) {
+        if (canSpawn(randomPulse, effectTimer, disableRandomPulse)) {
+            if (rules == TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX) {
                 doSpawnTriangleWithGivenVertices(mc, randomPulse, particleType, renderState, yOffset, 1, vertexRule, randomness);
-            } else if (rules == ParticleSpawnRules.TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX_CONTINUOUS) {
-                doSpawnParticleInContinuousNormalTriangle(mc, randomPulse, particleType, renderState, yOffset, size, vertexRule.buildRule(), times, randomness);
+            } else if (rules == TRIANGLE_SPAWN_RULES.TRIANGLE_VERTEX_CONTINUOUS) {
+                doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, vertexRule.buildRule(), times, randomness);
             }
             effectTimer.reset();
         }
@@ -287,7 +617,8 @@ public final class MtsParticleSpawner {
     ) {
         MtsElementSets.Pair<Double, Double>[] vertices = vertexRule.buildRule();
         if (vertices.length > 3) {
-            throw new IllegalArgumentException("Bad argument because trying to spawn a triangular pattern with more than three vertices! :( Current number of vertices: " + vertices.length);
+            throw new IllegalArgumentException("Bad argument because trying to spawn a triangular pattern with more " +
+                    "than three vertices! :( Current number of vertices: " + vertices.length);
         }
         doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, vertexRule.buildRule(), yOffset, size, randomness);
     }
@@ -303,12 +634,12 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double size,
             final int times,
-            final ParticleSpawnRules.EQUILIBRIUM_SPAWN_RULES rules,
+            final EQUILIBRIUM_SPAWN_RULES rules,
             final boolean randomness,
             final boolean disableRandomPulse
     ) {
         Timer effectTimer = getOrCreateTimer(entityUUID, effectId, timer);
-        if (canSpawn(randomPulse, effectTimer,  disableRandomPulse)) {
+        if (canSpawn(randomPulse, effectTimer, disableRandomPulse)) {
             switch (rules) {
                 case EQUILIBRIUM_TRIANGLE_VERTEX ->
                         doSpawnParticleInEquilibriumTriangle(mc, randomPulse, particleType, renderState, yOffset, size, randomness);
@@ -318,50 +649,6 @@ public final class MtsParticleSpawner {
                         ErrorMessageBuilder.infoAndThrowAtLivingEntity(renderState, ThrowReason.SWITCH_CASE_OUT_OF_SCOPE);
             }
             effectTimer.reset();
-        }
-    }
-
-    private static void doSpawnParticleInContinuousNormalTriangle(
-            final Minecraft mc,
-            final RandomPulse randomPulse,
-            final ParticleOptions particleType,
-            final LivingEntityRenderState renderState,
-            final double yOffset,
-            final double size,
-            final MtsElementSets.Pair<Double, Double>[] vertices,
-            final int times,
-            final boolean randomness
-    ) {
-        if (mc.level == null) return;
-        if (vertices.length > 3) {
-            throw new IllegalArgumentException("Bad argument because trying to spawn a triangular pattern with more than three vertices! :( Current number of vertices: " + vertices.length);
-        }
-
-        double centerX = renderState.x;
-        double centerY = renderState.y;
-        double centerZ = renderState.z;
-        double randomX = randomness ? Mth.randomBetween(mc.level.getRandom(), -RANDOMNESS, RANDOMNESS) : 0.0d;
-        double randomZ = randomness ? Mth.randomBetween(mc.level.getRandom(), -RANDOMNESS, RANDOMNESS) : 0.0d;
-        for (int side = 0; side < 3; side++) {
-            MtsElementSets.Pair<Double, Double> firstPoint = vertices[side];
-            MtsElementSets.Pair<Double, Double> secondPoint = vertices[(side + 1) % 3];
-            double dx = (secondPoint.first() - firstPoint.first()) * size;
-            double dz = (secondPoint.second() - firstPoint.second()) * size;
-            double xStep = dx / (times + 1d);
-            double zStep = dz / (times + 1d);
-            double xOffset = firstPoint.first() * size;
-            double zOffset = firstPoint.second() * size;
-            for (int point = 0; point <= times; point++) {
-                if (randomPulse.isLock()) return;
-                mc.level.addParticle(particleType,
-                        centerX + xOffset + randomX,
-                        centerY + yOffset,
-                        centerZ + zOffset + randomZ,
-                        0.0d, 0.0d, 0.0d
-                );
-                xOffset += xStep;
-                zOffset += zStep;
-            }
         }
     }
 
@@ -375,7 +662,7 @@ public final class MtsParticleSpawner {
             final int times,
             final boolean randomness
     ) {
-        doSpawnParticleInContinuousNormalTriangle(mc, randomPulse, particleType, renderState, yOffset, size, Constants.ParticleSpawnOffsets.EQUILIBRIUM_TRIANGLE_VERTEX_OFFSET, times, randomness);
+        doSpawnParticleInContinuousPolygon(mc, randomPulse, particleType, renderState, yOffset, size, Constants.ParticleSpawnOffsets.EQUILIBRIUM_TRIANGLE_VERTEX_OFFSET, times, randomness);
     }
 
     private static void doSpawnParticleInEquilibriumTriangle(
@@ -387,7 +674,6 @@ public final class MtsParticleSpawner {
             final double size,
             final boolean randomness
     ) {
-
         doSpawnParticleClusterPatternInner(mc, randomPulse, particleType, renderState, Constants.ParticleSpawnOffsets.EQUILIBRIUM_TRIANGLE_VERTEX_OFFSET, yOffset, size, randomness);
     }
 
@@ -401,7 +687,7 @@ public final class MtsParticleSpawner {
             final LivingEntityRenderState renderState,
             final double yOffset,
             final double size,
-            final ParticleSpawnRules.SQUARE_SPAWN_RULES rules,
+            final SQUARE_SPAWN_RULES rules,
             final boolean randomness,
             final boolean disableRandomPulse
     ) {
@@ -418,7 +704,7 @@ public final class MtsParticleSpawner {
      * @param yOffset      the height, relatives to the entity's world position, of the y position of the particles.
      * @param size         how large the pattern of the particle is.
      * @param times        the number of particles IN BETWEEN the two vertices.
-     * @param rules         spawning mode.
+     * @param rules        spawning mode.
      * @param randomness   a boolean variable that controls whether the particle should have a bit of randomness while
      *                     spawning.
      */
@@ -433,7 +719,7 @@ public final class MtsParticleSpawner {
             final double yOffset,
             final double size,
             final int times,
-            final ParticleSpawnRules.SQUARE_SPAWN_RULES rules,
+            final SQUARE_SPAWN_RULES rules,
             final boolean randomness,
             final boolean disableRandomPulse
     ) {
@@ -519,7 +805,7 @@ public final class MtsParticleSpawner {
             final LivingEntityRenderState renderState,
             final double yOffset,
             final double radius,
-            final ParticleSpawnRules.CIRCLE_SPAWN_RULES rules,
+            final CIRCLE_SPAWN_RULES rules,
             final boolean randomness,
             final boolean disableRandomPulse
     ) {
@@ -635,6 +921,53 @@ public final class MtsParticleSpawner {
                     centerY,
                     centerZ + offsetXZCoordinate.second() * size + (randomness ? randomZ : 0.0d),
                     0.0d, 0.0d, 0.0d);
+        }
+    }
+
+    private static void doSpawnParticleInContinuousPolygon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final double size,
+            final MtsElementSets.Pair<Double, Double>[] vertices,
+            final int times,
+            final boolean randomness
+    ) {
+        if (mc.level == null) return;
+        if (vertices.length < 3) {
+            throw new IllegalArgumentException("Bad argument because trying to spawn a polygon pattern with less " +
+                    "than 2 vertices! :( Current number of vertices: " + vertices.length);
+        }
+
+        double centerX = renderState.x;
+        double centerY = renderState.y;
+        double centerZ = renderState.z;
+        double randomX = randomness ? Mth.randomBetween(mc.level.getRandom(), -RANDOMNESS, RANDOMNESS) : 0.0d;
+        double randomZ = randomness ? Mth.randomBetween(mc.level.getRandom(), -RANDOMNESS, RANDOMNESS) : 0.0d;
+        int numOfSides = vertices.length;
+
+        for (int side = 0; side < numOfSides; side++) {
+            MtsElementSets.Pair<Double, Double> firstPoint = vertices[side];
+            MtsElementSets.Pair<Double, Double> secondPoint = vertices[(side + 1) % numOfSides];
+            double dx = (secondPoint.first() - firstPoint.first()) * size;
+            double dz = (secondPoint.second() - firstPoint.second()) * size;
+            double xStep = dx / (times + 1d);
+            double zStep = dz / (times + 1d);
+            double xOffset = firstPoint.first() * size;
+            double zOffset = firstPoint.second() * size;
+            for (int point = 0; point <= times; point++) {
+                if (randomPulse.isLock()) return;
+                mc.level.addParticle(particleType,
+                        centerX + xOffset + randomX,
+                        centerY + yOffset,
+                        centerZ + zOffset + randomZ,
+                        0.0d, 0.0d, 0.0d
+                );
+                xOffset += xStep;
+                zOffset += zStep;
+            }
         }
     }
 

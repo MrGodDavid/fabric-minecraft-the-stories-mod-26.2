@@ -21,7 +21,7 @@ public class ThirstyEffect extends MtsMobEffect {
     }
 
     @Override
-    public boolean defineThisTickBehavior(@NonNull ServerLevel serverLevel, @NonNull LivingEntity mob, int amplification) {
+    public boolean defineBehaviorInThisTick(@NonNull ServerLevel serverLevel, @NonNull LivingEntity mob, int amplification) {
         if (mob instanceof Player player) {
             ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
             if (thirstManager != null) {

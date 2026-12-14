@@ -1,6 +1,7 @@
 package net.mrgoddavid.minecraftthestoriesmod.recipe.potion;
 
 import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
@@ -18,6 +19,7 @@ public final class MtsPotionRecipes {
 
         FabricPotionBrewingBuilder.BUILD.register(builder -> {
             builder.registerPotionRecipe(Potions.AWKWARD, Ingredient.of(MtsItems.STRONG_AMETHYST), MtsPotions.PUBLIC_ENEMY_POTION);
+            builder.registerPotionRecipe(Potions.AWKWARD, Ingredient.of(Items.ALLIUM), MtsPotions.ENTICING_POTION);
         });
     }
 }

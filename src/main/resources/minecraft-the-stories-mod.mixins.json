@@ -17,7 +17,9 @@
     "client.HudMixin",
     "client.ItemInHandRendererMixin",
     "client.PlayerItemInHandLayerMixin",
-    "client.PlayerModelMixin"
+    "client.PlayerModelMixin",
+    "client.render.LivingEntityRendererMixin",
+    "client.render.LivingEntityRenderStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,8 +1,10 @@
 package net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.cherrinia;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.birchia.BirchiaEntity;
@@ -40,12 +42,12 @@ public class CherriniaEntityRenderer extends AbstractWoodlinEntityRenderer<Cherr
 
     @Override
     protected void spawnEffectBorderParticles(CherriniaEntityRenderState state) {
-
+        Minecraft mc = Minecraft.getInstance();
     }
 
     @Override
     protected void spawnTamedWoodlinAbilityUseParticles(CherriniaEntityRenderState state) {
-
+        Minecraft mc = Minecraft.getInstance();
     }
 
     @Override

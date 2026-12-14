@@ -87,7 +87,7 @@ public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummyE
             MtsParticleSpawner.point(mc, pulse, MtsParticleTypes.VIOLET_CLOUD_PARTICLE, state.entityUUID, "violet_cloud_particle", new Timer(40), state, 16, 10, 0, false, false);
         }
 
-        if (true) {
+        if (false) {
             MtsParticleSpawner.equilibriumTriangle(
                     mc,
                     pulse,
@@ -119,6 +119,55 @@ public class TargetDummyEntityRenderer extends LivingEntityRenderer<TargetDummyE
                     false
             );
         }
+
+        if (false) {
+            MtsParticleSpawner.regularPentagon(
+                    mc,
+                    pulse,
+                    MtsParticleTypes.ORANGE_CLOUD_PARTICLE,
+                    state.entityUUID,
+                    "regular_pentagon_pattern",
+                    new Timer(40),
+                    state,
+                    0.0D,
+                    10,
+                    2,
+                    ParticleSpawnRules.PENTAGON_SPAWN_RULES.REGULAR_PENTAGON_VERTEX_CONTINUOUS,
+                    false,
+                    true
+            );
+            MtsParticleSpawner.regularHexagon(
+                    mc,
+                    pulse,
+                    MtsParticleTypes.GREEN_CLOUD_PARTICLE,
+                    state.entityUUID,
+                    "regular_pentagon_pattern",
+                    new Timer(40),
+                    state,
+                    0.0D,
+                    20,
+                    2,
+                    ParticleSpawnRules.HEXAGON_SPAWN_RULES.REGULAR_HEXAGON_VERTEX_CONTINUOUS,
+                    false,
+                    true
+            );
+            MtsParticleSpawner.regularOctagon(
+                    mc,
+                    pulse,
+                    MtsParticleTypes.VIOLET_CLOUD_PARTICLE,
+                    state.entityUUID,
+                    "regular_pentagon_pattern",
+                    new Timer(40),
+                    state,
+                    0.0D,
+                    30,
+                    2,
+                    ParticleSpawnRules.OCTAGON_SPAWN_RULES.REGULAR_OCTAGON_VERTEX_CONTINUOUS,
+                    false,
+                    true
+            );
+        }
+
         //endregion
 
 //        MtsParticleSpawner.fillCircle(mc, pulse, MtsParticleTypes.OAKIE_REGENERATION_PARTICLE, state.entityUUID, "spawn_filling_circle_1", new Timer(40), state, 0, 5, 2, ParticleSpawnMode.FILL_CIRCLE_SIXTEEN_DIR, false);

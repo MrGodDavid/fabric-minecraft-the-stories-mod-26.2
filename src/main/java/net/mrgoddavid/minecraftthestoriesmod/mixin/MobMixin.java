@@ -49,12 +49,4 @@ public abstract class MobMixin {
             this.targetSelector.addGoal(1, new NeutralMobAggressionGoal(mob));
         }
     }
-
-    @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true)
-    private void modifyEnemyTargetIfHasEnticing(LivingEntity target, CallbackInfo ci) {
-        Mob self = (Mob) (Object) this;
-        if (target != null && self.hasEffect(MtsMobEffects.ENTICING_OF_CHERRINIA) && target instanceof Enemy) {
-            ci.cancel();
-        }
-    }
 }

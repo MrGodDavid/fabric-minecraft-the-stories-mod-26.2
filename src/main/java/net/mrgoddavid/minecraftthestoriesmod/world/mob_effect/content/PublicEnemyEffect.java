@@ -17,7 +17,7 @@ public class PublicEnemyEffect extends MtsMobEffect {
     }
 
     @Override
-    public boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    public boolean defineBehaviorInThisTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         mob.setSpeed(mob.getSpeed() * 1.25f);
         return true;
     }

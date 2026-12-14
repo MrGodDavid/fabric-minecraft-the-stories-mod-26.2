@@ -27,7 +27,7 @@ public class CrawlingOfBirchia extends MtsMobEffect {
     }
 
     @Override
-    protected boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    protected boolean defineBehaviorInThisTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         if (mob.hasEffect(MobEffects.JUMP_BOOST)) {
             mob.removeEffect(MobEffects.JUMP_BOOST);
         }

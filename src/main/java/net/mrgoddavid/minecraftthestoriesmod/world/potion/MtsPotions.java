@@ -19,6 +19,10 @@ public final class MtsPotions {
             "public_enemy_potion", new MobEffectInstance(MtsMobEffects.PUBLIC_ENEMY, 1200, 0, false, true, true)
     ));
 
+    public static final Holder<Potion> ENTICING_POTION = register("enticing_potion", new Potion(
+            "enticing_potion", new MobEffectInstance(MtsMobEffects.ENTICING_OF_CHERRINIA, 1200, 0, false, true, true)
+    ));
+
     private static Holder<Potion> register(String name, Potion potion) {
         return Registry.registerForHolder(BuiltInRegistries.POTION, Constants.modId(name), potion);
     }

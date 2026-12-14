@@ -58,7 +58,7 @@ public class BirchiaEntityRenderer extends AbstractWoodlinEntityRenderer<Birchia
                 state,
                 0.0,
                 BirchiaEntity.JUMP_BOOSE_RADIUS,
-                2,
+                3,
                 ParticleSpawnRules.EQUILIBRIUM_SPAWN_RULES.EQUILIBRIUM_TRIANGLE_CONTINUOUS,
                 false,
                 false
@@ -78,7 +78,7 @@ public class BirchiaEntityRenderer extends AbstractWoodlinEntityRenderer<Birchia
                 state,
                 0.0,
                 BirchiaEntity.JUMP_BOOSE_RADIUS,
-                2,
+                3,
                 ParticleSpawnRules.EQUILIBRIUM_TRIANGLE_FILL_RULES.FILL_EQUILIBRIUM_TRIANGLE_CONTINUOUS,
                 false,
                 false

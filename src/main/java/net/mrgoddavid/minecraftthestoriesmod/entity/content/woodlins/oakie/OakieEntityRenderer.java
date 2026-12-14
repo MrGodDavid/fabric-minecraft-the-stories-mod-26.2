@@ -74,9 +74,29 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
     }
 
     @Override
+    protected void spawnEffectBorderParticles(OakieEntityRenderState renderState) {
+        Minecraft mc = Minecraft.getInstance();
+        MtsParticleSpawner.circle(
+                mc,
+                RANDOM_PULSE,
+                super.getWoodlinBorderParticleTypes(renderState),
+                renderState.entityUUID,
+                "oakie_particle_circle",
+                new Timer(60),
+                renderState,
+                0.5,
+                OakieEntity.HEALING_RADIUS,
+                ParticleSpawnRules.CIRCLE_SPAWN_RULES.CIRCLE_SIXTEEN_DIR,
+                true,
+                false
+        );
+    }
+
+    @Override
     protected void spawnTamedWoodlinAbilityUseParticles(OakieEntityRenderState renderState) {
         Minecraft mc = Minecraft.getInstance();
-        MtsParticleSpawner.fillCircle(mc,
+        MtsParticleSpawner.fillCircle(
+                mc,
                 RANDOM_PULSE,
                 MtsParticleTypes.OAKIE_REGENERATION_PARTICLE,
                 renderState.entityUUID,
@@ -87,24 +107,6 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
                 OakieEntity.HEALING_RADIUS,
                 2,
                 ParticleSpawnRules.CIRCLE_FILL_RULES.FILL_CIRCLE_EIGHT_DIR,
-                true,
-                false
-        );
-    }
-
-    @Override
-    protected void spawnEffectBorderParticles(OakieEntityRenderState renderState) {
-        Minecraft mc = Minecraft.getInstance();
-        MtsParticleSpawner.circle(mc,
-                RANDOM_PULSE,
-                super.getWoodlinBorderParticleTypes(renderState),
-                renderState.entityUUID,
-                "oakie_particle_circle",
-                new Timer(60),
-                renderState,
-                0.5,
-                OakieEntity.HEALING_RADIUS,
-                ParticleSpawnRules.CIRCLE_SPAWN_RULES.CIRCLE_SIXTEEN_DIR,
                 true,
                 false
         );

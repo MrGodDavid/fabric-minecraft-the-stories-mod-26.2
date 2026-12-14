@@ -23,7 +23,7 @@ public class LeechOfOakieEffect extends MtsMobEffect {
     }
 
     @Override
-    protected boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    protected boolean defineBehaviorInThisTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         mob.hurtServer(serverLevel, MtsDamageTypes.create(serverLevel, MtsDamageTypes.LEECH_OF_OAKIE), 0.25f * (amplification + 1));
         this.spreadEffectToOtherEnemies(serverLevel, mob, amplification);
         return true;

@@ -34,7 +34,7 @@ public class EnergeticEffect extends MtsMobEffect {
     }
 
     @Override
-    protected boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification) {
+    protected boolean defineBehaviorInThisTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
         if (mob instanceof Player player) {
             this.restoreHungerAndHydration(player);
             this.accelerateHarmfulEffects(player);

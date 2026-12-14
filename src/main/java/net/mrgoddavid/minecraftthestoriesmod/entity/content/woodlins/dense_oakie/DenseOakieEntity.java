@@ -25,6 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 @SuppressWarnings("SpellCheckingInspection")
 public class DenseOakieEntity extends AbstractWoodlinEntity {
 
+    public static final double STRENGTH_RADIUS = 10.0D;
     public final AnimationState strengthAnimationState = new AnimationState();
 
     public DenseOakieEntity(EntityType<DenseOakieEntity> type, Level level) {

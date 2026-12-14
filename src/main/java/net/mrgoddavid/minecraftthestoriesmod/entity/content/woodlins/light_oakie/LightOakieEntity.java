@@ -25,6 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 @SuppressWarnings("SpellCheckingInspection")
 public class LightOakieEntity extends AbstractWoodlinEntity {
 
+    public static final int INVISIBLE_RADIUS = 5;
     private final AnimationState invisibilityAnimationState = new AnimationState();
 
     public LightOakieEntity(EntityType<LightOakieEntity> type, Level level) {

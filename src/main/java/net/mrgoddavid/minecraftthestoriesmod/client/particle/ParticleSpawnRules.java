@@ -8,6 +8,82 @@ public interface ParticleSpawnRules {
 
     /**
      * @author Mr. GodDavid
+     * @since 12/13/2026
+     */
+    enum OCTAGON_SPAWN_RULES implements ParticleSpawnRules {
+        /**
+         * Spawn particles in a regular octagonal pattern.
+         */
+        OCTAGON_VERTEX,
+        /**
+         * Spawn particles in a regular octagonal pattern. (Multiple particles would be filled in between each two of
+         * its
+         * vertices.
+         */
+        OCTAGON_VERTEX_CONTINUOUS,
+        /**
+         * Spawn particles in a regular octagonal pattern.
+         */
+        REGULAR_OCTAGON_VERTEX,
+        /**
+         * Spawn particles in a regular octagonal pattern continuously. (Multiple particles would be filled in between
+         * each two of its vertices.
+         */
+        REGULAR_OCTAGON_VERTEX_CONTINUOUS;
+    }
+
+    /**
+     * @author Mr. GodDavid
+     * @since 12/13/2026
+     */
+    enum HEXAGON_SPAWN_RULES implements ParticleSpawnRules {
+        /**
+         * Spawn particles in a regular hexagonal pattern.
+         */
+        HEXAGON_VERTEX,
+        /**
+         * Spawn particles in a regular hexagonal pattern. (Multiple particles would be filled in between each two of
+         * its vertices.
+         */
+        HEXAGON_VERTEX_CONTINUOUS,
+        /**
+         * Spawn particles in a regular hexagonal pattern.
+         */
+        REGULAR_HEXAGON_VERTEX,
+        /**
+         * Spawn particles in a regular hexagonal pattern continuously. (Multiple particles would be filled in between
+         * each two of its vertices.
+         */
+        REGULAR_HEXAGON_VERTEX_CONTINUOUS;
+    }
+
+    /**
+     * @author Mr. GodDavid
+     * @since 12/13/2026
+     */
+    enum PENTAGON_SPAWN_RULES implements ParticleSpawnRules {
+        /**
+         * Spawn particles in an any pentagonal pattern.
+         */
+        PENTAGON_VERTEX,
+        /**
+         * Spawn particles in an any pentagonal pattern continuously. (Multiple particles would be filled in between
+         * each two of its vertices.
+         */
+        PENTAGON_VERTEX_CONTINUOUS,
+        /**
+         * Spawn particles in a regular pentagonal pattern.
+         */
+        REGULAR_PENTAGON_VERTEX,
+        /**
+         * Spawn particles in a regular pentagonal pattern continuously. (Multiple particles would be filled in between
+         * each two of its vertices.
+         */
+        REGULAR_PENTAGON_VERTEX_CONTINUOUS;
+    }
+
+    /**
+     * @author Mr. GodDavid
      * @since 12/3/2026
      */
     enum TRIANGLE_SPAWN_RULES implements ParticleSpawnRules {

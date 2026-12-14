@@ -23,8 +23,8 @@ public abstract class MtsMobEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(@NonNull ServerLevel serverLevel, @NonNull LivingEntity mob, int amplification) {
-        return this.defineThisTickBehavior(serverLevel, mob, amplification);
+        return this.defineBehaviorInThisTick(serverLevel, mob, amplification);
     }
 
-    protected abstract boolean defineThisTickBehavior(ServerLevel serverLevel, LivingEntity mob, int amplification);
+    protected abstract boolean defineBehaviorInThisTick(ServerLevel serverLevel, LivingEntity mob, int amplification);
 }

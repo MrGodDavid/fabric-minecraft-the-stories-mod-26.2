@@ -136,6 +136,38 @@ public final class Constants {
      * @since 10/8/2026
      */
     public static final class ParticleSpawnOffsets {
+
+        @SuppressWarnings("unchecked")
+        public static final MtsElementSets.Pair<Double, Double>[] REGULAR_PENTAGON_CORNERS = new MtsElementSets.Pair[]{
+                new MtsElementSets.Pair<>(0.0D, 1.0D),
+                new MtsElementSets.Pair<>(0.95105652D, 0.30901699D),
+                new MtsElementSets.Pair<>(0.58778525D, -0.80901699D),
+                new MtsElementSets.Pair<>(-0.58778525D, -0.80901699D),
+                new MtsElementSets.Pair<>(-0.95105652D, 0.30901699D)
+        };
+
+        @SuppressWarnings("unchecked")
+        public static final MtsElementSets.Pair<Double, Double>[] REGULAR_HEXAGON_CORNERS = new MtsElementSets.Pair[]{
+                new MtsElementSets.Pair<>(0.0D, 1.0D),
+                new MtsElementSets.Pair<>(0.86602540D, 0.5D),
+                new MtsElementSets.Pair<>(0.86602540D, -0.5D),
+                new MtsElementSets.Pair<>(0.0D, -1.0D),
+                new MtsElementSets.Pair<>(-0.86602540D, -0.5D),
+                new MtsElementSets.Pair<>(-0.86602540D, 0.5D)
+        };
+
+        @SuppressWarnings("unchecked")
+        public static final MtsElementSets.Pair<Double, Double>[] REGULAR_OCTAGON_CORNERS = new MtsElementSets.Pair[]{
+                new MtsElementSets.Pair<>(0.0D, 1.0D),
+                new MtsElementSets.Pair<>(0.70710678D, 0.70710678D),
+                new MtsElementSets.Pair<>(1.0D, 0.0D),
+                new MtsElementSets.Pair<>(0.70710678D, -0.70710678D),
+                new MtsElementSets.Pair<>(0.0D, -1.0D),
+                new MtsElementSets.Pair<>(-0.70710678D, -0.70710678D),
+                new MtsElementSets.Pair<>(-1.0D, 0.0D),
+                new MtsElementSets.Pair<>(-0.70710678D, 0.70710678D)
+        };
+
         @SuppressWarnings("unchecked")
         public static final MtsElementSets.Pair<Double, Double>[] EIGHT_DIR_OFFSET = new MtsElementSets.Pair[]{
                 new MtsElementSets.Pair<>(0.0d, 1.0d),

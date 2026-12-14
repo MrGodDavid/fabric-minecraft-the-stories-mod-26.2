@@ -186,6 +186,9 @@
   "item.minecraft.potion.effect.public_enemy_potion": "Potion of Public Enemy",
   "item.minecraft.splash_potion.effect.public_enemy_potion": "Splash Potion of Public Enemy",
   "item.minecraft.lingering_potion.effect.public_enemy_potion": "Lingering Potion of Public Enemy",
+  "item.minecraft.potion.effect.enticing_potion": "Potion of Enticing",
+  "item.minecraft.splash_potion.effect.enticing_potion": "Splash Potion of Enticing",
+  "item.minecraft.lingering_potion.effect.enticing_potion": "Lingering Potion of Enticing",
 
   "block.minecraft-the-stories-mod.deepslate_amethyst_ore": "Deepslate Amethyst Ore",
   "block.minecraft-the-stories-mod.deepslate_ruby_ore": "Deepslate Ruby Ore",
