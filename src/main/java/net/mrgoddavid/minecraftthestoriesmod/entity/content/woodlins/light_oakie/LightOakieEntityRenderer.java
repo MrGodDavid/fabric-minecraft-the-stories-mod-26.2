@@ -6,12 +6,9 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
-import net.mrgoddavid.minecraftthestoriesmod.client.particle.ParticleSpawnRules;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.internal.ParticleSpawnContext;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.layout.ParticleSpawnMode;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.junmi.JunmiEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.junmi.JunmiEntityModel;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.junmi.JunmiEntityRenderState;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.oakie.OakieEntity;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
@@ -44,40 +41,41 @@ public class LightOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Ligh
     }
 
     @Override
-    protected void spawnEffectBorderParticles(LightOakieEntityRenderState renderState) {
+    protected void spawnEffectBorderParticles(LightOakieEntityRenderState state) {
         Minecraft mc = Minecraft.getInstance();
         MtsParticleSpawner.circle(
                 mc,
                 RANDOM_PULSE,
-                super.getWoodlinBorderParticleTypes(renderState),
-                renderState.entityUUID,
-                "light_oakie_particle_circle",
-                new Timer(60),
-                renderState,
-                0.5,
+                super.getWoodlinBorderParticleTypes(state),
+                state.entityUUID,
+                "light_oakie_border_particles",
+                new Timer(40),
+                state,
+                0.0D,
                 LightOakieEntity.INVISIBLE_RADIUS,
-                ParticleSpawnRules.CIRCLE_SPAWN_RULES.CIRCLE_SIXTEEN_DIR,
-                true,
+                16,
+                ParticleSpawnMode.EDGES,
+                1,
+                ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );
     }
 
     @Override
-    protected void spawnTamedWoodlinAbilityUseParticles(LightOakieEntityRenderState renderState) {
+    protected void spawnTamedWoodlinAbilityUseParticles(LightOakieEntityRenderState state) {
         Minecraft mc = Minecraft.getInstance();
         MtsParticleSpawner.fillCircle(
                 mc,
                 RANDOM_PULSE,
                 MtsParticleTypes.OAKIE_REGENERATION_PARTICLE,
-                renderState.entityUUID,
-                "light_oakie_invisible_particle",
+                state.entityUUID,
+                "light_oakie_invisible_particles_fill_circle",
                 new Timer(40),
-                renderState,
-                0.0,
+                state,
+                0.0D,
                 LightOakieEntity.INVISIBLE_RADIUS,
-                2,
-                ParticleSpawnRules.CIRCLE_FILL_RULES.FILL_CIRCLE_EIGHT_DIR,
-                true,
+                20,
+                ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );
     }

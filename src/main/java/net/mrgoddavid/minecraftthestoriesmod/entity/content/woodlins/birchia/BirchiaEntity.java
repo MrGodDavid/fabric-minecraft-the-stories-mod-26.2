@@ -30,7 +30,7 @@ import org.jspecify.annotations.NonNull;
 @SuppressWarnings("SpellCheckingInspection")
 public class BirchiaEntity extends AbstractWoodlinEntity implements PrimitiveShapedAOEWoodlin<BirchiaEntity> {
 
-    public static final double JUMP_BOOSE_RADIUS = 15.0D;
+    public static final int JUMP_BOOSE_RADIUS = 5;
     public final AnimationState jumpBoostAnimationState = new AnimationState();
 
     public BirchiaEntity(EntityType<BirchiaEntity> type, Level level) {

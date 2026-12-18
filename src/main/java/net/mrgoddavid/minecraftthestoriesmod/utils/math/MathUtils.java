@@ -2,6 +2,7 @@ package net.mrgoddavid.minecraftthestoriesmod.utils.math;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
@@ -82,5 +83,9 @@ public final class MathUtils {
 
     public static List<BlockPos> getSixDirections(BlockPos pos) {
         return List.of(pos.above(), pos.below(), pos.east(), pos.north(), pos.south(), pos.west());
+    }
+
+    public static double randomOffset(RandomSource random, float domain) {
+        return Mth.randomBetween(random, -domain, domain);
     }
 }

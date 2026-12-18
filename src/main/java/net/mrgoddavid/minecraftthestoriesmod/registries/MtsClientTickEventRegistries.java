@@ -1,8 +1,12 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.TargetDummyDamageManager;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstClientManager;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
@@ -28,6 +32,17 @@ public final class MtsClientTickEventRegistries {
             }
             ThirstClientManager.tick(client.player);
         });
+
+        ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
+            Entity.RemovalReason reason = entity.getRemovalReason();
+            if (reason == Entity.RemovalReason.DISCARDED || reason == Entity.RemovalReason.KILLED) {
+                MtsParticleSpawner.removeEntity(entity.getUUID());
+            }
+        });
+
+//        ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((level, world) -> {
+//            MtsParticleSpawner.clearAll();
+//        });
     }
 
     private MtsClientTickEventRegistries() {

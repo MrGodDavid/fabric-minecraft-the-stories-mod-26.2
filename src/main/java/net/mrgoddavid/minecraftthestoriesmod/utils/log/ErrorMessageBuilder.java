@@ -2,11 +2,26 @@ package net.mrgoddavid.minecraftthestoriesmod.utils.log;
 
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
+import java.util.Objects;
+import java.util.function.Predicate;
+
 /**
  * @author Mr. GodDavid
  * @since 10/17/2026
  */
 public final class ErrorMessageBuilder {
+
+    public static void infoAndThrow(Class<?> clazz, String message) {
+        Objects.requireNonNull(clazz, "clazz cannot be null");
+        Objects.requireNonNull(message, "message cannot be null");
+        try {
+            String errorMsg = ClassNameFormatter.format(clazz.getSimpleName()) + " " + message;
+            MtsLogger.error(errorMsg);
+            throw new IllegalArgumentException(errorMsg);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     @SuppressWarnings("DuplicateBranchesInSwitch")
     public static void infoAndThrow(Class<?> clazz, ThrowReason reason, Number... numericalArgs) {

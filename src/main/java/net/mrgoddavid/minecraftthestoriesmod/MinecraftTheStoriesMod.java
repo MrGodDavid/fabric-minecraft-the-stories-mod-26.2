@@ -7,6 +7,7 @@ import net.mrgoddavid.minecraftthestoriesmod.advancement_trigger.MtsAdvancementT
 import net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks;
 import net.mrgoddavid.minecraftthestoriesmod.block.screen.MtsScreenTextures;
 import net.mrgoddavid.minecraftthestoriesmod.block.entity.MtsBlockEntities;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.geometry.MtsParticlePatterns;
 import net.mrgoddavid.minecraftthestoriesmod.component.MtsDataComponentTypes;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsDamageTypes;
 import net.mrgoddavid.minecraftthestoriesmod.recipe.potion.MtsPotionRecipes;
@@ -82,6 +83,7 @@ public class MinecraftTheStoriesMod implements ModInitializer, TerraBlenderApi {
 
         MtsParticleTypes.register();
         MtsParticles.register();
+        MtsParticlePatterns.register();
         MtsFluids.register();
         MtsEntityFluidInteractions.register();
         MtsWorldGen.register();

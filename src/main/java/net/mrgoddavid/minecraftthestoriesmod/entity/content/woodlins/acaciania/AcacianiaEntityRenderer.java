@@ -6,7 +6,8 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
-import net.mrgoddavid.minecraftthestoriesmod.client.particle.ParticleSpawnRules;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.internal.ParticleSpawnContext;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.layout.ParticleSpawnMode;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
@@ -57,10 +58,12 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 "acaciania_border_particles",
                 new Timer(40),
                 state,
-                0.0,
+                0.0D,
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
-                ParticleSpawnRules.CIRCLE_SPAWN_RULES.CIRCLE_EIGHT_DIR,
-                true,
+                16,
+                ParticleSpawnMode.EDGES,
+                1,
+                ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );
     }
@@ -73,14 +76,13 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 RANDOM_PULSE,
                 MtsParticleTypes.ACACIANIA_SWIFTNESS_PARTICLE,
                 state.entityUUID,
-                "acaciania_swiftness_particle",
+                "acaciania_swiftness_particles_fill_circle",
                 new Timer(40),
                 state,
-                0.0,
+                0.0D,
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
-                2,
-                ParticleSpawnRules.CIRCLE_FILL_RULES.FILL_CIRCLE_EIGHT_DIR,
-                true,
+                20,
+                ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );
     }
