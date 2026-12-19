@@ -10,7 +10,6 @@ import net.mrgoddavid.minecraftthestoriesmod.client.particle.internal.ParticleSp
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
-import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -48,7 +47,7 @@ public class DenseOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Dens
                 super.getWoodlinBorderParticleTypes(state),
                 state.entityUUID,
                 "dense_oakie_border_particles",
-                new Timer(40),
+                WOODLIN_BORDER_PARTICLE_TIMER,
                 state,
                 0.0,
                 DenseOakieEntity.STRENGTH_RADIUS,
@@ -66,11 +65,11 @@ public class DenseOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Dens
                 MtsParticleTypes.DENSE_OAKIE_STRENGTH_PARTICLE,
                 state.entityUUID,
                 "dense_oakie_strength_effect_particle",
-                new Timer(40),
+                WOODLIN_FILLING_PARTICLES_TIMER,
                 state,
                 0.0,
                 DenseOakieEntity.STRENGTH_RADIUS,
-                20,
+                MAX_FILLING_PARTICLES_COOUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

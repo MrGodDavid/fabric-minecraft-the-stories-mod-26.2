@@ -329,6 +329,161 @@ public final class MtsParticleSpawner {
         );
     }
 
+    public static void fillSquare(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectId,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final int particleCount,
+            final ParticleSpawnContext.RandomnessMode randomnessMode,
+            final boolean disableRandomPulse
+    ) {
+        fillPolygon(
+                mc,
+                randomPulse,
+                particleType,
+                entityUUID,
+                effectId,
+                timer,
+                renderState,
+                yOffset,
+                size,
+                MtsParticlePatterns.SQUARE,
+                particleCount,
+                randomnessMode,
+                disableRandomPulse
+        );
+    }
+
+    public static void fillPentagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectId,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final int particleCount,
+            final ParticleSpawnContext.RandomnessMode randomnessMode,
+            final boolean disableRandomPulse
+    ) {
+        fillPolygon(
+                mc,
+                randomPulse,
+                particleType,
+                entityUUID,
+                effectId,
+                timer,
+                renderState,
+                yOffset,
+                size,
+                MtsParticlePatterns.PENTAGON,
+                particleCount,
+                randomnessMode,
+                disableRandomPulse
+        );
+    }
+
+    public static void fillHexagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectId,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final int particleCount,
+            final ParticleSpawnContext.RandomnessMode randomnessMode,
+            final boolean disableRandomPulse
+    ) {
+        fillPolygon(
+                mc,
+                randomPulse,
+                particleType,
+                entityUUID,
+                effectId,
+                timer,
+                renderState,
+                yOffset,
+                size,
+                MtsParticlePatterns.HEXAGON,
+                particleCount,
+                randomnessMode,
+                disableRandomPulse
+        );
+    }
+
+    public static void fillHeptagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectId,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final int particleCount,
+            final ParticleSpawnContext.RandomnessMode randomnessMode,
+            final boolean disableRandomPulse
+    ) {
+        fillPolygon(
+                mc,
+                randomPulse,
+                particleType,
+                entityUUID,
+                effectId,
+                timer,
+                renderState,
+                yOffset,
+                size,
+                MtsParticlePatterns.HEPTAGON,
+                particleCount,
+                randomnessMode,
+                disableRandomPulse
+        );
+    }
+
+    public static void fillOctagon(
+            final Minecraft mc,
+            final RandomPulse randomPulse,
+            final ParticleOptions particleType,
+            final UUID entityUUID,
+            final String effectId,
+            final Timer timer,
+            final LivingEntityRenderState renderState,
+            final double yOffset,
+            final int size,
+            final int particleCount,
+            final ParticleSpawnContext.RandomnessMode randomnessMode,
+            final boolean disableRandomPulse
+    ) {
+        fillPolygon(
+                mc,
+                randomPulse,
+                particleType,
+                entityUUID,
+                effectId,
+                timer,
+                renderState,
+                yOffset,
+                size,
+                MtsParticlePatterns.OCTAGON,
+                particleCount,
+                randomnessMode,
+                disableRandomPulse
+        );
+    }
+
     public static void fillCircle(
             final Minecraft mc,
             final RandomPulse randomPulse,

@@ -25,6 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 @SuppressWarnings("SpellCheckingInspection")
 public class MangrolinoEntity extends AbstractWoodlinEntity {
 
+    public static final int SWIMMER_AND_WATER_BREATHING_RADIUS = 8;
     private final AnimationState aquaBuffAnimationState = new AnimationState();
 
     public MangrolinoEntity(EntityType<MangrolinoEntity> type, Level level) {

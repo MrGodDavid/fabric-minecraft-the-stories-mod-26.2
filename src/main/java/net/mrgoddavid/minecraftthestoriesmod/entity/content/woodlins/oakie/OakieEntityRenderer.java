@@ -11,7 +11,6 @@ import net.mrgoddavid.minecraftthestoriesmod.client.particle.layout.ParticleSpaw
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
-import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 import net.mrgoddavid.minecraftthestoriesmod.utils.math.MathUtils;
 
 /**
@@ -83,7 +82,7 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
                 super.getWoodlinBorderParticleTypes(state),
                 state.entityUUID,
                 "oakie_border_particles",
-                new Timer(40),
+                WOODLIN_BORDER_PARTICLE_TIMER,
                 state,
                 0.0D,
                 OakieEntity.HEALING_RADIUS,
@@ -104,11 +103,11 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
                 MtsParticleTypes.OAKIE_REGENERATION_PARTICLE,
                 state.entityUUID,
                 "oakie_healing_particles_fill_circle",
-                new Timer(40),
+                WOODLIN_FILLING_PARTICLES_TIMER,
                 state,
                 0.0D,
                 OakieEntity.HEALING_RADIUS,
-                20,
+                MAX_FILLING_PARTICLES_COOUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

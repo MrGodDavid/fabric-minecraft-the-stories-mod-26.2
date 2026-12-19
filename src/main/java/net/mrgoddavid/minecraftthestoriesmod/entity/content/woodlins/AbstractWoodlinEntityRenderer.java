@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.mrgoddavid.minecraftthestoriesmod.utils.app.dave.RandomPulse;
+import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 
 /**
  * @author Mr. GodDavid
@@ -17,6 +18,10 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.app.dave.RandomPulse;
 public abstract class AbstractWoodlinEntityRenderer<T extends AbstractWoodlinEntity, S extends AbstractWoodlinEntityRenderState, M extends EntityModel<S>> extends MobRenderer<T, S, M> {
 
     protected static final RandomPulse RANDOM_PULSE = RandomPulse.builder(100).origin(0).probability(50).build();
+    protected static final Timer WOODLIN_BORDER_PARTICLE_TIMER = new Timer(40);
+    protected static final Timer WOODLIN_FILLING_PARTICLES_TIMER = new Timer(40);
+    protected static final int MAX_FILLING_PARTICLES_COOUNT = 20;
+
 
     public AbstractWoodlinEntityRenderer(EntityRendererProvider.Context context, M model, float shadow) {
         super(context, model, shadow);

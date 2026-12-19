@@ -10,7 +10,6 @@ import net.mrgoddavid.minecraftthestoriesmod.client.particle.internal.ParticleSp
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
-import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -54,7 +53,7 @@ public class BirchiaEntityRenderer extends AbstractWoodlinEntityRenderer<Birchia
                 super.getWoodlinBorderParticleTypes(state),
                 state.entityUUID,
                 "birchia_border_particles",
-                new Timer(40),
+                WOODLIN_BORDER_PARTICLE_TIMER,
                 state,
                 0.0,
                 BirchiaEntity.JUMP_BOOSE_RADIUS,
@@ -72,11 +71,11 @@ public class BirchiaEntityRenderer extends AbstractWoodlinEntityRenderer<Birchia
                 MtsParticleTypes.BIRCHIA_JUMPING_BOOST_PARTICLE,
                 state.entityUUID,
                 "birchia_jumping_boost_effect_particle",
-                new Timer(40),
+                WOODLIN_FILLING_PARTICLES_TIMER,
                 state,
                 0.0,
                 BirchiaEntity.JUMP_BOOSE_RADIUS,
-                20,
+                MAX_FILLING_PARTICLES_COOUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

@@ -1,9 +1,12 @@
 package net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.sprucia;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.internal.ParticleSpawnContext;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.mangrolino.MangrolinoEntity;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.mangrolino.MangrolinoEntityModel;
@@ -40,12 +43,39 @@ public class SpruciaEntityRenderer extends AbstractWoodlinEntityRenderer<Sprucia
 
     @Override
     protected void spawnEffectBorderParticles(SpruciaEntityRenderState state) {
-
+        Minecraft mc = Minecraft.getInstance();
+        MtsParticleSpawner.regularHexagon(
+                mc,
+                RANDOM_PULSE,
+                super.getWoodlinBorderParticleTypes(state),
+                state.entityUUID,
+                "sprucia_border_particle",
+                WOODLIN_BORDER_PARTICLE_TIMER,
+                state,
+                0.0D,
+                SpruciaEntity.INCREASING_ATTACK_SPEED_RADIUS,
+                false,
+                false
+        );
     }
 
     @Override
     protected void spawnTamedWoodlinAbilityUseParticles(SpruciaEntityRenderState state) {
-
+        Minecraft mc = Minecraft.getInstance();
+        MtsParticleSpawner.fillHexagon(
+                mc,
+                RANDOM_PULSE,
+                super.getWoodlinBorderParticleTypes(state),
+                state.entityUUID,
+                "sprucia_border_particle",
+                WOODLIN_BORDER_PARTICLE_TIMER,
+                state,
+                0.0D,
+                SpruciaEntity.INCREASING_ATTACK_SPEED_RADIUS,
+                MAX_FILLING_PARTICLES_COOUNT,
+                ParticleSpawnContext.RandomnessMode.NONE,
+                false
+        );
     }
 
     @Override

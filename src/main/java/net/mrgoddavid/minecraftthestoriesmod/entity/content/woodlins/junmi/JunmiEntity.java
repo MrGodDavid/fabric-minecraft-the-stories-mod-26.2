@@ -25,6 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 @SuppressWarnings("SpellCheckingInspection")
 public class JunmiEntity extends AbstractWoodlinEntity {
 
+    public static final int JUNMI_HYDRATION_SIZE = 6;
     private final AnimationState hydrateAnimationState = new AnimationState();
 
     public JunmiEntity(EntityType<JunmiEntity> type, Level level) {

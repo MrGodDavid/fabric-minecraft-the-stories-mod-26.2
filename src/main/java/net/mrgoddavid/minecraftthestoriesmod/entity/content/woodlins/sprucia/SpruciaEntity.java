@@ -25,6 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 @SuppressWarnings("SpellCheckingInspection")
 public class SpruciaEntity extends AbstractWoodlinEntity {
 
+    public static final int INCREASING_ATTACK_SPEED_RADIUS = 7;
     private final AnimationState mercuryAnimationState = new AnimationState();
 
     public SpruciaEntity(EntityType<SpruciaEntity> type, Level level) {

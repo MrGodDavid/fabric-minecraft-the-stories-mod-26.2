@@ -25,6 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 @SuppressWarnings("SpellCheckingInspection")
 public class CherriniaEntity extends AbstractWoodlinEntity {
 
+    public static final int ENTICING_RADIUS = 7;
     public final AnimationState enticeAnimationState = new AnimationState();
 
     public CherriniaEntity(EntityType<CherriniaEntity> type, Level level) {

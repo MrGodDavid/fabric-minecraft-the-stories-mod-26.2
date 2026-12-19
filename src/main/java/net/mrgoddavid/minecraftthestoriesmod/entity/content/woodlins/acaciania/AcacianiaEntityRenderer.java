@@ -11,7 +11,6 @@ import net.mrgoddavid.minecraftthestoriesmod.client.particle.layout.ParticleSpaw
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
-import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -19,8 +18,7 @@ import org.jspecify.annotations.NonNull;
  * @since 11/7/2026
  */
 @SuppressWarnings({"SpellCheckingInspection"})
-public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<AcacianiaEntity, AcacianiaEntityRenderState, AcacianiaEntityModel>
-{
+public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<AcacianiaEntity, AcacianiaEntityRenderState, AcacianiaEntityModel> {
 
     public AcacianiaEntityRenderer(EntityRendererProvider.Context context) {
         super(context, new AcacianiaEntityModel(context.bakeLayer(MtsEntityModelLayers.ACACIANIA)), 0.2f);
@@ -56,7 +54,7 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 super.getWoodlinBorderParticleTypes(state),
                 state.entityUUID,
                 "acaciania_border_particles",
-                new Timer(40),
+                WOODLIN_BORDER_PARTICLE_TIMER,
                 state,
                 0.0D,
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
@@ -77,11 +75,11 @@ public class AcacianiaEntityRenderer extends AbstractWoodlinEntityRenderer<Acaci
                 MtsParticleTypes.ACACIANIA_SWIFTNESS_PARTICLE,
                 state.entityUUID,
                 "acaciania_swiftness_particles_fill_circle",
-                new Timer(40),
+                WOODLIN_FILLING_PARTICLES_TIMER,
                 state,
                 0.0D,
                 AcacianiaEntity.SPEED_BOOST_RADIUS,
-                20,
+                MAX_FILLING_PARTICLES_COOUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

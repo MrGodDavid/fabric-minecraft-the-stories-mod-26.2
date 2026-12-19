@@ -49,7 +49,7 @@ public class LightOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Ligh
                 super.getWoodlinBorderParticleTypes(state),
                 state.entityUUID,
                 "light_oakie_border_particles",
-                new Timer(40),
+                WOODLIN_BORDER_PARTICLE_TIMER,
                 state,
                 0.0D,
                 LightOakieEntity.INVISIBLE_RADIUS,
@@ -70,11 +70,11 @@ public class LightOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Ligh
                 MtsParticleTypes.OAKIE_REGENERATION_PARTICLE,
                 state.entityUUID,
                 "light_oakie_invisible_particles_fill_circle",
-                new Timer(40),
+                WOODLIN_FILLING_PARTICLES_TIMER,
                 state,
                 0.0D,
                 LightOakieEntity.INVISIBLE_RADIUS,
-                20,
+                MAX_FILLING_PARTICLES_COOUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

@@ -1,9 +1,12 @@
 package net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.mangrolino;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.internal.ParticleSpawnContext;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
@@ -37,10 +40,39 @@ public class MangrolinoEntityRenderer extends AbstractWoodlinEntityRenderer<Mang
 
     @Override
     protected void spawnEffectBorderParticles(MangrolinoEntityRenderState renderState) {
+        Minecraft mc = Minecraft.getInstance();
+        MtsParticleSpawner.square(
+                mc,
+                RANDOM_PULSE,
+                super.getWoodlinBorderParticleTypes(renderState),
+                renderState.entityUUID,
+                "mangrolino_border_particles",
+                WOODLIN_BORDER_PARTICLE_TIMER,
+                renderState,
+                0.0D,
+                MangrolinoEntity.SWIMMER_AND_WATER_BREATHING_RADIUS,
+                false,
+                false
+        );
     }
 
     @Override
     protected void spawnTamedWoodlinAbilityUseParticles(MangrolinoEntityRenderState renderState) {
+        Minecraft mc = Minecraft.getInstance();
+        MtsParticleSpawner.fillSquare(
+                mc,
+                RANDOM_PULSE,
+                MtsParticleTypes.MANGROLINO_SWIMMER_BOOST_PARTICLE,
+                renderState.entityUUID,
+                "mangrolino_swimmer_and_hydration_filling_particles",
+                WOODLIN_FILLING_PARTICLES_TIMER,
+                renderState,
+                0.0D,
+                MangrolinoEntity.SWIMMER_AND_WATER_BREATHING_RADIUS,
+                MAX_FILLING_PARTICLES_COOUNT,
+                ParticleSpawnContext.RandomnessMode.NONE,
+                false
+        );
     }
 
     @Override
