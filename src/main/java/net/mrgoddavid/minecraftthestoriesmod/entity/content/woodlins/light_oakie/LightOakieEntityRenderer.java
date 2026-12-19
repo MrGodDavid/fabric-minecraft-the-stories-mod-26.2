@@ -43,7 +43,7 @@ public class LightOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Ligh
     @Override
     protected void spawnEffectBorderParticles(LightOakieEntityRenderState state) {
         Minecraft mc = Minecraft.getInstance();
-        MtsParticleSpawner.circle(
+        MtsParticleSpawner.regularHeptagon(
                 mc,
                 RANDOM_PULSE,
                 super.getWoodlinBorderParticleTypes(state),
@@ -53,10 +53,7 @@ public class LightOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Ligh
                 state,
                 0.0D,
                 LightOakieEntity.INVISIBLE_RADIUS,
-                16,
-                ParticleSpawnMode.EDGES,
-                1,
-                ParticleSpawnContext.RandomnessMode.NONE,
+                false,
                 false
         );
     }
@@ -64,7 +61,7 @@ public class LightOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Ligh
     @Override
     protected void spawnTamedWoodlinAbilityUseParticles(LightOakieEntityRenderState state) {
         Minecraft mc = Minecraft.getInstance();
-        MtsParticleSpawner.fillCircle(
+        MtsParticleSpawner.fillHeptagon(
                 mc,
                 RANDOM_PULSE,
                 MtsParticleTypes.OAKIE_REGENERATION_PARTICLE,

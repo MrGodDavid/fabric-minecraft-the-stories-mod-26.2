@@ -1,10 +1,12 @@
 package net.mrgoddavid.minecraftthestoriesmod.utils.math;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import net.mrgoddavid.minecraftthestoriesmod.client.particle.geometry.ParticleVertex;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsNonnullElementSetLists;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
@@ -36,6 +38,30 @@ public final class MathUtils {
             double zi = points.get(i).second();
             double xj = points.get(j).first();
             double zj = points.get(j).second();
+            boolean straddlesZ = (zi > pz) != (zj > pz);
+            if (straddlesZ) {
+                double intersectX = xi + (pz - zi) * (xj - xi) / (zj - zi);
+                if (px < intersectX) {
+                    inside = !inside;
+                }
+            }
+            j = i;
+        }
+        return inside;
+    }
+
+    public static boolean pointInsidePolygon(Vec3 point, List<ParticleVertex> vertices) {
+        int vertexCount = vertices.size();
+        if (vertexCount < 2) return false;
+        double px = point.x;
+        double pz = point.z;
+        boolean inside = false;
+        int j = vertexCount - 1;
+        for (int i = 0; i < vertexCount; i++) {
+            double xi = vertices.get(i).x();
+            double zi = vertices.get(i).z();
+            double xj = vertices.get(j).x();
+            double zj = vertices.get(j).z();
             boolean straddlesZ = (zi > pz) != (zj > pz);
             if (straddlesZ) {
                 double intersectX = xi + (pz - zi) * (xj - xi) / (zj - zi);

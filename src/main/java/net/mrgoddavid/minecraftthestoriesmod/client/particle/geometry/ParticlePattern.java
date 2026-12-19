@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
+ * Stores a list of {@link ParticleVertex}.
+ *
  * @author Mr. GodDavid
  * @since 12/15/2026
  */
@@ -36,5 +38,9 @@ public record ParticlePattern(List<ParticleVertex> vertices) {
 
     public ParticlePattern scale(double scale) {
         return new ParticlePattern(this.vertices.stream().map(vertex -> vertex.scalePos(scale)).toList());
+    }
+
+    public ParticlePattern translate(double x, double z) {
+        return new ParticlePattern(this.vertices.stream().map(vertex -> vertex.translate(x, z)).toList());
     }
 }

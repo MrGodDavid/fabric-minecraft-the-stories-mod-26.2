@@ -18,4 +18,8 @@ public record ParticleVertex(double x, double z) {
                 z + (second.z - z) * progress
         );
     }
+
+    public ParticleVertex translate(double x, double z) {
+        return new ParticleVertex(this.x + x, this.z + z);
+    }
 }

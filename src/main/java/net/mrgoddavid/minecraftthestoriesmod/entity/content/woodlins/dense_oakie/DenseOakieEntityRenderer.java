@@ -41,7 +41,7 @@ public class DenseOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Dens
     @Override
     protected void spawnEffectBorderParticles(DenseOakieEntityRenderState state) {
         Minecraft mc = Minecraft.getInstance();
-        MtsParticleSpawner.equilibriumTriangle(
+        MtsParticleSpawner.regularOctagon(
                 mc,
                 RANDOM_PULSE,
                 super.getWoodlinBorderParticleTypes(state),
@@ -59,7 +59,7 @@ public class DenseOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Dens
     @Override
     protected void spawnTamedWoodlinAbilityUseParticles(DenseOakieEntityRenderState state) {
         Minecraft mc = Minecraft.getInstance();
-        MtsParticleSpawner.fillEquilibriumTriangle(
+        MtsParticleSpawner.fillOctagon(
                 mc,
                 RANDOM_PULSE,
                 MtsParticleTypes.DENSE_OAKIE_STRENGTH_PARTICLE,
