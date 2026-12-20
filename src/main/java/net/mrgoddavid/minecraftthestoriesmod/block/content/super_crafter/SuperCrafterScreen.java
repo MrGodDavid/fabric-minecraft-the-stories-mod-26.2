@@ -3,9 +3,9 @@ package net.mrgoddavid.minecraftthestoriesmod.block.content.super_crafter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.mrgoddavid.minecraftthestoriesmod.block.screen.MtsBlockAbstractScreen;
+import net.mrgoddavid.minecraftthestoriesmod.block.abstraction.MtsBlockAbstractScreen;
 
-import static net.mrgoddavid.minecraftthestoriesmod.block.screen.MtsScreenTextures.*;
+import static net.mrgoddavid.minecraftthestoriesmod.registries.MtsScreenTextures.*;
 
 /**
  * Screen of Super Crafter.

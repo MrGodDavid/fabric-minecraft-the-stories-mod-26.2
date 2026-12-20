@@ -32,4 +32,8 @@ public class WoodlinPotBranchModel extends Model<WoodlinPotBlockRenderState> {
 
         return LayerDefinition.create(meshdefinition, 32, 32);
     }
+
+    public ModelPart base() {
+        return this.base;
+    }
 }

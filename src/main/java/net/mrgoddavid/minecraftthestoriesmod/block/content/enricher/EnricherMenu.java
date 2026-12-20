@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.mrgoddavid.minecraftthestoriesmod.block.menu.MtsBlockAbstractDataComponentContainerMenu;
+import net.mrgoddavid.minecraftthestoriesmod.block.abstraction.MtsBlockAbstractDataComponentContainerMenu;
 import net.mrgoddavid.minecraftthestoriesmod.registries.client.MtsMenuTypes;
 
 /**

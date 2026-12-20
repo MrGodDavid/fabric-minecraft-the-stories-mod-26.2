@@ -3,26 +3,18 @@ package net.mrgoddavid.minecraftthestoriesmod;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.mrgoddavid.minecraftthestoriesmod.advancement_trigger.MtsAdvancementTriggers;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ender_exalter.EnderExalterBlockRenderer;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ore_compressor.OreCompressorBlockRenderer;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ore_compressor.OreCompressorFreewheelModel;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.woodlin_pot.WoodlinPotBlockRenderer;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.woodlin_pot.WoodlinPotBranchModel;
-import net.mrgoddavid.minecraftthestoriesmod.block.entity.MtsBlockEntities;
 import net.mrgoddavid.minecraftthestoriesmod.client.MtsKeyMappings;
 import net.mrgoddavid.minecraftthestoriesmod.networking.payload.c2s.DodgeRollPayloadC2S;
 import net.mrgoddavid.minecraftthestoriesmod.registries.*;
+import net.mrgoddavid.minecraftthestoriesmod.registries.client.MtsBlockEntityRendererRegistries;
 import net.mrgoddavid.minecraftthestoriesmod.registries.client.MtsMenuScreens;
 
-import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
-import net.mrgoddavid.minecraftthestoriesmod.registries.entity.WoodlinEventRegistries;
+import net.mrgoddavid.minecraftthestoriesmod.registries.client.MtsModelLayerRegistries;
 import net.mrgoddavid.minecraftthestoriesmod.test.MtsTestWorld;
 import net.mrgoddavid.minecraftthestoriesmod.gui.tooltip.MtsItemTooltips;
 
@@ -35,13 +27,9 @@ public class MinecraftTheStoriesModClient implements ClientModInitializer {
     public void onInitializeClient() {
 
         MtsTestWorld.changeDevTitleScreen();
-        ModelLayerRegistry.registerModelLayer(MtsEntityModelLayers.ORE_COMPRESSOR, OreCompressorFreewheelModel::getTexturedModelData);
-        ModelLayerRegistry.registerModelLayer(MtsEntityModelLayers.WOODLIN_POT, WoodlinPotBranchModel::createTexturedModelData);
-        BlockEntityRenderers.register(MtsBlockEntities.ORE_COMPRESSOR_BE, OreCompressorBlockRenderer::new);
-        BlockEntityRenderers.register(MtsBlockEntities.WOODLIN_POT_BE, WoodlinPotBlockRenderer::new);
-        BlockEntityRenderers.register(MtsBlockEntities.ENDER_EXALTER_BE, EnderExalterBlockRenderer::new);
-        MtsMenuScreens.registerBlockScreens();
-        MtsMenuScreens.registerItemScreens();
+        MtsModelLayerRegistries.register();
+        MtsBlockEntityRendererRegistries.register();
+        MtsMenuScreens.register();
         MtsItemTooltips.register();
         MtsFluidRenderingRegistries.register();
         MtsParticleTypeRegistries.register();

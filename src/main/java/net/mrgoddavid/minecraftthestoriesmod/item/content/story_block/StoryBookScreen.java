@@ -15,7 +15,7 @@ import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.page.Story
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.mrgoddavid.minecraftthestoriesmod.block.screen.MtsScreenTextures.*;
+import static net.mrgoddavid.minecraftthestoriesmod.registries.MtsScreenTextures.*;
 
 /**
  * @author Mr. GodDavid

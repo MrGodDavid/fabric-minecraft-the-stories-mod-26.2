@@ -17,6 +17,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * @author Mr. GodDavid
@@ -120,112 +121,6 @@ public final class Constants {
                 .sprites()
                 .hud()
                 .build();
-    }
-
-    /**
-     * @author Mr. GodDavid
-     * @since 10/11/2026
-     */
-    public static final class Math {
-
-        public static final double SQRT_3 = 1.732050808;
-    }
-
-    /**
-     * @author Mr. GodDavid
-     * @since 10/8/2026
-     */
-    public static final class ParticleSpawnOffsets {
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] REGULAR_PENTAGON_CORNERS = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(0.0D, 1.0D),
-                new MtsElementSets.Pair<>(0.95105652D, 0.30901699D),
-                new MtsElementSets.Pair<>(0.58778525D, -0.80901699D),
-                new MtsElementSets.Pair<>(-0.58778525D, -0.80901699D),
-                new MtsElementSets.Pair<>(-0.95105652D, 0.30901699D)
-        };
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] REGULAR_HEXAGON_CORNERS = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(0.0D, 1.0D),
-                new MtsElementSets.Pair<>(0.86602540D, 0.5D),
-                new MtsElementSets.Pair<>(0.86602540D, -0.5D),
-                new MtsElementSets.Pair<>(0.0D, -1.0D),
-                new MtsElementSets.Pair<>(-0.86602540D, -0.5D),
-                new MtsElementSets.Pair<>(-0.86602540D, 0.5D)
-        };
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] REGULAR_OCTAGON_CORNERS = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(0.0D, 1.0D),
-                new MtsElementSets.Pair<>(0.70710678D, 0.70710678D),
-                new MtsElementSets.Pair<>(1.0D, 0.0D),
-                new MtsElementSets.Pair<>(0.70710678D, -0.70710678D),
-                new MtsElementSets.Pair<>(0.0D, -1.0D),
-                new MtsElementSets.Pair<>(-0.70710678D, -0.70710678D),
-                new MtsElementSets.Pair<>(-1.0D, 0.0D),
-                new MtsElementSets.Pair<>(-0.70710678D, 0.70710678D)
-        };
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] EIGHT_DIR_OFFSET = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(0.0d, 1.0d),
-                new MtsElementSets.Pair<>(0.7071067812d, 0.7071067812d),
-                new MtsElementSets.Pair<>(1.0d, 0.0d),
-                new MtsElementSets.Pair<>(0.7071067812d, -0.7071067812d),
-                new MtsElementSets.Pair<>(0.0d, -1.0d),
-                new MtsElementSets.Pair<>(-0.7071067812d, -0.7071067812d),
-                new MtsElementSets.Pair<>(-1.0d, 0.0d),
-                new MtsElementSets.Pair<>(-0.7071067812d, 0.7071067812d),
-        };
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] SIXTEEN_DIR_OFFSET = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(0.0d, 1.0d),
-                new MtsElementSets.Pair<>(0.382683432d, 0.923879533d),
-                new MtsElementSets.Pair<>(0.707106781d, 0.707106781d),
-                new MtsElementSets.Pair<>(0.923879533d, 0.382683432d),
-                new MtsElementSets.Pair<>(1.000000000d, 0.000000000d),
-                new MtsElementSets.Pair<>(0.923879533d, -0.382683432d),
-                new MtsElementSets.Pair<>(0.707106781d, -0.707106781d),
-                new MtsElementSets.Pair<>(0.382683432d, -0.923879533d),
-                new MtsElementSets.Pair<>(0.0d, -1.0d),
-                new MtsElementSets.Pair<>(-0.382683432d, -0.923879533d),
-                new MtsElementSets.Pair<>(-0.707106781d, -0.707106781d),
-                new MtsElementSets.Pair<>(-0.923879533d, -0.382683432d),
-                new MtsElementSets.Pair<>(-1.000000000d, 0.000000000d),
-                new MtsElementSets.Pair<>(-0.923879533d, 0.382683432d),
-                new MtsElementSets.Pair<>(-0.707106781d, 0.707106781d),
-                new MtsElementSets.Pair<>(-0.382683432d, 0.923879533d)
-        };
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] SQUARE_CORNER_OFFSET = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(1.0d, 1.0d),
-                new MtsElementSets.Pair<>(1.0d, -1.0d),
-                new MtsElementSets.Pair<>(-1.0d, -1.0d),
-                new MtsElementSets.Pair<>(-1.0d, 1.0d)
-        };
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] SQUARE_EIGHT_PARTICLE_OFFSET = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(1.0d, 1.0d),
-                new MtsElementSets.Pair<>(1.0d, 0.0d),
-                new MtsElementSets.Pair<>(1.0d, -1.0d),
-                new MtsElementSets.Pair<>(0.0d, -1.0d),
-                new MtsElementSets.Pair<>(-1.0d, -1.0d),
-                new MtsElementSets.Pair<>(-1.0d, 0.0d),
-                new MtsElementSets.Pair<>(-1.0d, 1.0d),
-                new MtsElementSets.Pair<>(0.0d, 1.0d)
-        };
-
-        @SuppressWarnings("unchecked")
-        public static final MtsElementSets.Pair<Double, Double>[] EQUILIBRIUM_TRIANGLE_VERTEX_OFFSET = new MtsElementSets.Pair[]{
-                new MtsElementSets.Pair<>(-0.5d, -Math.SQRT_3 / 6.0d),
-                new MtsElementSets.Pair<>(0.5d, -Math.SQRT_3 / 6.0d),
-                new MtsElementSets.Pair<>(0.0d, Math.SQRT_3 / 3.0d),
-        };
     }
 
     /**

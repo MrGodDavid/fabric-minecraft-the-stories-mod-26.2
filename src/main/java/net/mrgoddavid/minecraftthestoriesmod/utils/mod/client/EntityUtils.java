@@ -20,6 +20,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
 
 /**
@@ -106,6 +107,12 @@ public final class EntityUtils {
         return serverLevel.getEntitiesOfClass(searchedClass, self.getBoundingBox().inflate(radius), selectionPredicate)
                 .stream()
                 .min(Comparator.comparingDouble(entity -> entity.distanceToSqr(self)));
+    }
+
+    public static <T extends LivingEntity> Optional<T> getNearestLivingEntity(ServerLevel serverLevel, AABB boundingBox, Class<T> searchClass, Predicate<T> selectionPredicate, float radius, ToDoubleFunction<T> comparingFunction) {
+        return serverLevel.getEntitiesOfClass(searchClass, boundingBox.inflate(radius), selectionPredicate)
+                .stream()
+                .min(Comparator.comparingDouble(comparingFunction));
     }
 
     public static <T extends LivingEntity> List<T> getEntitiesInCircularRegion(ServerLevel serverLevel, LivingEntity center, Class<T> targetClass, float radius) {

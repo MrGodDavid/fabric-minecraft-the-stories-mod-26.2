@@ -19,7 +19,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
  */
 public final class MtsMenuScreens {
 
-    public static void registerBlockScreens() {
+    public static void register() {
         MtsLogger.info("Block Screens For Menus");
 
         MenuScreens.register(MtsMenuTypes.ENDER_EXALTER_MENU, EnderExalterScreen::new);
@@ -27,9 +27,7 @@ public final class MtsMenuScreens {
         MenuScreens.register(MtsMenuTypes.SUPER_CRAFTER_MENU, SuperCrafterScreen::new);
         MenuScreens.register(MtsMenuTypes.ORE_COMPRESSOR_MENU, OreCompressorScreen::new);
         MenuScreens.register(MtsMenuTypes.SQUEEZER_MENU, SqueezerScreen::new);
-    }
 
-    public static void registerItemScreens() {
         MtsLogger.info("Item Screens For Menus");
 
         MenuScreens.register(MtsMenuTypes.STORY_BOOK_MENU, StoryBookScreen::new);

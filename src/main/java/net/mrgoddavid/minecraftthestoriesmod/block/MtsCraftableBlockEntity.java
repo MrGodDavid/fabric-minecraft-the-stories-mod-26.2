@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.block.entity;
+package net.mrgoddavid.minecraftthestoriesmod.block;
 
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;

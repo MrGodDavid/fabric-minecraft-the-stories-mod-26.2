@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.mrgoddavid.minecraftthestoriesmod.block.ImplementedContainer;
-import net.mrgoddavid.minecraftthestoriesmod.block.entity.MtsAbstractBlockEntity;
-import net.mrgoddavid.minecraftthestoriesmod.block.entity.MtsBlockEntities;
+import net.mrgoddavid.minecraftthestoriesmod.block.abstraction.MtsAbstractBlockEntity;
+import net.mrgoddavid.minecraftthestoriesmod.registries.MtsBlockEntities;
 import org.jspecify.annotations.Nullable;
 
 public class EnderExalterBlockEntity extends MtsAbstractBlockEntity implements ImplementedContainer, ExtendedMenuProvider<BlockPos> {
@@ -60,7 +60,7 @@ public class EnderExalterBlockEntity extends MtsAbstractBlockEntity implements I
      */
     @Override
     public void drops() {
-        Containers.dropContents(this.level, this.worldPosition, this.inventory);
+        super.defaultDrops(this.inventory);
     }
 
     /* MENU METHODS */

@@ -11,7 +11,7 @@ import me.shedaniel.rei.api.common.display.Display;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.network.chat.Component;
 import net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks;
-import net.mrgoddavid.minecraftthestoriesmod.block.screen.MtsScreenTextures;
+import net.mrgoddavid.minecraftthestoriesmod.registries.MtsScreenTextures;
 import net.mrgoddavid.minecraftthestoriesmod.combat.MtsREICommon;
 
 import java.util.LinkedList;

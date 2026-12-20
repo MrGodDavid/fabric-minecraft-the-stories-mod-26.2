@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.mrgoddavid.minecraftthestoriesmod.block.content.woodlin_pot.WoodlinPotBlockEntity;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
@@ -19,6 +20,7 @@ import net.mrgoddavid.minecraftthestoriesmod.world.food.DietaryWaterProperties;
 public final class MtsDataComponentTypes {
 
     public static final DataComponentType<DietaryWaterProperties> DIETARY_WATER = register("food_water_properties", DietaryWaterProperties.CODEC, DietaryWaterProperties.STREAM_CODEC);
+    public static final DataComponentType<WoodlinPotBlockEntity.WoodlinPotContents> WOODLIN_POT_CONTENTS = register("woodlin_pot_contents", WoodlinPotBlockEntity.WoodlinPotContents.CODEC, WoodlinPotBlockEntity.WoodlinPotContents.STREAM_CODEC);
 
     private static <T> DataComponentType<T> register(String name, Codec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Constants.modId(name),

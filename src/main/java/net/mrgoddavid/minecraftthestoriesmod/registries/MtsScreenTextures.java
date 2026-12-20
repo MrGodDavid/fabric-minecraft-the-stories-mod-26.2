@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.block.screen;
+package net.mrgoddavid.minecraftthestoriesmod.registries;
 
 import net.minecraft.resources.Identifier;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
@@ -13,7 +13,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
  * @author Mr GodDavid
  * @since 8/29/2026
  */
-public class MtsScreenTextures {
+public final class MtsScreenTextures {
 
     public static final Identifier ENDER_EXALTER_GUI = registerTexturePath("ender_exalter", "ender_exalter_gui");
     public static final Identifier ENRICHER_GUI = registerTexturePath("enricher", "enricher_gui");

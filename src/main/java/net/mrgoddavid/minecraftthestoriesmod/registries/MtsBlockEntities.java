@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.block.entity;
+package net.mrgoddavid.minecraftthestoriesmod.registries;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;

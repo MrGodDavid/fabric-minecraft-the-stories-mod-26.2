@@ -36,7 +36,6 @@ public final class WoodlinEventRegistries {
                 // ACACIANIA
                 case AcacianiaEntity _ -> {
                     if (grantExtraEffects) {
-                        player.addEffect(new MobEffectInstance(MobEffects.SPEED, 600, 1, false, true, true));
                         player.addEffect(new MobEffectInstance(MtsMobEffects.ENERGETIC, 600, 1, false, true, true));
 
                     } else {
@@ -65,14 +64,25 @@ public final class WoodlinEventRegistries {
                 // DENSE OAKIE
                 case DenseOakieEntity _ -> {
                     if (grantExtraEffects) {
-                        player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 600, 1, false, true, true));
+                        player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 600, 1, false, true, true));
+                    } else {
+                        player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600, 1, false, true, true));
                     }
                 }
                 // JUNMI
                 case JunmiEntity _ -> {
+                    if (grantExtraEffects) {
+                        // todo.
+                    } else {
+                        player.addEffect(new MobEffectInstance(MtsMobEffects.THIRSTY, 600, 1, false, true, true));
+                    }
                 }
                 // MANGROLINO
                 case MangrolinoEntity _ -> {
+                    if (grantExtraEffects) {
+                        player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 600, 1, false, true, true));
+
+                    }
                 }
                 // OAKIE
                 case OakieEntity _ -> {
@@ -88,9 +98,22 @@ public final class WoodlinEventRegistries {
                 }
                 // LIGHT OAKIE
                 case LightOakieEntity _ -> {
+                    if (grantExtraEffects) {
+                        player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 600, 1, false, true, true));
+
+                    } else {
+                        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 600, 1, false, true, true));
+                    }
                 }
                 // SPRUCIA
                 case SpruciaEntity _ -> {
+                    if (grantExtraEffects) {
+                        player.addEffect(new MobEffectInstance(MobEffects.SPEED, 600, 1, false, true, true));
+                        player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 600, 1, false, true, true));
+
+                    } else {
+                        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 600, 1, false, true, true));
+                    }
                 }
                 default -> {
                     // Unsupported Woodlin type.
@@ -103,44 +126,55 @@ public final class WoodlinEventRegistries {
             switch (woodlin) {
                 case AcacianiaEntity _ -> {
                     if (entity instanceof Enemy) {
-                        entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, (isEnchanting ? 160 : 100), (isEnchanting ? 2 : 1), false, true, true));
+                        entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, (isEnchanting ? 160 : 100), (isEnchanting ? 2 : 1)));
 
                     } else if (entity instanceof AbstractWoodlinEntity otherWoodlin) {
-                        otherWoodlin.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 1, false, true, true));
+                        otherWoodlin.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 160, 1));
                     }
                 }
                 case BirchiaEntity _ -> {
                     if (entity instanceof Enemy) {
-                        entity.addEffect(new MobEffectInstance(MtsMobEffects.CRAWLING_OF_BIRCHIA, 160, 1, false, true, true));
+                        entity.addEffect(new MobEffectInstance(MtsMobEffects.CRAWLING_OF_BIRCHIA, 160, 1));
 
                     } else if (entity instanceof AbstractWoodlinEntity otherWoodlin) {
                         if (!(entity instanceof DenseOakieEntity || entity instanceof LightOakieEntity)) {
-                            otherWoodlin.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 160, 1, false, true, true));
+                            otherWoodlin.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 160, 1));
                         }
                     }
                 }
                 case CherriniaEntity _ -> {
                     if (isEnchanting) {
                         if (entity instanceof Enemy) {
-                            entity.addEffect(new MobEffectInstance(MtsMobEffects.ENTICING_OF_CHERRINIA, 160, 2, false, true, true));
+                            entity.addEffect(new MobEffectInstance(MtsMobEffects.ENTICING_OF_CHERRINIA, 160, 2));
                         }
                     }
                 }
                 case DenseOakieEntity _ -> {
+                    if (entity instanceof Enemy) {
+                        entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, isEnchanting ? 2 : 1));
+                    }
                 }
                 case JunmiEntity _ -> {
+
                 }
                 case MangrolinoEntity _ -> {
+                    if (entity instanceof Enemy) {
+                        entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1)));
+                        entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1)));
+                    }
                 }
                 case OakieEntity _ -> {
                     if (entity instanceof OakieEntity oakie) {
-                        oakie.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 2, false, true, true));
+                        oakie.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 2));
 
                     } else if (entity instanceof Enemy) {
-                        entity.addEffect(new MobEffectInstance(MtsMobEffects.LEECH_OF_OAKIE, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1), false, true, true));
+                        entity.addEffect(new MobEffectInstance(MtsMobEffects.LEECH_OF_OAKIE, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1)));
                     }
                 }
                 case LightOakieEntity _ -> {
+                    if (entity instanceof Enemy) {
+                        entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, (isEnchanting ? 150 : 100), (isEnchanting ? 2 : 1)));
+                    }
                 }
                 case SpruciaEntity _ -> {
                 }

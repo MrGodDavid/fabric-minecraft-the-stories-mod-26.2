@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.block.menu;
+package net.mrgoddavid.minecraftthestoriesmod.block.abstraction;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
