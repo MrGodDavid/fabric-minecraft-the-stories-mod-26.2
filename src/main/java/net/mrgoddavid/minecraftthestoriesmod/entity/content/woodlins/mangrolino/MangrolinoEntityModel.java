@@ -27,6 +27,8 @@ public class MangrolinoEntityModel extends AbstractWoodlinEntityModel<Mangrolino
     private final ModelPart left_leg;
     private final ModelPart right_leg;
 
+    private final KeyframeAnimation swimAnimation;
+
     public MangrolinoEntityModel(ModelPart root) {
         super(root);
         this.body = this.root.getChild("body");
@@ -40,6 +42,17 @@ public class MangrolinoEntityModel extends AbstractWoodlinEntityModel<Mangrolino
         this.right_antler = this.body.getChild("right_antler");
         this.left_leg = this.root.getChild("left_leg");
         this.right_leg = this.root.getChild("right_leg");
+
+        this.swimAnimation = MangrolinoEntityAnimations.SWIM.bake(this.root);
+    }
+
+    @Override
+    protected boolean additionalBakeAnimations(MangrolinoEntityRenderState state) {
+        if (state.swimAnimationState.isStarted()) {
+            this.swimAnimation.apply(state.swimAnimationState, state.ageInTicks);
+            return true;
+        }
+        return false;
     }
 
     @Override

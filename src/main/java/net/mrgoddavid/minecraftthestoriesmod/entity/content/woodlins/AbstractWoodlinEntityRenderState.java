@@ -3,6 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins;
 import com.geckolib.constant.dataticket.DataTicket;
 import net.minecraft.world.entity.AnimationState;
 import net.mrgoddavid.minecraftthestoriesmod.entity.AbstractMtsEntityRenderState;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Map;
 import java.util.UUID;
@@ -11,7 +12,6 @@ import java.util.UUID;
  * @author Mr. GodDavid
  * @since 11/5/2026
  */
-@SuppressWarnings("SpellCheckingInspection")
 public abstract class AbstractWoodlinEntityRenderState extends AbstractMtsEntityRenderState {
 
     public final AnimationState enchantingAnimationState = new AnimationState();
@@ -25,7 +25,7 @@ public abstract class AbstractWoodlinEntityRenderState extends AbstractMtsEntity
     public boolean isWarning; // tame + !isDefending.
 
     @Override
-    public Map<DataTicket<?>, Object> getDataMap() {
+    public @NonNull Map<DataTicket<?>, Object> getDataMap() {
         return Map.of();
     }
 }

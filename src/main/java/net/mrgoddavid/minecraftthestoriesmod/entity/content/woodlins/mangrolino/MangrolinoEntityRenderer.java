@@ -89,4 +89,11 @@ public class MangrolinoEntityRenderer extends AbstractWoodlinEntityRenderer<Mang
     public MangrolinoEntityRenderState createRenderState() {
         return new MangrolinoEntityRenderState();
     }
+
+    @Override
+    public void extractRenderState(MangrolinoEntity entity, MangrolinoEntityRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.abilityUseAnimationState.copyFrom(entity.aquaBuffAnimationState);
+        state.swimAnimationState.copyFrom(entity.swimAnimationState);
+    }
 }

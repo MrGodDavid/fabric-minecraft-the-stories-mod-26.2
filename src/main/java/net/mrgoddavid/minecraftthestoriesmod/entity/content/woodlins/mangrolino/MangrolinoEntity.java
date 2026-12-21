@@ -39,8 +39,8 @@ import java.util.EnumSet;
 public class MangrolinoEntity extends AbstractWoodlinEntity {
 
     public static final int SWIMMER_AND_WATER_BREATHING_RADIUS = 8;
-    private final AnimationState aquaBuffAnimationState = new AnimationState();
-    private final AnimationState swimAnimationState = new AnimationState();
+    public final AnimationState aquaBuffAnimationState = new AnimationState();
+    public final AnimationState swimAnimationState = new AnimationState();
     private boolean searchingForLand;
 
     public MangrolinoEntity(EntityType<MangrolinoEntity> type, Level level) {

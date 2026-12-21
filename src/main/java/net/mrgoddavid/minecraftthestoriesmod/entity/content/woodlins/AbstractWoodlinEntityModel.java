@@ -1,12 +1,10 @@
 package net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins;
 
 import net.minecraft.client.animation.KeyframeAnimation;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
-import net.mrgoddavid.minecraftthestoriesmod.client.model.effects.MtsDaffiAnimator;
 import net.mrgoddavid.minecraftthestoriesmod.entity.AbstractMtsEntityModel;
 import org.jspecify.annotations.NonNull;
 
@@ -16,7 +14,6 @@ import java.util.function.Function;
  * @author Mr. GodDavid
  * @since 11/6/2026
  */
-@SuppressWarnings("SpellCheckingInspection")
 public abstract class AbstractWoodlinEntityModel<T extends AbstractWoodlinEntityRenderState> extends AbstractMtsEntityModel<T> {
 
     private final KeyframeAnimation abilityUseAnimation;
@@ -25,7 +22,7 @@ public abstract class AbstractWoodlinEntityModel<T extends AbstractWoodlinEntity
     private final KeyframeAnimation tameAnimation;
 
     protected AbstractWoodlinEntityModel(ModelPart root) {
-        this(root,  RenderTypes::entityTranslucent);
+        this(root, RenderTypes::entityTranslucent);
     }
 
     protected AbstractWoodlinEntityModel(ModelPart root, Function<Identifier, RenderType> renderType) {
@@ -43,6 +40,10 @@ public abstract class AbstractWoodlinEntityModel<T extends AbstractWoodlinEntity
     protected abstract @NonNull KeyframeAnimation bakeDisenchantingAnimation();
 
     protected abstract @NonNull KeyframeAnimation bakeTameAnimation();
+
+    protected boolean additionalBakeAnimations(T state) {
+        return false;
+    }
 
     @Override
     public void setupAnim(T state) {
@@ -64,7 +65,10 @@ public abstract class AbstractWoodlinEntityModel<T extends AbstractWoodlinEntity
             this.abilityUseAnimation.apply(state.abilityUseAnimationState, state.ageInTicks);
             return;
         }
-
+        if (this.additionalBakeAnimations(state)) {
+            return;
+        }
+        
         this.applyWalkAndIdleAnimations(state);
     }
 }
