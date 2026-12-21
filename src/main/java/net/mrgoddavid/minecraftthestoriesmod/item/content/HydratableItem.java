@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.mrgoddavid.minecraftthestoriesmod.component.MtsDataComponentTypes;
 import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;
-import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.world.food.DietaryWaterProperties;
 import org.jspecify.annotations.NonNull;
@@ -36,9 +36,9 @@ public class HydratableItem extends BlockItem {
             return InteractionResult.CONSUME;
         }
 
-        ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
+        HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
         boolean isHungerFull = player.getFoodData().getFoodLevel() >= Constants.Universal.MAX_FOOD_POINTS;
-        boolean isHydrationFull = thirstManager.isHydrationFull();
+        boolean isHydrationFull = hydrationData.isHydrationFull();
         if (isHungerFull && isHydrationFull) {
             return InteractionResult.FAIL;
         }

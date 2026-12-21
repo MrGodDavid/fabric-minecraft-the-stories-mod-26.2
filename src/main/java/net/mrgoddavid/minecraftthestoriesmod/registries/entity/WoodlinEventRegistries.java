@@ -72,7 +72,7 @@ public final class WoodlinEventRegistries {
                 // JUNMI
                 case JunmiEntity _ -> {
                     if (grantExtraEffects) {
-                        // todo.
+                        player.addEffect(new MobEffectInstance(MtsMobEffects.HYDRATION, 600, 1, false, true, true));
                     } else {
                         player.addEffect(new MobEffectInstance(MtsMobEffects.THIRSTY, 600, 1, false, true, true));
                     }

@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinAbilityEntity;
 import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;
-import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.client.EntityUtils;
 
 /**
@@ -53,8 +53,8 @@ public class OakieHealingBallEntity extends AbstractWoodlinAbilityEntity {
     @Override
     protected void tryUseAbilityToNearbyPlayer() {
         EntityUtils.getNearestLivingEntity((ServerLevel) this.level(), this, Player.class, this::selectAroundPlayer, HEAL_DISTANCE).ifPresent(player -> {
-            ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
-            this.grantPositiveBuffs(player, thirstManager);
+            HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
+            this.grantPositiveBuffs(player, hydrationData);
             this.beginDying();
         });
     }
@@ -64,13 +64,13 @@ public class OakieHealingBallEntity extends AbstractWoodlinAbilityEntity {
     }
 
     private boolean needHealPlayer(Player player) {
-        ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
-        return (player.getHealth() < player.getMaxHealth() || player.getFoodData().needsFood() || !thirstManager.isHydrationFull());
+        HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
+        return (player.getHealth() < player.getMaxHealth() || player.getFoodData().needsFood() || !hydrationData.isHydrationFull());
     }
 
-    private void grantPositiveBuffs(Player player, ThirstManager thirstManager) {
+    private void grantPositiveBuffs(Player player, HydrationData hydrationData) {
         player.getFoodData().eat(FOOD_RESTORATION, 1);
-        thirstManager.restoreThirst(HYDRATION_RESTORATION, THIRST_EXHAUSTION);
+        hydrationData.drink(HYDRATION_RESTORATION, THIRST_EXHAUSTION);
         player.heal(HEAL_AMOUNT);
     }
 }

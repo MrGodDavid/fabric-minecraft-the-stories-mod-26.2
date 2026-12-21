@@ -1,6 +1,6 @@
 package net.mrgoddavid.minecraftthestoriesmod.event.content.thirst;
 
-import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
 
 /**
  * @author Mr. GodDavid
@@ -8,5 +8,5 @@ import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
  */
 public interface ThirstHolder {
 
-    ThirstManager mts$getThirstManager();
+    HydrationData mts$getThirstManager();
 }

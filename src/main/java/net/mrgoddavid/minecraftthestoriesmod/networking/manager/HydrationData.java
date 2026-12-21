@@ -8,7 +8,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
  * @author Mr. GodDavid
  * @since 9/17/2026
  */
-public class ThirstManager {
+public class HydrationData {
 
     public static final int MAX_HYDRATION = 20;
     public static final float MAX_EXHAUSTION = 4.0F;
@@ -17,7 +17,7 @@ public class ThirstManager {
     private int hydrationPoint = 20;
     private float exhaustion = 0.0f;
 
-    public void copyFrom(ThirstManager old) {
+    public void copyFrom(HydrationData old) {
         this.hydrationPoint = old.hydrationPoint;
         this.exhaustion = old.exhaustion;
     }
@@ -47,7 +47,14 @@ public class ThirstManager {
         return this.hydrationPoint != oldThirst;
     }
 
-    public boolean restoreThirst(int hydrationRestoration, float exhaustion) {
+    /**
+     * Drink water.
+     *
+     * @param hydrationRestoration the amount of hydration points that player drinks.
+     * @param exhaustion           negative if reduces exhaustion.
+     * @return true if player drank successfully; false otherwise.
+     */
+    public boolean drink(int hydrationRestoration, float exhaustion) {
         if (this.hydrationPoint >= MAX_HYDRATION) return false;
 
         int oldThirst = this.getHydrationPoint();

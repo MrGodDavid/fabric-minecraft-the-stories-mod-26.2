@@ -19,6 +19,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.mangrolino.MangrolinoEntity;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.client.EntityUtils;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.entity.ai.goal.AvoidBiomeGoal;
@@ -51,7 +53,7 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
 
     protected static final EntityDataAccessor<Boolean> DATA_USING_ABILITY = SynchedEntityData.defineId(AbstractWoodlinEntity.class, EntityDataSerializers.BOOLEAN); // communicate between server and client.
     protected static final EntityDataAccessor<Boolean> DATA_DEFENDING = SynchedEntityData.defineId(AbstractWoodlinEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final List<ResourceKey<Biome>> BASE_WOODLIN_FORBIDDEN_BIOMES = ListsOperator.addition(Constants.BIOMES.DESERT_BIOMES, Constants.BIOMES.BADLAND_BIOMES);
+    protected static final List<ResourceKey<Biome>> BASE_WOODLIN_FORBIDDEN_BIOMES = ListsOperator.addition(Constants.BIOMES.DESERT_BIOMES, Constants.BIOMES.BADLAND_BIOMES);
     protected final byte STAND_EVENT = 99;
     private final MtsElementSets.Trio<Item, Item, Item> woodlinInteractableItems;
     private final WoodlinContext woodlinContext;
@@ -117,7 +119,9 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
     protected void registerGoals() {
         super.registerGoals();
         WoodlinContext woodlinContext = this.registerWoodlinContexts();
-        this.goalSelector.addGoal(0, new FloatGoal(this));
+        if (!(this instanceof MangrolinoEntity)) {
+            this.goalSelector.addGoal(0, new FloatGoal(this));
+        }
         this.goalSelector.addGoal(1, new TamableAnimalPanicGoal(
                 woodlinContext.getDoubleOrThrow(WoodlinContext.TAMED_ANIMAL_PANIC_SPEED_MODIFIER), DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES)
         );
@@ -127,7 +131,7 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
                 woodlinContext.getDoubleOrThrow(WoodlinContext.WOODLIN_FLEEING_FORBIDDEN_BIOME_SPRINT_SPEED_MODIFIER)
         ));
         this.goalSelector.addGoal(3, new SitWhenOrderedToGoal(this));
-        this.goalSelector.addGoal(4, new FollowOwnerGoal(this,
+        this.goalSelector.addGoal(4, new AbstractWoodlinEntity.WoodlinFollowOwnerGoal(this,
                 woodlinContext.getDoubleOrThrow(WoodlinContext.TAMED_ANIMAL_FOLLOW_OWNER_SPEED_MODIFIER),
                 woodlinContext.getFloatOrThrow(WoodlinContext.TAMED_ANIMAL_FOLLOW_OWNER_START_DISTANCE),
                 woodlinContext.getFloatOrThrow(WoodlinContext.TAMED_ANIMAL_FOLLOW_OWNER_STOP_DISTANCE)
@@ -650,6 +654,80 @@ public abstract class AbstractWoodlinEntity extends TamableAnimal {
 
         private double distanceBetweenWoodlinAndOwner(LivingEntity owner) {
             return AbstractWoodlinEntity.this.distanceToSqr(owner);
+        }
+    }
+
+    /**
+     * @author Mr. GodDavid
+     * @since 12/20/2026
+     */
+    private static class WoodlinFollowOwnerGoal extends Goal {
+
+        private final TamableAnimal woodlin;
+        private final PathNavigation navigation;
+        private final double speedModifier;
+        private final float startDistanceSq;
+        private final float stopDistanceSq;
+        private LivingEntity owner;
+        private Timer recalcPathTimer = new Timer(10);
+
+        public WoodlinFollowOwnerGoal(TamableAnimal woodlin, double speedModifier, float startDistance, float stopDistance) {
+            this.woodlin = woodlin;
+            this.navigation = woodlin.getNavigation();
+            this.speedModifier = speedModifier;
+            this.startDistanceSq = startDistance * startDistance;
+            this.stopDistanceSq = stopDistance * stopDistance;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity owner = this.woodlin.getOwner();
+            if (owner == null || owner.isSpectator()) return false;
+            if (this.woodlin.isOrderedToSit()) return false;
+            if (this.woodlin.getTarget() != null) return false;
+            if (this.woodlin.distanceToSqr(owner) < this.startDistanceSq) return false;
+            this.owner = owner;
+            return true;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.owner != null
+                    && this.owner.isAlive()
+                    && !this.navigation.isDone()
+                    && !this.woodlin.isOrderedToSit()
+                    && this.woodlin.getTarget() == null
+                    && this.woodlin.distanceToSqr(this.owner) > this.stopDistanceSq;
+        }
+
+        @Override
+        public void tick() {
+            if (this.owner == null) return;
+            this.woodlin.getLookControl().setLookAt(this.owner, 10.0F, (float) this.woodlin.getMaxHeadXRot());
+            if (this.woodlin.shouldTryTeleportToOwner()) {
+                this.woodlin.tryToTeleportToOwner();
+                if (this.woodlin.distanceToSqr(this.owner) <= this.stopDistanceSq) {
+                    return;
+                }
+            }
+
+            if (this.recalcPathTimer.pass(Timer.Criterion.ALWAYS_TRUE)) {
+                this.recalcPathTimer.reset();
+                this.navigation.moveTo(this.owner, this.speedModifier);
+            }
+        }
+
+        @Override
+        public void start() {
+            this.recalcPathTimer.reset();
+            this.navigation.moveTo(this.owner, this.speedModifier);
+        }
+
+        @Override
+        public void stop() {
+            this.owner = null;
+            this.navigation.stop();
         }
     }
 

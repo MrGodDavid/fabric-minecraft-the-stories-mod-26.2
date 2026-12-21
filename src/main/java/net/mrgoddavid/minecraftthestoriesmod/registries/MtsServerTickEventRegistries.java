@@ -22,7 +22,7 @@ import net.mrgoddavid.minecraftthestoriesmod.event.content.StructureEnterCallbac
 import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.networking.contents.ThirstNetworking;
-import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
 import net.mrgoddavid.minecraftthestoriesmod.sound.MtsSounds;
 import net.mrgoddavid.minecraftthestoriesmod.utils.app.dave.PeriodicPulse;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
@@ -46,11 +46,11 @@ public final class MtsServerTickEventRegistries {
 
         ServerTickEvents.START_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
-                if (thirstManager.tickThirstDamageCoolDown()) {
+                HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
+                if (hydrationData.tickThirstDamageCoolDown()) {
                     ServerLevel level = player.level();
                     player.hurtServer(level, MtsDamageTypes.create(level, MtsDamageTypes.THIRST), 1.0F);
-                    thirstManager.resetThirstDamageCoolDown();
+                    hydrationData.resetThirstDamageCoolDown();
                 }
             }
         });
@@ -132,9 +132,9 @@ public final class MtsServerTickEventRegistries {
     }
 
     private static void registerPlayerThirstEvents(ServerPlayer player) {
-        ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
-        if (thirstManager.tick(player)) {
-            ThirstNetworking.sync(player, thirstManager);
+        HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
+        if (hydrationData.tick(player)) {
+            ThirstNetworking.sync(player, hydrationData);
         }
     }
 

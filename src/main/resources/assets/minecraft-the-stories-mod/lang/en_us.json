@@ -145,6 +145,7 @@
   "item.minecraft-the-stories-mod.spruce_cudgel": "Spruce Cudgel",
   "item.minecraft-the-stories-mod.spruce_stick": "Spruce Stick",
   "item.minecraft-the-stories-mod.oak_cudgel": "Oak Cudgel",
+
   "item.minecraft-the-stories-mod.rare_upgrade_scroll_stage_one": "Rare Upgrade Scroll Stage One",
   "item.minecraft-the-stories-mod.rare_upgrade_scroll_stage_two": "Rare Upgrade Scroll Stage Two",
   "item.minecraft-the-stories-mod.rare_upgrade_scroll_stage_three": "Rare Upgrade Scroll Stage Three",
@@ -157,6 +158,7 @@
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_three": "Legendary Upgrade Scroll Stage Three",
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_four": "Legendary Upgrade Scroll Stage Four",
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_five": "Legendary Upgrade Scroll Stage Five",
+
   "item.minecraft-the-stories-mod.hammer_of_crafter": "Hammer Of Crafter",
   "item.minecraft-the-stories-mod.animation_test_long_stick": "Long Stick",
   "item.minecraft-the-stories-mod.strong_iron_big_mace": "Strong Iron Big Mace",
@@ -189,6 +191,7 @@
   "item.minecraft.potion.effect.enticing_potion": "Potion of Enticing",
   "item.minecraft.splash_potion.effect.enticing_potion": "Splash Potion of Enticing",
   "item.minecraft.lingering_potion.effect.enticing_potion": "Lingering Potion of Enticing",
+  "item.minecraft.lingering_potion.effect.hydration": "Hydration",
 
   "block.minecraft-the-stories-mod.deepslate_amethyst_ore": "Deepslate Amethyst Ore",
   "block.minecraft-the-stories-mod.deepslate_ruby_ore": "Deepslate Ruby Ore",

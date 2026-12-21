@@ -11,7 +11,7 @@ import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
  */
 public class ThirstClientManager {
 
-    private static int thirst = ThirstManager.MAX_HYDRATION;
+    private static int thirst = HydrationData.MAX_HYDRATION;
     private static boolean hasThirstyEffect = false;
 
     private ThirstClientManager() {
@@ -39,7 +39,7 @@ public class ThirstClientManager {
     }
 
     public static void reset() {
-        thirst = ThirstManager.MAX_HYDRATION;
+        thirst = HydrationData.MAX_HYDRATION;
         hasThirstyEffect = false;
     }
 }

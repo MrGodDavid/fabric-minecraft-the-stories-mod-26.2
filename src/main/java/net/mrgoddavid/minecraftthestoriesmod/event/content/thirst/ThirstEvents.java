@@ -7,7 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.mrgoddavid.minecraftthestoriesmod.networking.contents.ThirstNetworking;
-import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
@@ -31,16 +31,16 @@ public class ThirstEvents {
 
     private static void playerJoin(ServerGamePacketListenerImpl serverGamePacketListener, PacketSender packetSender, MinecraftServer server) {
         ServerPlayer player = serverGamePacketListener.getPlayer();
-        ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
-        ThirstNetworking.sync(player, thirstManager);
+        HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
+        ThirstNetworking.sync(player, hydrationData);
     }
 
     private static void copyFrom(ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive) {
-        ThirstManager newThirstManager = ((ThirstHolder) newPlayer).mts$getThirstManager();
+        HydrationData newHydrationData = ((ThirstHolder) newPlayer).mts$getThirstManager();
         if (alive) {
-            ThirstManager oldThirstManager = ((ThirstHolder) oldPlayer).mts$getThirstManager();
-            newThirstManager.copyFrom(oldThirstManager);
+            HydrationData oldHydrationData = ((ThirstHolder) oldPlayer).mts$getThirstManager();
+            newHydrationData.copyFrom(oldHydrationData);
         }
-        ThirstNetworking.sync(newPlayer, newThirstManager);
+        ThirstNetworking.sync(newPlayer, newHydrationData);
     }
 }

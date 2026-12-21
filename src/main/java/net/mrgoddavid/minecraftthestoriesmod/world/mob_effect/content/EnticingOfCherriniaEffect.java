@@ -11,9 +11,9 @@ import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffect;
 
 import java.util.function.Predicate;
 
-public class EnticingOfCherrinia extends MtsMobEffect {
+public class EnticingOfCherriniaEffect extends MtsMobEffect {
 
-    public EnticingOfCherrinia(MobEffectCategory category, int color) {
+    public EnticingOfCherriniaEffect(MobEffectCategory category, int color) {
         super(category, color);
     }
 

@@ -10,7 +10,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;
-import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
 import net.mrgoddavid.minecraftthestoriesmod.utils.math.MathUtils;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffect;
@@ -75,9 +75,9 @@ public class EnergeticEffect extends MtsMobEffect {
 
     private void restoreHungerAndHydration(Player player) {
         player.getFoodData().setFoodLevel(20);
-        ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
-        if (thirstManager != null) {
-            thirstManager.restoreHydration();
+        HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
+        if (hydrationData != null) {
+            hydrationData.restoreHydration();
         }
     }
 }

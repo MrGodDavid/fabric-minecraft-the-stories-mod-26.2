@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.mrgoddavid.minecraftthestoriesmod.component.MtsDataComponentTypes;
 import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;
 import net.mrgoddavid.minecraftthestoriesmod.networking.contents.ThirstNetworking;
-import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 import net.mrgoddavid.minecraftthestoriesmod.world.food.DietaryWaterProperties;
@@ -22,9 +22,9 @@ public final class ThirstUtils {
         int hydrationRestoration = itemStack.getOrDefault(MtsDataComponentTypes.DIETARY_WATER, DietaryWaterProperties.DEFAULT).hydrationRestoration();
         float hydrationExhaustion = itemStack.getOrDefault(MtsDataComponentTypes.DIETARY_WATER, DietaryWaterProperties.DEFAULT).hydrationExhaustion();
         if (hydrationRestoration == 0 && hydrationExhaustion == 0.0F) return;
-        ThirstManager thirstManager = ((ThirstHolder) player).mts$getThirstManager();
-        if (thirstManager != null && thirstManager.restoreThirst(hydrationRestoration, hydrationExhaustion)) {
-            ThirstNetworking.sync(player, thirstManager);
+        HydrationData hydrationData = ((ThirstHolder) player).mts$getThirstManager();
+        if (hydrationData != null && hydrationData.drink(hydrationRestoration, hydrationExhaustion)) {
+            ThirstNetworking.sync(player, hydrationData);
         }
     }
 

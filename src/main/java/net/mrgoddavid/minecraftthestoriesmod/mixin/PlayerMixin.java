@@ -10,7 +10,7 @@
     import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.progress.StoryBookProgress;
     import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.progress.StoryBookProgressHolder;
     import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstHolder;
-    import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstManager;
+    import net.mrgoddavid.minecraftthestoriesmod.networking.manager.HydrationData;
     import net.mrgoddavid.minecraftthestoriesmod.sound.MtsSounds;
     import org.spongepowered.asm.mixin.Mixin;
     import org.spongepowered.asm.mixin.Shadow;
@@ -27,7 +27,7 @@
     public abstract class PlayerMixin implements ThirstHolder, StoryBookProgressHolder {
 
         @Unique
-        private final ThirstManager mts$thirstManager = new ThirstManager();
+        private final HydrationData mts$hydrationData = new HydrationData();
         @Unique
         private final StoryBookProgress mts$getStoryBookProgress = new StoryBookProgress();
         @Unique
@@ -79,8 +79,8 @@
         //                                           SAVE & LOAD ADDITIONAL DATA
         // =================================================================================================================
         @Override
-        public ThirstManager mts$getThirstManager() {
-            return this.mts$thirstManager;
+        public HydrationData mts$getThirstManager() {
+            return this.mts$hydrationData;
         }
 
         @Override
@@ -90,19 +90,19 @@
 
         @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
         private void mts$saveAdditionalModSaveData(ValueOutput output, CallbackInfo ci) {
-            ThirstManager thirstManager = this.mts$getThirstManager();
-            output.putInt("mts_thirst", thirstManager.getHydrationPoint());
-            output.putFloat("mts_thirst_exhaustion", thirstManager.getExhaustion());
+            HydrationData hydrationData = this.mts$getThirstManager();
+            output.putInt("mts_thirst", hydrationData.getHydrationPoint());
+            output.putFloat("mts_thirst_exhaustion", hydrationData.getExhaustion());
 
             this.mts$getStoryBookProgress.save(output);
         }
 
         @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
         private void mts$loadAdditionalModSaveData(ValueInput input, CallbackInfo ci) {
-            int mtsThirst = input.getIntOr("mts_thirst", ThirstManager.MAX_HYDRATION);
+            int mtsThirst = input.getIntOr("mts_thirst", HydrationData.MAX_HYDRATION);
             float mtsThirstExhaustion = input.getFloatOr("mts_thirst_exhaustion", 0.0F);
-            this.mts$thirstManager.setHydrationPoint(mtsThirst);
-            this.mts$thirstManager.setExhaustion(mtsThirstExhaustion);
+            this.mts$hydrationData.setHydrationPoint(mtsThirst);
+            this.mts$hydrationData.setExhaustion(mtsThirstExhaustion);
 
             this.mts$getStoryBookProgress.load(input);
         }
