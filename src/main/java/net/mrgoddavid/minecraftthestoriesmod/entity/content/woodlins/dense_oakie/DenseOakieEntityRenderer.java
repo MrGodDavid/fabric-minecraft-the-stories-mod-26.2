@@ -69,7 +69,7 @@ public class DenseOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Dens
                 state,
                 0.0,
                 DenseOakieEntity.STRENGTH_RADIUS,
-                MAX_FILLING_PARTICLES_COOUNT,
+                MAX_FILLING_PARTICLES_COUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

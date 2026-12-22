@@ -20,7 +20,7 @@ public abstract class AbstractWoodlinEntityRenderer<T extends AbstractWoodlinEnt
     protected static final RandomPulse RANDOM_PULSE = RandomPulse.builder(100).origin(0).probability(50).build();
     protected static final Timer WOODLIN_BORDER_PARTICLE_TIMER = new Timer(40);
     protected static final Timer WOODLIN_FILLING_PARTICLES_TIMER = new Timer(40);
-    protected static final int MAX_FILLING_PARTICLES_COOUNT = 20;
+    protected static final int MAX_FILLING_PARTICLES_COUNT = 20;
 
 
     public AbstractWoodlinEntityRenderer(EntityRendererProvider.Context context, M model, float shadow) {

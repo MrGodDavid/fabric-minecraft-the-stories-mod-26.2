@@ -75,7 +75,7 @@ public class BirchiaEntityRenderer extends AbstractWoodlinEntityRenderer<Birchia
                 state,
                 0.0,
                 BirchiaEntity.JUMP_BOOSE_RADIUS,
-                MAX_FILLING_PARTICLES_COOUNT,
+                MAX_FILLING_PARTICLES_COUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

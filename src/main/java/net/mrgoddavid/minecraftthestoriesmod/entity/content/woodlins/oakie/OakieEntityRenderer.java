@@ -107,7 +107,7 @@ public class OakieEntityRenderer extends AbstractWoodlinEntityRenderer<OakieEnti
                 state,
                 0.0D,
                 OakieEntity.HEALING_RADIUS,
-                MAX_FILLING_PARTICLES_COOUNT,
+                MAX_FILLING_PARTICLES_COUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

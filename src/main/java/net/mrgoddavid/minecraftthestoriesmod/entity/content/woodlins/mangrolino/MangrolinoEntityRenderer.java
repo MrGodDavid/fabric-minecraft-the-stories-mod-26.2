@@ -69,7 +69,7 @@ public class MangrolinoEntityRenderer extends AbstractWoodlinEntityRenderer<Mang
                 renderState,
                 0.0D,
                 MangrolinoEntity.SWIMMER_AND_WATER_BREATHING_RADIUS,
-                MAX_FILLING_PARTICLES_COOUNT,
+                MAX_FILLING_PARTICLES_COUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

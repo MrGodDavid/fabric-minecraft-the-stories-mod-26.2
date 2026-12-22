@@ -7,11 +7,9 @@ import net.minecraft.resources.Identifier;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.internal.ParticleSpawnContext;
-import net.mrgoddavid.minecraftthestoriesmod.client.particle.layout.ParticleSpawnMode;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTextures;
-import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Timer;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -71,7 +69,7 @@ public class LightOakieEntityRenderer extends AbstractWoodlinEntityRenderer<Ligh
                 state,
                 0.0D,
                 LightOakieEntity.INVISIBLE_RADIUS,
-                MAX_FILLING_PARTICLES_COOUNT,
+                MAX_FILLING_PARTICLES_COUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

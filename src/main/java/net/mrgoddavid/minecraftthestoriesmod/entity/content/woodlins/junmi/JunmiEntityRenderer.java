@@ -69,7 +69,7 @@ public class JunmiEntityRenderer extends AbstractWoodlinEntityRenderer<JunmiEnti
                 state,
                 0.0D,
                 JunmiEntity.JUNMI_HYDRATION_SIZE,
-                MAX_FILLING_PARTICLES_COOUNT,
+                MAX_FILLING_PARTICLES_COUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );

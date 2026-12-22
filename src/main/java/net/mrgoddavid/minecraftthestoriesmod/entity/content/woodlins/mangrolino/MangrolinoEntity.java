@@ -174,9 +174,13 @@ public class MangrolinoEntity extends AbstractWoodlinEntity {
     }
 
     public boolean wantsToSwim() {
-        if (this.searchingForLand) return true;
+        if (this.searchingForLand || this.isDeepUnderWater()) return true;
         LivingEntity target = this.getTarget();
         return target != null && target.isInWater();
+    }
+
+    private boolean isDeepUnderWater() {
+        return this.isUnderWater() && this.getY() < this.level().getSeaLevel() - 3;
     }
 
     public void setSearchingForLand(final boolean searchingForLand) {
@@ -344,9 +348,7 @@ public class MangrolinoEntity extends AbstractWoodlinEntity {
                                 newSpeed * zd * 0.005));
             } else {
                 if (!this.mob.onGround()) {
-                    this.mob.setDeltaMovement(
-                            this.mob.getDeltaMovement().add(0.0, -0.008, 0.0)
-                    );
+                    this.mob.setDeltaMovement(this.mob.getDeltaMovement().add(0.0, -0.008, 0.0));
                 }
                 super.tick();
             }

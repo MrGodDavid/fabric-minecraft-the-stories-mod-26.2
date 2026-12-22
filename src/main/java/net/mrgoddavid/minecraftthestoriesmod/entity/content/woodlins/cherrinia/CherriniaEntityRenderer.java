@@ -69,7 +69,7 @@ public class CherriniaEntityRenderer extends AbstractWoodlinEntityRenderer<Cherr
                 state,
                 0.0D,
                 CherriniaEntity.ENTICING_RADIUS,
-                MAX_FILLING_PARTICLES_COOUNT,
+                MAX_FILLING_PARTICLES_COUNT,
                 ParticleSpawnContext.RandomnessMode.NONE,
                 false
         );
