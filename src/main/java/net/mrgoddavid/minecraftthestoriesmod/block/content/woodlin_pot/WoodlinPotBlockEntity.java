@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.mrgoddavid.minecraftthestoriesmod.block.abstraction.MtsAbstractBlockEntity;
 import net.mrgoddavid.minecraftthestoriesmod.component.MtsDataComponentTypes;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntity;
+import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.AbstractWoodlinEntity;
 import net.mrgoddavid.minecraftthestoriesmod.registries.MtsBlockEntities;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import org.jspecify.annotations.Nullable;

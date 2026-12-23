@@ -1,13 +1,12 @@
 package net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.content;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsDamageTypes;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.woodlins.AbstractWoodlinEntity;
+import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.AbstractWoodlinEntity;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffect;
 
 import java.util.List;

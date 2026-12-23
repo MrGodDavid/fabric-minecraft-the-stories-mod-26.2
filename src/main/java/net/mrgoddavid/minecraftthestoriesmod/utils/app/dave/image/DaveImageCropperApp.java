@@ -23,18 +23,19 @@ public final class DaveImageCropperApp {
 //            "light_oakie_invisibility",
 //            "mangrolino_swimmer_boost",
 //            "sprucia_attack_speed"
-            "lemon_leaf"
+//            "lemon_leaf"
+            "wither_bow_pulling"
     };
 
     public static void main(final String[] args) {
 
         for (String fileName : FILE_NAMES) {
             ImageCropperContext particleAtlasCropperContext = ImageCropperContext.builder()
-                    .inputDirectory(Constants.Paths.PATH_TO_PARTICLE_ATLAS)
-                    .outputDirectory(Constants.Paths.PATH_TO_PARTICLE_FRAMES)
+                    .inputDirectory(Constants.Paths.PATH_TO_ATLASES)
+                    .outputDirectory(Constants.Paths.PATH_TO_ITEM)
                     .fileName(fileName)
-                    .width(5)
-                    .height(5)
+                    .width(16)
+                    .height(16)
                     .build();
             AtlasCropper.crop(particleAtlasCropperContext);
         }

@@ -12,13 +12,17 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.WitherBowItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.CursedItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.FruitPickerItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.HydratableItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.fluid.MtsFluids;
 import net.mrgoddavid.minecraftthestoriesmod.food.MtsFoods;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.*;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.combat.CudgelItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.combat.StrongIronBigMaceItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.combat.StrongIronLongSharpKnifeItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.CudgelItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.StrongIronBigMaceItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.StrongIronLongSharpKnifeItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.AnimationTestItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.StoryBookItem;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTypes;
@@ -247,14 +251,52 @@ public final class MtsItems {
     // # Spruce Bow:      durability: 0.5x,   arrow_damage: 0.75x,   charging_speed: 2.5x,   uncertainty: 1.25x (NNPP) #
     // # charge_duration = 20.0F / ratio                                                                               #
     // #################################################################################################################
-    public static final Item ACACIA_BOW = registerItem("acacia_bow", properties -> new MtsBowItem(MtsItemToolMaterials.ACACIA_BOW, properties, new MtsBowItem.Attribute.Builder().damage(3.0F).chargeDuration(40.0F).uncertainty(1.5F).build()));
-    public static final Item BIRCH_BOW = registerItem("birch_bow", properties -> new MtsBowItem(MtsItemToolMaterials.BIRCH_BOW, properties, new MtsBowItem.Attribute.Builder().damage(1.5F).chargeDuration(16.0F).uncertainty(1.0F).build()));
-    public static final Item CHERRY_BOW = registerItem("cherry_bow", properties -> new MtsBowItem(MtsItemToolMaterials.CHERRY_BOW, properties, new MtsBowItem.Attribute.Builder().damage(1.5F).chargeDuration(10.0F).uncertainty(0.75F).build()));
-    public static final Item DARK_OAK_BOW = registerItem("dark_oak_bow", properties -> new MtsBowItem(MtsItemToolMaterials.DARK_OAK_BOW, properties, new MtsBowItem.Attribute.Builder().damage(2.0F).chargeDuration(20.0F).uncertainty(1.0F).build()));
-    public static final Item JUNGLE_BOW = registerItem("jungle_bow", properties -> new MtsBowItem(MtsItemToolMaterials.JUNGLE_BOW, properties, new MtsBowItem.Attribute.Builder().damage(3.0F).chargeDuration(40.0F).uncertainty(2.0F).build()));
-    public static final Item MANGROVE_BOW = registerItem("mangrove_bow", properties -> new MtsBowItem(MtsItemToolMaterials.MANGROVE_BOW, properties, new MtsBowItem.Attribute.Builder().damage(2.5F).chargeDuration(16.0F).uncertainty(1.25F).build()));
-    public static final Item PALE_OAK_BOW = registerItem("pale_oak_bow", properties -> new MtsBowItem(MtsItemToolMaterials.PALE_OAK_BOW, properties, new MtsBowItem.Attribute.Builder().damage(2.0F).chargeDuration(20.0F).uncertainty(1.0F).build()));
-    public static final Item SPRUCE_BOW = registerItem("spruce_bow", properties -> new MtsBowItem(MtsItemToolMaterials.SPRUCE_BOW, properties, new MtsBowItem.Attribute.Builder().damage(1.5F).chargeDuration(8.0F).uncertainty(1.25F).build()));
+    public static final Item ACACIA_BOW = registerItem("acacia_bow", properties -> new MtsBowItem(MtsItemToolMaterials.ACACIA_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(3.0F)
+            .chargeDuration(40.0F)
+            .uncertainty(1.5F)
+            .build()));
+    public static final Item BIRCH_BOW = registerItem("birch_bow", properties -> new MtsBowItem(MtsItemToolMaterials.BIRCH_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(1.5F)
+            .chargeDuration(16.0F)
+            .uncertainty(1.0F)
+            .build()));
+    public static final Item CHERRY_BOW = registerItem("cherry_bow", properties -> new MtsBowItem(MtsItemToolMaterials.CHERRY_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(1.5F)
+            .chargeDuration(10.0F)
+            .uncertainty(0.75F)
+            .build()));
+    public static final Item DARK_OAK_BOW = registerItem("dark_oak_bow", properties -> new MtsBowItem(MtsItemToolMaterials.DARK_OAK_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(2.0F)
+            .chargeDuration(20.0F)
+            .uncertainty(1.0F)
+            .build()));
+    public static final Item JUNGLE_BOW = registerItem("jungle_bow", properties -> new MtsBowItem(MtsItemToolMaterials.JUNGLE_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(3.0F)
+            .chargeDuration(40.0F)
+            .uncertainty(2.0F)
+            .build()));
+    public static final Item MANGROVE_BOW = registerItem("mangrove_bow", properties -> new MtsBowItem(MtsItemToolMaterials.MANGROVE_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(2.5F)
+            .chargeDuration(16.0F)
+            .uncertainty(1.25F)
+            .build()));
+    public static final Item PALE_OAK_BOW = registerItem("pale_oak_bow", properties -> new MtsBowItem(MtsItemToolMaterials.PALE_OAK_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(2.0F)
+            .chargeDuration(20.0F)
+            .uncertainty(1.0F)
+            .build()));
+    public static final Item SPRUCE_BOW = registerItem("spruce_bow", properties -> new MtsBowItem(MtsItemToolMaterials.SPRUCE_BOW, properties, new MtsBowItem.Attribute.Builder()
+            .damage(1.5F)
+            .chargeDuration(8.0F)
+            .uncertainty(1.25F)
+            .build()));
+
+    public static final Item WITHER_BOW = registerItem("wither_bow", properties -> new WitherBowItem(MtsItemToolMaterials.STRONG_IRON, properties, new MtsBowItem.Attribute.Builder()
+            .damage(3.5F)
+            .chargeDuration(16.0F)
+            .uncertainty(1.25F)
+            .build()));
 
     // #################################################################################################################
     // #                                           CUSTOM WOODEN TOOLS                                                 #
@@ -525,6 +567,7 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(MANGROVE_BOW);
             fabricCreativeModeTabOutput.accept(PALE_OAK_BOW);
             fabricCreativeModeTabOutput.accept(SPRUCE_BOW);
+            fabricCreativeModeTabOutput.accept(WITHER_BOW);
 
             fabricCreativeModeTabOutput.accept(STRONG_IRON_LONG_SHARP_KNIFE);
             fabricCreativeModeTabOutput.accept(STRONG_IRON_ZEN_STAFF);

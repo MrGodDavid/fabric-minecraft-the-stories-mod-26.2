@@ -177,6 +177,8 @@ public class CreativeModeTabs {
                         output.accept(PALE_OAK_BOW);
                         output.accept(SPRUCE_BOW);
 
+                        output.accept(WITHER_BOW);
+
                         output.accept(ENRICHER_WASTE_BUCKET);
                         output.accept(BLUE_FUEL_BUCKET);
 

@@ -10,16 +10,20 @@ import net.mrgoddavid.minecraftthestoriesmod.client.particle.geometry.ParticleVe
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsNonnullElementSetLists;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
+import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 
 import java.awt.*;
 import java.util.List;
+import java.util.Random;
 
 /**
  * @author Mr. GodDavid
  * @since 9/27/2026
  */
 public final class MathUtils {
+
+    private static final Random RANDOM = new Random(319_283_746_583L);
 
     private MathUtils() {
         ErrorMessageBuilder.infoAndThrow(this.getClass(), ThrowReason.INSTANTIATE_UTIL_CLASS);
@@ -113,5 +117,15 @@ public final class MathUtils {
 
     public static double randomOffset(RandomSource random, float domain) {
         return Mth.randomBetween(random, -domain, domain);
+    }
+
+    public static boolean probability(float chance) {
+        if (chance >= 0.0F && chance <= 1.0F) {
+            int random = RANDOM.nextInt(0, 100) + 1;
+            int maxBound = (int) (100.0F * chance);
+            return random >= 1 && random <= maxBound;
+        }
+        MtsLogger.warn("Unrealistic chance: " + chance + " since \"chance\" exceeds the interval of [0.0F, 1.0F]!");
+        return false;
     }
 }

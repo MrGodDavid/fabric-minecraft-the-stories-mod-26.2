@@ -10,14 +10,12 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesMod;
 import net.mrgoddavid.minecraftthestoriesmod.utils.directory.Directory;
-import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
-import java.util.function.Predicate;
 
 /**
  * @author Mr. GodDavid
@@ -44,10 +42,6 @@ public final class Constants {
      */
     public static Identifier modId(@NonNull final String path) {
         return Identifier.fromNamespaceAndPath(MinecraftTheStoriesMod.MOD_ID, path);
-    }
-
-    public static @NonNull String renderTypeID(String name, Identifier texture) {
-        return Constants.modId(name + texture.getNamespace() + "/" + texture.getPath()).toString();
     }
 
     /**
@@ -104,7 +98,7 @@ public final class Constants {
 
     public static final class Paths {
 
-        public static final Directory PATH_TO_PARTICLE_ATLAS = Directory.builder()
+        public static final Directory PATH_TO_ATLASES = Directory.builder()
                 .src().main_dir().resources()
                 .assets()
                 .minecraft_the_stories_mod()
@@ -124,6 +118,14 @@ public final class Constants {
                 .gui()
                 .sprites()
                 .hud()
+                .build();
+
+        public static final Directory PATH_TO_ITEM = Directory.builder()
+                .src().main_dir().resources()
+                .assets()
+                .minecraft_the_stories_mod()
+                .textures()
+                .item()
                 .build();
     }
 

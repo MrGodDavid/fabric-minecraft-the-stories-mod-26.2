@@ -33,7 +33,7 @@ import net.mrgoddavid.minecraftthestoriesmod.block.content.super_crafter.SuperCr
 import net.mrgoddavid.minecraftthestoriesmod.block.content.woodlin_pot.WoodlinPotBlock;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsArmorMaterials;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItemModelTemplates;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.MtsBowItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import org.jspecify.annotations.NonNull;
@@ -396,6 +396,8 @@ public class MtsModelProvider extends FabricModelProvider {
         this.generateMtsBow(itemModelGenerators, MANGROVE_BOW);
         this.generateMtsBow(itemModelGenerators, PALE_OAK_BOW);
         this.generateMtsBow(itemModelGenerators, SPRUCE_BOW);
+
+        this.generateMtsBow(itemModelGenerators, WITHER_BOW);
 
         itemModelGenerators.generateFlatItem(STRAWBERRY, flatItemTemplate);
         itemModelGenerators.generateFlatItem(RAW_STRAWBERRY, flatItemTemplate);

@@ -12,7 +12,7 @@ import net.minecraft.world.item.Items;
 import net.mrgoddavid.minecraftthestoriesmod.client.tooltip.MtsTooltipComponent;
 import net.mrgoddavid.minecraftthestoriesmod.client.tooltip.ClientIconTextTooltipComponent;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.MtsBowItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.tags.MtsTags;
 import net.mrgoddavid.minecraftthestoriesmod.gui.tooltip.MtsItemToolStyleHelper;
 import org.jspecify.annotations.Nullable;
