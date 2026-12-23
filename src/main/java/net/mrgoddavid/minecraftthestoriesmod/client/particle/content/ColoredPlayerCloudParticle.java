@@ -98,11 +98,11 @@ public class ColoredPlayerCloudParticle extends SingleQuadParticle {
         }
 
         /**
-         * Defines color of the particle.
+         * Defines argbColor of the particle.
          *
-         * @param r channel of an RGBA color.
-         * @param g channel of an RGBA color.
-         * @param b channel of an RGBA color.
+         * @param r channel of an RGBA argbColor.
+         * @param g channel of an RGBA argbColor.
+         * @param b channel of an RGBA argbColor.
          * @return the reference of the builder of colored cloud particles.
          * @apiNote this method automatically fills the alpha channel to 255.
          */

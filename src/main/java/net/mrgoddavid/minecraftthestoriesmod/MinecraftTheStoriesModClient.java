@@ -40,7 +40,7 @@ public class MinecraftTheStoriesModClient implements ClientModInitializer {
         MtsKeyMappings.register();
         ClientTickEvents.END_CLIENT_TICK.register(MinecraftTheStoriesModClient::onEndTick);
 
-//        ParticleProviderRegistry.register(MtsParticleTypes.COLORFUL_CLOUD_PARTICLE, sprites -> new ColorfulPlayerCloudParticle.Provider(sprites).color(100, 100, 100, 255));
+//        ParticleProviderRegistry.register(MtsParticleTypes.COLORFUL_CLOUD_PARTICLE, sprites -> new ColorfulPlayerCloudParticle.Provider(sprites).argbColor(100, 100, 100, 255));
 
 //        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipFlag, lines) -> {
 //            if (stack.is(Items.DIAMOND_SWORD) || stack.is(Items.NETHERITE_SWORD)) {

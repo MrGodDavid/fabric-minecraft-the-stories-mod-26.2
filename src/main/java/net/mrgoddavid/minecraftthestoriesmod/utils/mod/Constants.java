@@ -46,6 +46,10 @@ public final class Constants {
         return Identifier.fromNamespaceAndPath(MinecraftTheStoriesMod.MOD_ID, path);
     }
 
+    public static @NonNull String renderTypeID(String name, Identifier texture) {
+        return Constants.modId(name + texture.getNamespace() + "/" + texture.getPath()).toString();
+    }
+
     /**
      * Creates an identifier with Minecraft's default namespace and path.
      * <pre>{@code minecraft:path}</pre>
