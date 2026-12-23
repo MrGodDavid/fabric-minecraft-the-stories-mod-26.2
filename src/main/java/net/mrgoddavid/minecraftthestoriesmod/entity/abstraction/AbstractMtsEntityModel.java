@@ -21,10 +21,6 @@ public abstract class AbstractMtsEntityModel<T extends AbstractMtsEntityRenderSt
     protected final KeyframeAnimation idleAnimation;
     protected final KeyframeAnimation walkAnimation;
 
-    protected AbstractMtsEntityModel(ModelPart root) {
-        this(root, RenderTypes::entityCutout);
-    }
-
     protected AbstractMtsEntityModel(ModelPart root, Function<Identifier, RenderType> renderType) {
         super(root, renderType);
         this.root = root.getChild("root");
