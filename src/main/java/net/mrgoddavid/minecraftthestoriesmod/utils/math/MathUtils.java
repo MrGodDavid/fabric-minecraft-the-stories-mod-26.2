@@ -29,6 +29,7 @@ public final class MathUtils {
         ErrorMessageBuilder.infoAndThrow(this.getClass(), ThrowReason.INSTANTIATE_UTIL_CLASS);
     }
 
+    @Deprecated
     public static <T extends Double, S extends Double> boolean pointInsidePolygon(Vec3 point, MtsNonnullElementSetLists.NonnullPairList<T, S> points) {
         int vertexCount = points.size();
         if (vertexCount < 2) return false;

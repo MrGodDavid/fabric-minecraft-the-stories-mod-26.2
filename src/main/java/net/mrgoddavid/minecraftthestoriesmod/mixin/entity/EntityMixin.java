@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.mixin;
+package net.mrgoddavid.minecraftthestoriesmod.mixin.entity;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.tags.TagKey;

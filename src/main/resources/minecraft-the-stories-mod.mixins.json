@@ -3,12 +3,13 @@
   "package": "net.mrgoddavid.minecraftthestoriesmod.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "EntityMixin",
-    "LivingEntityMixin",
-    "MobMixin",
-    "PlayerMixin",
-    "ServerPlayerMixin",
-    "client.BlockBehaviorMixin"
+    "client.BlockBehaviorMixin",
+    "entity.EntityMixin",
+    "entity.LivingEntityMixin",
+    "entity.MobMixin",
+    "entity.PlayerMixin",
+    "entity.ServerPlayerMixin",
+    "entity.ai.RangedBowAttackGoalMixin"
   ],
   "client": [
     "client.AbstractContainerScreenMixin",

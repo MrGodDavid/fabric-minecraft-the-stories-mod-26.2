@@ -218,6 +218,7 @@ public class CreativeModeTabs {
                         output.accept(OAKIE_HEALING_BALL_SPAWN_EGG);
                         output.accept(LIGHT_OAKIE_SPAWN_EGG);
                         output.accept(SPRUCIA_SPAWN_EGG);
+                        output.accept(WITHER_SKELETON_ARCHER_SPAWN_EGG);
                     })
                     .build()
     );

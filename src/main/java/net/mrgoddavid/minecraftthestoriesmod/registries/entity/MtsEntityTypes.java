@@ -6,18 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.*;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.BrownBearEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.TargetDummyEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.AcacianiaEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.BirchiaEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.CherriniaEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.DenseOakieEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.JunmiEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.LightOakieEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.MangrolinoEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.OakieEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.OakieHealingBallEntity;
-import net.mrgoddavid.minecraftthestoriesmod.entity.content.SpruciaEntity;
+import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
+import net.mrgoddavid.minecraftthestoriesmod.entity.content.*;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
@@ -66,6 +56,10 @@ public final class MtsEntityTypes {
     public static final EntityType<SpruciaEntity> SPRUCIA = register("sprucia",
             EntityType.Builder.<SpruciaEntity>of(SpruciaEntity::new, MobCategory.CREATURE).sized(0.375f, 0.625f).eyeHeight(0.3125f));
 
+    public static final EntityType<WitherSkeletonArcher> WITHER_SKELETON_ARCHER = register("wither_skeleton_archer",
+            EntityType.Builder.<WitherSkeletonArcher>of(WitherSkeletonArcher::new, MobCategory.MONSTER)
+                    .fireImmune().sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(8));
+
     private static <T extends Entity> EntityType<T> register(final String name, final EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Constants.modId(name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
@@ -92,6 +86,8 @@ public final class MtsEntityTypes {
         FabricDefaultAttributeRegistry.register(OAKIE_HEALING_BALL, OakieHealingBallEntity.createMtsEntityAttributes());
         FabricDefaultAttributeRegistry.register(LIGHT_OAKIE, LightOakieEntity.createMtsEntityAttributes());
         FabricDefaultAttributeRegistry.register(SPRUCIA, SpruciaEntity.createMtsEntityAttributes());
+
+        FabricDefaultAttributeRegistry.register(WITHER_SKELETON_ARCHER, WitherSkeleton.createAttributes());
     }
 
     private MtsEntityTypes() {

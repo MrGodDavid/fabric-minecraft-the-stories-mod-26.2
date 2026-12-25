@@ -1,47 +1,48 @@
 {
-	"schemaVersion": 1,
-	"id": "minecraft-the-stories-mod",
-	"version": "${version}",
-	"name": "Minecraft The Stories Mod",
-	"description": "This is a Minecraft: The Stories (MTS) based on the fiction Minecraft: The Stories series",
-	"authors": [
-		"Mr. GodDavid",
-		"Ted37412"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "MIT-License",
-	"icon": "assets/minecraft-the-stories-mod/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesMod"
-		],
-		"client": [
-			"net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesModClient"
-		],
-		"fabric-datagen": [
-			"net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesModDataGenerator"
-		],
-		"rei_client": [
-			"net.mrgoddavid.minecraftthestoriesmod.combat.MtsREIClient"
-		],
-		"rei_common": [
-			"net.mrgoddavid.minecraftthestoriesmod.combat.MtsREICommon"
-		],
-		"terrablender": [
-			"net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesMod"
-		]
-	},
-	"mixins": [
-		"minecraft-the-stories-mod.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "minecraft-the-stories-mod",
+  "version": "${version}",
+  "name": "Minecraft The Stories Mod",
+  "description": "This is a Minecraft: The Stories (MTS) based on the fiction Minecraft: The Stories series",
+  "authors": [
+    "Mr. GodDavid",
+    "Ted37412"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "MIT-License",
+  "icon": "assets/minecraft-the-stories-mod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesMod"
+    ],
+    "client": [
+      "net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesModClient"
+    ],
+    "fabric-datagen": [
+      "net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesModDataGenerator"
+    ],
+    "rei_client": [
+      "net.mrgoddavid.minecraftthestoriesmod.combat.MtsREIClient"
+    ],
+    "rei_common": [
+      "net.mrgoddavid.minecraftthestoriesmod.combat.MtsREICommon"
+    ],
+    "terrablender": [
+      "net.mrgoddavid.minecraftthestoriesmod.MinecraftTheStoriesMod"
+    ]
+  },
+  "mixins": [
+    "minecraft-the-stories-mod.mixins.json"
+  ],
+  "accessWidener": "minecraftthestoriesmod.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }

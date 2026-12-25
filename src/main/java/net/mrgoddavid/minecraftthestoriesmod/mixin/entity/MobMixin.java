@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.mixin;
+package net.mrgoddavid.minecraftthestoriesmod.mixin.entity;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;

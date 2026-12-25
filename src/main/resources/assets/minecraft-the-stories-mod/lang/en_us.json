@@ -21,6 +21,7 @@
   "item.minecraft-the-stories-mod.broken_iron_pickaxe": "Broken Iron Pickaxe",
   "item.minecraft-the-stories-mod.broken_diamond_pickaxe": "Broken Diamond Pickaxe",
   "item.minecraft-the-stories-mod.public_enemy": "Public Enemy Icon",
+
   "item.minecraft-the-stories-mod.brown_bear_spawn_egg": "Brown Bear Spawn Egg",
   "item.minecraft-the-stories-mod.acaciania_spawn_egg": "Acaciania Spawn Egg",
   "item.minecraft-the-stories-mod.birchia_spawn_egg": "Birchia Spawn Egg",
@@ -32,6 +33,8 @@
   "item.minecraft-the-stories-mod.oakie_healing_ball_spawn_egg": "Oakie's Healing Ball Spawn Egg",
   "item.minecraft-the-stories-mod.light_oakie_spawn_egg": "Light Oakie Spawn Egg",
   "item.minecraft-the-stories-mod.sprucia_spawn_egg": "Sprucia Spawn Egg",
+  "item.minecraft-the-stories-mod.wither_skeleton_archer_spawn_egg": "Wither Skeleton Archery Spawn Egg",
+
   "item.minecraft-the-stories-mod.strong_amethyst_axe": "Strong Amethyst Axe",
   "item.minecraft-the-stories-mod.strong_amethyst_hoe": "Strong Amethyst Hoe",
   "item.minecraft-the-stories-mod.strong_amethyst_pickaxe": "Strong Amethyst Pickaxe",
@@ -282,6 +285,7 @@
   "entity.minecraft-the-stories-mod.oakie": "Oakie",
   "entity.minecraft-the-stories-mod.oakie_healing_ball": "Oakie Healing Ball",
   "entity.minecraft-the-stories-mod.sprucia": "Sprucia",
+  "entity.minecraft-the-stories-mod.wither_skeleton_archer": "Wither Skeleton Archer",
 
   "tooltip.minecraft-the-stories.enricher_waste_bucket.shift_down": "A bucket of dangerous waste from the Enricher. This waste is perhaps the most toxic thing on this land. You don't want to take a bath with it nor drink it.",
   "tooltip.minecraft-the-stories.blue_fuel_bucket.shift_down": "A bucket of organic fuel, which is used for powering strange machines. Do not underestimate the power of nature.",
@@ -290,6 +294,7 @@
   "book.minecraft-the-stories-mod.page_next": "Next Page",
   "book.minecraft-the-stories-mod.page_previous": "Previous Page",
   "book.minecraft-the-stories-mod.pageIndicator": "%1$s",
+
   "sound.minecraft-the-stories-mod.bonk": "Bonk",
 
   "key.category.minecraftthestoriesmod.gameplay": "MTS Gameplay",

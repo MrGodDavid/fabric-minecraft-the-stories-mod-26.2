@@ -297,6 +297,7 @@ c53e5219bebeb830e010944c0940442d68122e25 assets/minecraft-the-stories-mod/items/
 7f7024a0d9134e936fb6e9697fcdd79b565d51a1 assets/minecraft-the-stories-mod/items/strong_topaz_sword.json
 0d1d00729aca7eef6d19631eb0ee8670beb33c3b assets/minecraft-the-stories-mod/items/super_crafter_default.json
 179f1e58c2c40057cb08bdda6077101ff094c54f assets/minecraft-the-stories-mod/items/wither_bow.json
+0df328324710425e8ee383d53b5e0e40901e8e6c assets/minecraft-the-stories-mod/items/wither_skeleton_archer_spawn_egg.json
 bcadda70ce5752559e357f8b909607647b080cb8 assets/minecraft-the-stories-mod/items/woodlin_pot_default.json
 2b05c530acb2acf6bfd70e67ef4ae9fedf40d25f assets/minecraft-the-stories-mod/items/zen_staff_iron_head_stage_three.json
 b4bdc9df84d3e0308a5bdb6b2be545d47f6f8ef8 assets/minecraft-the-stories-mod/items/zen_staff_iron_head_stage_two.json
@@ -767,5 +768,6 @@ be713e1ef7fc2cae5eb1a1716e5d68f8675c5fe5 assets/minecraft-the-stories-mod/models
 2f76cb5ba0b998d120187206f2000c3a449abaf2 assets/minecraft-the-stories-mod/models/item/wither_bow_pulling_0.json
 0ed527b6db21399b19d754a2115ccd6681c5abc7 assets/minecraft-the-stories-mod/models/item/wither_bow_pulling_1.json
 27b285d271426c24d5da115cd06ebe0149b39da4 assets/minecraft-the-stories-mod/models/item/wither_bow_pulling_2.json
+e040c8ac770bdd95eb7dfddf7e61804030f041ee assets/minecraft-the-stories-mod/models/item/wither_skeleton_archer_spawn_egg.json
 b106029c27067c067c93ad478a9360ee2409237e assets/minecraft-the-stories-mod/models/item/zen_staff_iron_head_stage_three.json
 cc8983d1ea4d0fd6df89650f4231180c01b748b2 assets/minecraft-the-stories-mod/models/item/zen_staff_iron_head_stage_two.json

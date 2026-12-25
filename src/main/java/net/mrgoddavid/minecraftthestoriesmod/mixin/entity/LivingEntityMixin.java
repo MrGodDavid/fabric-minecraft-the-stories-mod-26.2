@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.mixin;
+package net.mrgoddavid.minecraftthestoriesmod.mixin.entity;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;

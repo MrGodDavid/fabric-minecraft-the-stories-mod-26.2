@@ -1,6 +1,7 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries.entity;
 
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.WitherSkeletonRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.render.BrownBearEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.render.TargetDummyEntityRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.render.AcacianiaEntityRenderer;
@@ -39,6 +40,8 @@ public final class MtsEntityRenderers {
         EntityRenderers.register(MtsEntityTypes.OAKIE_HEALING_BALL, OakieHealingBallEntityRenderer::new);
         EntityRenderers.register(MtsEntityTypes.LIGHT_OAKIE, LightOakieEntityRenderer::new);
         EntityRenderers.register(MtsEntityTypes.SPRUCIA, SpruciaEntityRenderer::new);
+
+        EntityRenderers.register(MtsEntityTypes.WITHER_SKELETON_ARCHER, WitherSkeletonRenderer::new);
     }
 
     private MtsEntityRenderers() {

@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.mixin;
+package net.mrgoddavid.minecraftthestoriesmod.mixin.entity;
 
 import com.google.common.collect.Sets;
 import net.minecraft.core.BlockPos;

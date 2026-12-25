@@ -417,6 +417,7 @@ public class MtsModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(OAKIE_HEALING_BALL_SPAWN_EGG, flatItemTemplate);
         itemModelGenerators.generateFlatItem(LIGHT_OAKIE_SPAWN_EGG, flatItemTemplate);
         itemModelGenerators.generateFlatItem(SPRUCIA_SPAWN_EGG, flatItemTemplate);
+        itemModelGenerators.generateFlatItem(WITHER_SKELETON_ARCHER_SPAWN_EGG, flatItemTemplate);
 
         itemModelGenerators.generateFlatItem(FRUIT_PICKER, flatItemTemplate);
     }

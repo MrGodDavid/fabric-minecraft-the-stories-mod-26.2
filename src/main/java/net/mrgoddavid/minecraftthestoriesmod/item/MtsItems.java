@@ -402,6 +402,8 @@ public final class MtsItems {
     public static final Item LIGHT_OAKIE_SPAWN_EGG = registerItem("light_oakie_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.LIGHT_OAKIE).rarity(Rarity.EPIC)));
     public static final Item SPRUCIA_SPAWN_EGG = registerItem("sprucia_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.SPRUCIA).rarity(Rarity.EPIC)));
 
+    public static final Item WITHER_SKELETON_ARCHER_SPAWN_EGG = registerItem("wither_skeleton_archer_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(MtsEntityTypes.WITHER_SKELETON_ARCHER)));
+
     /**
      * Gets the resource key of the mod item.
      *
@@ -706,6 +708,7 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(OAKIE_HEALING_BALL_SPAWN_EGG);
             fabricCreativeModeTabOutput.accept(LIGHT_OAKIE_SPAWN_EGG);
             fabricCreativeModeTabOutput.accept(SPRUCIA_SPAWN_EGG);
+            fabricCreativeModeTabOutput.accept(WITHER_SKELETON_ARCHER_SPAWN_EGG);
         });
     }
 

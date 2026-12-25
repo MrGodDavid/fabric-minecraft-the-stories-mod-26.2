@@ -108,6 +108,10 @@ public class MtsBowItem extends BowItem {
         }
     }
 
+    public final AbstractArrow createArrowForMob(Level level, LivingEntity shooter, ItemStack weapon, ItemStack projectile) {
+        return (AbstractArrow) this.createProjectile(level, shooter, weapon, projectile, false);
+    }
+
     public final MtsBowItem.Attribute bowAttributes() {
         return this.attribute;
     }
