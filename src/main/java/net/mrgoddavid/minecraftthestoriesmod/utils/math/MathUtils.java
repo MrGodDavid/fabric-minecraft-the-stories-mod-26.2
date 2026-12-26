@@ -1,13 +1,10 @@
 package net.mrgoddavid.minecraftthestoriesmod.utils.math;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.geometry.ParticleVertex;
-import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsNonnullElementSetLists;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
@@ -98,6 +95,22 @@ public final class MathUtils {
 
     public static int argbToColor(int a, int r, int g, int b) {
         return a << 24 | r << 16 | g << 8 | b;
+    }
+
+    public static int rgbToColor(int r, int g, int b) {
+        return r << 16 | g << 8 | b;
+    }
+
+    public static int rgbToRed(int rgb) {
+        return rgb >> 16 & 0xFF;
+    }
+
+    public static int rgbToGreen(int rgb) {
+        return rgb >> 8 & 0xFF;
+    }
+
+    public static int rgbToBlue(int rgb) {
+        return rgb & 0xFF;
     }
 
     public static float linearInterpolation(float x, float originalMin, float originalMax, float targetMin, float targetMax) {

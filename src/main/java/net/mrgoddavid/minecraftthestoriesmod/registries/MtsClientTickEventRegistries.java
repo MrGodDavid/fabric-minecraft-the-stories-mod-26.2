@@ -1,18 +1,19 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleSpawner;
+import net.mrgoddavid.minecraftthestoriesmod.client.render.projectile_trail.ProjectileTrailManager;
+import net.mrgoddavid.minecraftthestoriesmod.client.render.projectile_trail.ProjectileTrailRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.TargetDummyDamageManager;
 import net.mrgoddavid.minecraftthestoriesmod.networking.manager.ThirstClientManager;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
-import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 
 /**
  * @author Mr. GodDavid
@@ -30,7 +31,22 @@ public final class MtsClientTickEventRegistries {
                 ThirstClientManager.reset();
                 return;
             }
+            if (client.level == null) {
+                ProjectileTrailManager.clear();
+                return;
+            }
+
             ThirstClientManager.tick(client.player);
+            client.level.entitiesForRendering().forEach(entity -> {
+                if (entity instanceof Projectile projectile) {
+                    ProjectileTrailManager.track(projectile);
+                }
+            });
+            ProjectileTrailManager.update();
+        });
+
+        LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
+            context.submitNodeCollector().submitCustomGeometry(context.poseStack(), RenderTypes.dragonRays(), ProjectileTrailRenderer::render);
         });
 
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
@@ -39,10 +55,6 @@ public final class MtsClientTickEventRegistries {
                 MtsParticleSpawner.removeEntity(entity.getUUID());
             }
         });
-
-//        ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((level, world) -> {
-//            MtsParticleSpawner.clearAll();
-//        });
     }
 
     private MtsClientTickEventRegistries() {

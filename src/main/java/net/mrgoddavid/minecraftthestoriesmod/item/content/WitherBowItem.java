@@ -9,6 +9,7 @@ import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.Level;
+import net.mrgoddavid.minecraftthestoriesmod.client.render.projectile_trail.ProjectileTrailWeapon;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.TippedBow;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.utils.math.MathUtils;
@@ -18,7 +19,7 @@ import org.jspecify.annotations.NonNull;
  * @author Mr. GodDavid
  * @since 12/23/2026
  */
-public class WitherBowItem extends MtsBowItem implements TippedBow {
+public class WitherBowItem extends MtsBowItem implements TippedBow, ProjectileTrailWeapon {
 
     public WitherBowItem(ToolMaterial toolMaterial, Properties properties, Attribute attribute) {
         super(toolMaterial, properties, attribute);
@@ -39,5 +40,10 @@ public class WitherBowItem extends MtsBowItem implements TippedBow {
     @Override
     public Holder<MobEffect> getArrowMobEffect() {
         return MobEffects.WITHER;
+    }
+
+    @Override
+    public int getTrailColor(ItemStack stack) {
+        return MathUtils.rgbToColor(171, 8, 212);
     }
 }

@@ -19,7 +19,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
-import net.mrgoddavid.minecraftthestoriesmod.utils.math.MathUtils;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -49,9 +48,7 @@ public class WitherSkeletonArcher extends WitherSkeleton {
             this.setItemSlot(EquipmentSlot.CHEST, new ItemStack(chestplate));
         }
 
-        this.setItemSlot(EquipmentSlot.MAINHAND,
-                MathUtils.probability(0.4F) ? new ItemStack(MtsItems.WITHER_BOW) : new ItemStack(Items.BOW)
-        );
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MtsItems.WITHER_BOW));
     }
 
     private @Nullable Item populateChestplate(RandomSource random, DifficultyInstance difficulty) {
@@ -61,7 +58,7 @@ public class WitherSkeletonArcher extends WitherSkeleton {
             return Items.GOLDEN_HELMET;
 
         } else if (0.25F * specialMultiplier < num && num <= 0.4F * specialMultiplier) {
-            return random.nextBoolean() ? MtsItems.STRONG_AMETHYST_CHESTPLATE : Items.NETHERITE_CHESTPLATE;
+            return random.nextBoolean() ? MtsItems.STRONG_RUBY_CHESTPLATE : Items.NETHERITE_CHESTPLATE;
         }
         return null;
     }

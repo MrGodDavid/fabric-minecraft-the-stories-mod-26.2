@@ -24,7 +24,8 @@ public final class DaveImageCropperApp {
 //            "mangrolino_swimmer_boost",
 //            "sprucia_attack_speed"
 //            "lemon_leaf"
-            "wither_bow_pulling"
+//            "wither_bow_pulling",
+            "emerald_forbidden_archer_bow_pulling"
     };
 
     public static void main(final String[] args) {
