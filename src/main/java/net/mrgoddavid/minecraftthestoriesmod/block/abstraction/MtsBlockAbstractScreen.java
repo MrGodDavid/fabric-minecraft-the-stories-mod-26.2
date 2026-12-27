@@ -19,8 +19,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 @SuppressWarnings("NullableProblems")
 public abstract class MtsBlockAbstractScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
 
-    private int x;
-    private int y;
+    private static final int MAGIC_NUMBER = -12566464;
 
     public MtsBlockAbstractScreen(T menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -31,20 +30,19 @@ public abstract class MtsBlockAbstractScreen<T extends AbstractContainerMenu> ex
     }
 
     @Override
+    protected void init() {
+        super.init();
+    }
+
+    @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractBackground(graphics, mouseX, mouseY, a);
-        centeringGui();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, registerScreenTexture(), x, y, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, this.registerScreenTexture(), leftPos, topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-        graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);
-    }
-
-    private void centeringGui() {
-        this.x = (this.width - this.imageWidth) / 2;
-        this.y = (this.height - this.imageHeight) / 2;
+        graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, MAGIC_NUMBER, false);
     }
 
     /**
@@ -54,11 +52,11 @@ public abstract class MtsBlockAbstractScreen<T extends AbstractContainerMenu> ex
      */
     protected abstract Identifier registerScreenTexture();
 
-    protected int x() {
-        return this.x;
+    protected int getLeftPos() {
+        return this.leftPos;
     }
 
-    protected int y() {
-        return this.y;
+    protected int getTopPos() {
+        return this.topPos;
     }
 }

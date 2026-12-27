@@ -6,7 +6,7 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.enricher.EnricherScreen;
+import net.mrgoddavid.minecraftthestoriesmod.block.screen.EnricherScreen;
 import net.mrgoddavid.minecraftthestoriesmod.combat.content.enricher.EnricherCategory;
 
 /**

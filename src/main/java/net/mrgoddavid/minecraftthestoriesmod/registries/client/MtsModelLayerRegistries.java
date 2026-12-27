@@ -1,8 +1,8 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ore_compressor.OreCompressorFreewheelModel;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.woodlin_pot.WoodlinPotBranchModel;
+import net.mrgoddavid.minecraftthestoriesmod.block.model.OreCompressorFreewheelModel;
+import net.mrgoddavid.minecraftthestoriesmod.block.model.WoodlinPotBranchModel;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityModelLayers;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;

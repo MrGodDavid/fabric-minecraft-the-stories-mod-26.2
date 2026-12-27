@@ -1,11 +1,11 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries.client;
 
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ender_exalter.EnderExalterScreen;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.enricher.EnricherScreen;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ore_compressor.OreCompressorScreen;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.squeezer.SqueezerScreen;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.super_crafter.SuperCrafterScreen;
+import net.mrgoddavid.minecraftthestoriesmod.block.screen.EnderExalterScreen;
+import net.mrgoddavid.minecraftthestoriesmod.block.screen.EnricherScreen;
+import net.mrgoddavid.minecraftthestoriesmod.block.screen.OreCompressorScreen;
+import net.mrgoddavid.minecraftthestoriesmod.block.screen.SqueezerScreen;
+import net.mrgoddavid.minecraftthestoriesmod.block.screen.SuperCrafterScreen;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.StoryBookScreen;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;

@@ -1,9 +1,9 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries.client;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ender_exalter.EnderExalterBlockRenderer;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.ore_compressor.OreCompressorBlockRenderer;
-import net.mrgoddavid.minecraftthestoriesmod.block.content.woodlin_pot.WoodlinPotBlockRenderer;
+import net.mrgoddavid.minecraftthestoriesmod.block.render.EnderExalterBlockRenderer;
+import net.mrgoddavid.minecraftthestoriesmod.block.render.OreCompressorBlockRenderer;
+import net.mrgoddavid.minecraftthestoriesmod.block.render.WoodlinPotBlockRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.registries.MtsBlockEntities;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
