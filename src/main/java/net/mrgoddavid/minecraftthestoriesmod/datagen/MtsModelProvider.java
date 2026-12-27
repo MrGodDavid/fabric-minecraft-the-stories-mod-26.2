@@ -398,6 +398,7 @@ public class MtsModelProvider extends FabricModelProvider {
         this.generateMtsBow(itemModelGenerators, SPRUCE_BOW);
 
         this.generateMtsBow(itemModelGenerators, WITHER_BOW);
+        this.generateMtsBow(itemModelGenerators, EMERALD_FORBIDDEN_WARBOW);
 
         itemModelGenerators.generateFlatItem(STRAWBERRY, flatItemTemplate);
         itemModelGenerators.generateFlatItem(RAW_STRAWBERRY, flatItemTemplate);

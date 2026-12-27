@@ -14,7 +14,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.mod.client.LevelUtils;
  * @author Mr. GodDavid
  * @since 12/23/2026
  */
-public interface TippedBow {
+public interface MtsTippedBow {
 
     Holder<MobEffect> getArrowMobEffect();
 

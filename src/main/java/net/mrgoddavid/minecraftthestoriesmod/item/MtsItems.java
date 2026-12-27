@@ -12,17 +12,13 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.WitherBowItem;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.*;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.CursedItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.FruitPickerItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.HydratableItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.fluid.MtsFluids;
 import net.mrgoddavid.minecraftthestoriesmod.food.MtsFoods;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.CudgelItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.StrongIronBigMaceItem;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.StrongIronLongSharpKnifeItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.AnimationTestItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.StoryBookItem;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTypes;
@@ -298,6 +294,14 @@ public final class MtsItems {
             .uncertainty(1.25F)
             .build()));
 
+    public static final Item EMERALD_FORBIDDEN_WARBOW = registerItem("emerald_forbidden_warbow", properties -> new EmeraldForbiddenWarbowItem(MtsItemToolMaterials.STRONG_IRON,
+            properties,
+            new MtsBowItem.Attribute.Builder()
+                    .damage(4.0F)
+                    .chargeDuration(32.0F)
+                    .uncertainty(0.75F)
+                    .build()));
+
     // #################################################################################################################
     // #                                           CUSTOM WOODEN TOOLS                                                 #
     // #################################################################################################################
@@ -570,6 +574,7 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(PALE_OAK_BOW);
             fabricCreativeModeTabOutput.accept(SPRUCE_BOW);
             fabricCreativeModeTabOutput.accept(WITHER_BOW);
+            fabricCreativeModeTabOutput.accept(EMERALD_FORBIDDEN_WARBOW);
 
             fabricCreativeModeTabOutput.accept(STRONG_IRON_LONG_SHARP_KNIFE);
             fabricCreativeModeTabOutput.accept(STRONG_IRON_ZEN_STAFF);

@@ -23,7 +23,7 @@ public final class ProjectileTrailWeaponRegistry {
     private static int getTrailColor(ItemStack stack) {
         if (stack.isEmpty()) return -1;
         Item item = stack.getItem();
-        if (item instanceof ProjectileTrailWeapon weapon) {
+        if (item instanceof MtsProjectileTrailWeapon weapon) {
             return weapon.getTrailColor(stack);
         }
         if (item instanceof ProjectileWeaponItem) {

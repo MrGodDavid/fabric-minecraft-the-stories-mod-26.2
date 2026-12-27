@@ -93,6 +93,10 @@ public final class MathUtils {
         return argbToColor(a, r, g, b);
     }
 
+    public static int rgbaToColor(int r, int g, int b, int a) {
+        return r << 24 | g << 16 | b << 8 | a;
+    }
+
     public static int argbToColor(int a, int r, int g, int b) {
         return a << 24 | r << 16 | g << 8 | b;
     }

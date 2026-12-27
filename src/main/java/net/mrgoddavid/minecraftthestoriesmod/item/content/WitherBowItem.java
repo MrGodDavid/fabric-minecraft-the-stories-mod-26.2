@@ -9,8 +9,8 @@ import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.Level;
-import net.mrgoddavid.minecraftthestoriesmod.client.render.projectile_trail.ProjectileTrailWeapon;
-import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.TippedBow;
+import net.mrgoddavid.minecraftthestoriesmod.client.render.projectile_trail.MtsProjectileTrailWeapon;
+import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsTippedBow;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.utils.math.MathUtils;
 import org.jspecify.annotations.NonNull;
@@ -19,7 +19,7 @@ import org.jspecify.annotations.NonNull;
  * @author Mr. GodDavid
  * @since 12/23/2026
  */
-public class WitherBowItem extends MtsBowItem implements TippedBow, ProjectileTrailWeapon {
+public class WitherBowItem extends MtsBowItem implements MtsTippedBow, MtsProjectileTrailWeapon {
 
     public WitherBowItem(ToolMaterial toolMaterial, Properties properties, Attribute attribute) {
         super(toolMaterial, properties, attribute);

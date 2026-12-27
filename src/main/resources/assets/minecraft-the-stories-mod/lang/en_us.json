@@ -163,6 +163,7 @@
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_five": "Legendary Upgrade Scroll Stage Five",
 
   "item.minecraft-the-stories-mod.wither_bow": "Wither Bow",
+  "item.minecraft-the-stories-mod.emerald_forbidden_warbow": "Emerald Forbidden Warbow",
   "item.minecraft-the-stories-mod.hammer_of_crafter": "Hammer Of Crafter",
   "item.minecraft-the-stories-mod.animation_test_long_stick": "Long Stick",
   "item.minecraft-the-stories-mod.strong_iron_big_mace": "Strong Iron Big Mace",
@@ -189,9 +190,11 @@
   "block.minecraft-the-stories-mod.lemon": "Lemon",
   "item.minecraft-the-stories-mod.fruit_picker": "Fruit Picker",
 
+  "item.minecraft.tipped_arrow.effect.public_enemy_potion": "Arrow of Public Enemy",
   "item.minecraft.potion.effect.public_enemy_potion": "Potion of Public Enemy",
   "item.minecraft.splash_potion.effect.public_enemy_potion": "Splash Potion of Public Enemy",
   "item.minecraft.lingering_potion.effect.public_enemy_potion": "Lingering Potion of Public Enemy",
+  "item.minecraft.tipped_arrow.effect.enticing_potion": "Arrow of Enticing",
   "item.minecraft.potion.effect.enticing_potion": "Potion of Enticing",
   "item.minecraft.splash_potion.effect.enticing_potion": "Splash Potion of Enticing",
   "item.minecraft.lingering_potion.effect.enticing_potion": "Lingering Potion of Enticing",

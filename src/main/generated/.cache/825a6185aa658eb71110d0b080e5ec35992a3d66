@@ -128,6 +128,7 @@ f4737aba007052e4c0226c4bcc9ddd3d79d4b3b2 assets/minecraft-the-stories-mod/items/
 505ddc2621daf4996ade8935c336912a1de5828f assets/minecraft-the-stories-mod/items/emerald_axe.json
 b2a7b61f28dacce580b3463f1d66bfb559bca5b9 assets/minecraft-the-stories-mod/items/emerald_boots.json
 e29213dc08610b43f07a21063965bb6a845cf3b2 assets/minecraft-the-stories-mod/items/emerald_chestplate.json
+ad230eab7cc61aa2574927d55f613bc66d82d86f assets/minecraft-the-stories-mod/items/emerald_forbidden_warbow.json
 27a6f0e24330cd609bc0768dc551010b38b9ab6f assets/minecraft-the-stories-mod/items/emerald_helmet.json
 e2d2c0b7efac075304a506de3719b943cce18498 assets/minecraft-the-stories-mod/items/emerald_hoe.json
 62c648e48f525616eafe7cd743015a6e53b493f4 assets/minecraft-the-stories-mod/items/emerald_leggings.json
@@ -471,6 +472,10 @@ edda2c670471009609fc0b8360aacc75d3011388 assets/minecraft-the-stories-mod/models
 32d4620fe31b99db1436d0c408b8aaded6a64ac5 assets/minecraft-the-stories-mod/models/item/emerald_chestplate_quartz_trim.json
 e46460de3d372bb2e8bdc1b9c350746110c060cf assets/minecraft-the-stories-mod/models/item/emerald_chestplate_redstone_trim.json
 8e8d54dc6078ecccb6103be09c25fdb43dcc5d35 assets/minecraft-the-stories-mod/models/item/emerald_chestplate_resin_trim.json
+71258737b1a994e39b009af66bff4fc80351f4f5 assets/minecraft-the-stories-mod/models/item/emerald_forbidden_warbow.json
+f0dc38553ff30270a72db79df9d6961632405450 assets/minecraft-the-stories-mod/models/item/emerald_forbidden_warbow_pulling_0.json
+7c825a93905842dc7f5315a1ab7790624b7dcef1 assets/minecraft-the-stories-mod/models/item/emerald_forbidden_warbow_pulling_1.json
+396e85645fe1d1c7a01e8a50ea52e9aa2a5c529f assets/minecraft-the-stories-mod/models/item/emerald_forbidden_warbow_pulling_2.json
 37b840a1dfe5a068f6cd4e09b72fbdbf5c6aeebe assets/minecraft-the-stories-mod/models/item/emerald_helmet.json
 dea104ccd3c307c30167856147b46b80641aafea assets/minecraft-the-stories-mod/models/item/emerald_helmet_amethyst_trim.json
 ea8de10f9c4a2be213edb979ca37a8ce0c837236 assets/minecraft-the-stories-mod/models/item/emerald_helmet_copper_trim.json
