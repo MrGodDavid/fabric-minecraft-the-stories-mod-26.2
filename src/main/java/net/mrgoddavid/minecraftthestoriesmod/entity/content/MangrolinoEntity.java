@@ -23,6 +23,7 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.AbstractWoodlinEntity;
+import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.PrimitiveShapedAOEWoodlin;
 import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.WoodlinContext;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
@@ -36,7 +37,7 @@ import java.util.EnumSet;
  * @since 11/15/2026
  */
 @SuppressWarnings({"SpellCheckingInspection", "resource", "NullableProblems", "ConstantValue", "RedundantIfStatement"})
-public class MangrolinoEntity extends AbstractWoodlinEntity {
+public class MangrolinoEntity extends AbstractWoodlinEntity implements PrimitiveShapedAOEWoodlin<MangrolinoEntity> {
 
     public static final int SWIMMER_AND_WATER_BREATHING_RADIUS = 8;
     public final AnimationState aquaBuffAnimationState = new AnimationState();
@@ -194,6 +195,16 @@ public class MangrolinoEntity extends AbstractWoodlinEntity {
     @Override
     public boolean canBreatheUnderwater() {
         return true;
+    }
+
+    @Override
+    protected boolean selectLivingEntitiesInAOE(LivingEntity entity) {
+        return this.squareAOESelection(entity);
+    }
+
+    @Override
+    public @NonNull MangrolinoEntity self() {
+        return this;
     }
 
     /**

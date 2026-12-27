@@ -4,6 +4,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -12,16 +13,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.AbstractWoodlinEntity;
+import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.PrimitiveShapedAOEWoodlin;
 import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.WoodlinContext;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author Mr. GodDavid
  * @since 11/15/2026
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class JunmiEntity extends AbstractWoodlinEntity {
+public class JunmiEntity extends AbstractWoodlinEntity implements PrimitiveShapedAOEWoodlin<JunmiEntity> {
 
     public static final int JUNMI_HYDRATION_SIZE = 6;
     private final AnimationState hydrateAnimationState = new AnimationState();
@@ -99,6 +102,15 @@ public class JunmiEntity extends AbstractWoodlinEntity {
 
     @Override
     protected void addAdditionalEntityServerSideTick(ServerLevel level) {
+    }
 
+    @Override
+    protected boolean selectLivingEntitiesInAOE(LivingEntity entity) {
+        return this.regularHeptagonAOESelection(entity);
+    }
+
+    @Override
+    public @NonNull JunmiEntity self() {
+        return this;
     }
 }

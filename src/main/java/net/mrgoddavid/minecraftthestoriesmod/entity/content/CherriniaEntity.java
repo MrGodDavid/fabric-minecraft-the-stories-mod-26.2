@@ -4,6 +4,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -12,16 +13,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.AbstractWoodlinEntity;
+import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.PrimitiveShapedAOEWoodlin;
 import net.mrgoddavid.minecraftthestoriesmod.entity.abstraction.WoodlinContext;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.utils.list.MtsElementSets;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author Mr. GodDavid
  * @since 11/15/2026
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class CherriniaEntity extends AbstractWoodlinEntity {
+public class CherriniaEntity extends AbstractWoodlinEntity implements PrimitiveShapedAOEWoodlin<CherriniaEntity> {
 
     public static final int ENTICING_RADIUS = 7;
     public final AnimationState enticeAnimationState = new AnimationState();
@@ -99,6 +102,15 @@ public class CherriniaEntity extends AbstractWoodlinEntity {
 
     @Override
     protected void addAdditionalEntityServerSideTick(ServerLevel level) {
+    }
 
+    @Override
+    protected boolean selectLivingEntitiesInAOE(LivingEntity entity) {
+        return this.regularPentagonAOESelection(entity);
+    }
+
+    @Override
+    public @NonNull CherriniaEntity self() {
+        return this;
     }
 }
