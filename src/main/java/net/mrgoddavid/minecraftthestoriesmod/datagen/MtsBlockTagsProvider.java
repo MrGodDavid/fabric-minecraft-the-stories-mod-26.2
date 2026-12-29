@@ -170,6 +170,12 @@ public class MtsBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MtsBlocks.getResourceKey(POTTED_LEMON_TREE_SAPLING))
                 .add(MtsBlocks.getResourceKey(POTTED_ANCIENT_OAK_SAPLING));
 
+        tag(BlockTags.SIGNS)
+                .add(MtsBlocks.getResourceKey(ANCIENT_OAK_SIGN));
+
+        tag(BlockTags.WALL_SIGNS)
+                .add(MtsBlocks.getResourceKey(ANCIENT_OAK_WALL_SIGN));
+
         tag(MtsTags.Entities.OAKIE_GROWABLE)
                 .add(BlockItemIds.SWEET_BERRY_CROP.block())
                 .add(BlockItemIds.GLOW_BERRY_CROP.block())

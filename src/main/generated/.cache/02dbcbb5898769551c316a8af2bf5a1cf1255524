@@ -33,5 +33,7 @@ a4429d09f7d2592f146bc7c0cae92ad41a9444ed data/minecraft/tags/block/mineable/axe.
 4928ab4b5cec33b5ba1d42b51cfb41152421f883 data/minecraft/tags/block/needs_diamond_tool.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/minecraft/tags/block/needs_iron_tool.json
 4e30198f0b5afb2e8ddee422a38dbb27b22698b6 data/minecraft/tags/block/planks.json
+a83cc884e9a3b0dd67d4783a6ea35e73e2d12c3c data/minecraft/tags/block/signs.json
+91ebdbe589096652403e2c8b8b6e1b9fe7b50b59 data/minecraft/tags/block/wall_signs.json
 c02564d2471bf8137399a5c22230a9bf8d04fcf1 data/minecraft/tags/block/walls.json
 d9cfe56515462bde575954aaba4d8b6fae7401ed data/minecraft/tags/block/wooden_fences.json

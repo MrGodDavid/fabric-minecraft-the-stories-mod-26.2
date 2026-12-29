@@ -29,6 +29,10 @@ public final class MtsLogger {
         MinecraftTheStoriesMod.LOGGER.warn(warning);
     }
 
+    public static void warn(String format, Object arg) {
+        MinecraftTheStoriesMod.LOGGER.warn(format, arg);
+    }
+
     public static void error(@NonNull String errorMsg) {
         MinecraftTheStoriesMod.LOGGER.error(errorMsg);
     }

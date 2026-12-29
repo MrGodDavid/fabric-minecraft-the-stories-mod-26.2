@@ -5,6 +5,8 @@ c581fb1e5055a944b0e10ca276883d7c0df0b60d assets/minecraft-the-stories-mod/blocks
 f94aea8aa907f93e75a2e73decb4ca82beba4045 assets/minecraft-the-stories-mod/blockstates/ancient_oak_log.json
 0591de36bbf4f1d27756166c047a72b92b9cdf75 assets/minecraft-the-stories-mod/blockstates/ancient_oak_planks.json
 91c7b832071db03d92b05826f571ef3a867db152 assets/minecraft-the-stories-mod/blockstates/ancient_oak_sapling.json
+a9ad1640708f3d606e76c17c9b40a724cb9c30e5 assets/minecraft-the-stories-mod/blockstates/ancient_oak_sign.json
+8fd5fe8f8749aeea6e37f90483bcd3ba03730c00 assets/minecraft-the-stories-mod/blockstates/ancient_oak_wall_sign.json
 e0725a973d769619bdadefa2c090fe4b4327d9e2 assets/minecraft-the-stories-mod/blockstates/ancient_oak_wood.json
 d65cc52962a6c3277e2433c21f2ff3ee93363a3d assets/minecraft-the-stories-mod/blockstates/blueberry_bush.json
 327d68d31005d9590dd7753f95a37eff3e19f5af assets/minecraft-the-stories-mod/blockstates/compressed_wood.json
@@ -78,6 +80,7 @@ f54256123ad3a257dd9b9faf14e9fb53dc4bc60f assets/minecraft-the-stories-mod/items/
 a83a935e3be6ceaddab9b6d8aa916bca6efb0ef1 assets/minecraft-the-stories-mod/items/ancient_oak_log.json
 481bedd99f6e7e7031d5d92dd5c19fc6901d5a6b assets/minecraft-the-stories-mod/items/ancient_oak_planks.json
 bb069aa5056dabff24ba3f49e083a4238eaff240 assets/minecraft-the-stories-mod/items/ancient_oak_sapling.json
+7276d0ff74432b6a7c79723750309134e5f5d85a assets/minecraft-the-stories-mod/items/ancient_oak_sign.json
 d181837128452d1b32760bc482a592f3bc74fcba assets/minecraft-the-stories-mod/items/ancient_oak_wood.json
 08fc28bc4f770bbc03914bc48c819195d8a1ec28 assets/minecraft-the-stories-mod/items/animation_test_long_stick.json
 984fcab477d81cedf9e3dd82997e28e09739240a assets/minecraft-the-stories-mod/items/birch_axe.json
@@ -315,6 +318,11 @@ fb899869eb163a0735822643e6a4ee73d7435713 assets/minecraft-the-stories-mod/models
 b041875f6916e245a020b60a1ed8eb4e9633bb9e assets/minecraft-the-stories-mod/models/block/ancient_oak_log.json
 92152db613b63f4f57c7b86bf1824d1b9a8c345b assets/minecraft-the-stories-mod/models/block/ancient_oak_planks.json
 0726174e742985537d6001b06555280e532662ff assets/minecraft-the-stories-mod/models/block/ancient_oak_sapling.json
+1f891edac7d447082e9fb2ed8f520dd911dc69fb assets/minecraft-the-stories-mod/models/block/ancient_oak_sign_rot_0.json
+514a1a2e806a882df7ebd074917417a9afe3be76 assets/minecraft-the-stories-mod/models/block/ancient_oak_sign_rot_1.json
+7fbcfba847ebf8e7bb84d2eb61e59ae9bf8a2bad assets/minecraft-the-stories-mod/models/block/ancient_oak_sign_rot_2.json
+077da2bc2703182296c19299395e146e25a14f9c assets/minecraft-the-stories-mod/models/block/ancient_oak_sign_rot_3.json
+099065e0095aa31e059ec9c02906a4f21464a3ef assets/minecraft-the-stories-mod/models/block/ancient_oak_wall_sign.json
 3f59ad120677f2e84361e100a57476c998a242f2 assets/minecraft-the-stories-mod/models/block/ancient_oak_wood.json
 91a8daa5db37b38217d711f0746e31e3e6ac0916 assets/minecraft-the-stories-mod/models/block/blueberry_bush_stage0.json
 ed04918a8a490b81440fad9e93b92b7e6c865bb9 assets/minecraft-the-stories-mod/models/block/blueberry_bush_stage1.json
@@ -406,6 +414,7 @@ dc27b16cc8fb8366a1a1c5da9f0ab258455cc6e3 assets/minecraft-the-stories-mod/models
 746f87c740c19ce9a56b542b196acfdc4389b094 assets/minecraft-the-stories-mod/models/item/ancient_oak_boat.json
 f9358bbffe289c5a5826989302fe2000ad731fdb assets/minecraft-the-stories-mod/models/item/ancient_oak_chest_boat.json
 531c72e4e718897b559ecbec25badee605d94359 assets/minecraft-the-stories-mod/models/item/ancient_oak_sapling.json
+854f14fb738bc676e6000827412c44985bd87f6e assets/minecraft-the-stories-mod/models/item/ancient_oak_sign.json
 7bdedf3f16606995f60fcafabc739a56f05b389f assets/minecraft-the-stories-mod/models/item/birch_axe.json
 9fee4193e20c48d3176ba7ff3bcb875266545e55 assets/minecraft-the-stories-mod/models/item/birch_bow.json
 0f31fd8bd2a621f633fed6b6e4818dddcf5f3935 assets/minecraft-the-stories-mod/models/item/birch_bow_pulling_0.json

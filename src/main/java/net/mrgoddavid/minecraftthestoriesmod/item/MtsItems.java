@@ -1,7 +1,6 @@
 package net.mrgoddavid.minecraftthestoriesmod.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +12,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.block.Block;
+import net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.*;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.CursedItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.HydratableItem;
@@ -30,6 +31,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.mod.TooltipLineBreaker;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 import net.mrgoddavid.minecraftthestoriesmod.world.food.DietaryWaterProperties;
 
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -80,10 +82,13 @@ public final class MtsItems {
             5.8f, -3.3f, properties.durability(1200).enchantable(20).rarity(Rarity.UNCOMMON)));
 
     // #################################################################################################################
-    // #                                              MTS CUSTOM NATURES                                               #
+    // #                                           MTS CUSTOM WOODEN ITEMS                                             #
     // #################################################################################################################
     public static final Item ANCIENT_OAK_BOAT = registerItem("ancient_oak_boat", properties -> new BoatItem(MtsEntityTypes.ANCIENT_OAK_BOAT, properties.stacksTo(1)));
     public static final Item ANCIENT_OAK_CHEST_BOAT = registerItem("ancient_oak_chest_boat", properties -> new BoatItem(MtsEntityTypes.ANCIENT_OAK_CHEST_BOAT, properties.stacksTo(1)));
+    public static final Item ANCIENT_OAK_SIGN = registerBlock(
+            "ancient_oak_sign", MtsBlocks.ANCIENT_OAK_SIGN, (block, properties) -> new SignItem(block, ANCIENT_OAK_WALL_SIGN,
+                    properties.stacksTo(16)));
 
     // #################################################################################################################
     // #                                              MTS CUSTOM FOOD                                                  #
@@ -458,6 +463,10 @@ public final class MtsItems {
         );
     }
 
+    public static Item registerBlock(String name, Block block, BiFunction<Block, Item.Properties, Item> itemFactory) {
+        return registerItem(name, properties -> itemFactory.apply(block, properties.useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures())));
+    }
+
     private static void appendConditionalTooltip(Consumer<Component> builder, boolean condition, Function<Boolean, Component[]> factory) {
         for (Component component : factory.apply(condition)) {
             builder.accept(component);
@@ -723,6 +732,10 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(LIGHT_OAKIE_SPAWN_EGG);
             fabricCreativeModeTabOutput.accept(SPRUCIA_SPAWN_EGG);
             fabricCreativeModeTabOutput.accept(WITHER_SKELETON_ARCHER_SPAWN_EGG);
+        });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(fabricCreativeModeTabOutput -> {
+            fabricCreativeModeTabOutput.accept(ANCIENT_OAK_SIGN);
         });
     }
 

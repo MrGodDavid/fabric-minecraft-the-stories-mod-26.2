@@ -14,7 +14,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
  */
 public final class MtsWoodTypes {
 
-    private static WoodType ANCIENT_OAK = register("ancient_oak", MtsBlockSetTypes.ANCIENT_OAK);
+    public static final WoodType ANCIENT_OAK = register("ancient_oak", MtsBlockSetTypes.ANCIENT_OAK);
 
     private static WoodType register(final String name, final BlockSetType blockSetType) {
         return new WoodTypeBuilder().register(Constants.modId(name), blockSetType);

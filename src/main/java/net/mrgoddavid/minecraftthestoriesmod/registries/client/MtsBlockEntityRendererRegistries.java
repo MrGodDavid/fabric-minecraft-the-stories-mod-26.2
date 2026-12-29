@@ -1,6 +1,7 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries.client;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.block.render.EnderExalterBlockRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.block.render.OreCompressorBlockRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.block.render.WoodlinPotBlockRenderer;

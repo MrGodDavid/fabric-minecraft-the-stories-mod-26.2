@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_1",
+  "textures": {
+    "all": "minecraft-the-stories-mod:block/ancient_oak_sign",
+    "particle": "minecraft-the-stories-mod:block/ancient_oak_planks"
+  }
+}

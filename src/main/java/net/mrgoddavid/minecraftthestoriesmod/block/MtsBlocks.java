@@ -31,6 +31,7 @@ import net.mrgoddavid.minecraftthestoriesmod.block.content.SqueezerBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.SuperCrafterBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.WoodlinPotBlock;
 import net.mrgoddavid.minecraftthestoriesmod.fluid.MtsFluids;
+import net.mrgoddavid.minecraftthestoriesmod.registries.MtsWoodTypes;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
@@ -429,6 +430,23 @@ public class MtsBlocks {
             .sound(SoundType.WOOD)
             .ignitedByLava()));
 
+    public static final Block ANCIENT_OAK_SIGN = registerBlockWithoutBlockItem("ancient_oak_sign", properties -> new StandingSignBlock(MtsWoodTypes.ANCIENT_OAK, properties
+            .mapColor(MapColor.PLANT)
+            .forceSolidOn()
+            .instrument(NoteBlockInstrument.BASS)
+            .noCollision()
+            .strength(1.0F)
+            .ignitedByLava()));
+
+    public static final Block ANCIENT_OAK_WALL_SIGN = registerBlockWithoutBlockItem("ancient_oak_wall_sign", properties -> new WallSignBlock(MtsWoodTypes.ANCIENT_OAK, properties),
+            wallVariant(ANCIENT_OAK_SIGN, true)
+                    .mapColor(MapColor.WOOD)
+                    .forceSolidOn()
+                    .instrument(NoteBlockInstrument.BASS)
+                    .noCollision()
+                    .strength(1.0F)
+                    .ignitedByLava());
+
     public static final Block DENSE_OAKLIN_GRASS_BLOCK = registerBlock("dense_oaklin_grass_block", properties -> new DenseOaklinGrassBlock(properties
             .mapColor(MapColor.GRASS)
             .strength(0.6F)
@@ -457,6 +475,14 @@ public class MtsBlocks {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();
     }
 
+    public static BlockBehaviour.Properties wallVariant(Block standingBlock, boolean copyName) {
+        BlockBehaviour.Properties wallProperties = BlockBehaviour.Properties.of().overrideLootTable(standingBlock.getLootTable());
+        if (copyName) {
+            wallProperties = wallProperties.overrideDescription(standingBlock.getDescriptionId());
+        }
+        return wallProperties;
+    }
+
     /**
      * Registers the block (3d object/model) into vanilla Minecraft. This method first create the {@link Identifier} by
      * utilizing the id of this mod and the name of the block. We have seen many usages. Then, we create a resource
@@ -483,9 +509,13 @@ public class MtsBlocks {
     }
 
     private static Block registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function) {
+        return registerBlockWithoutBlockItem(name, function, BlockBehaviour.Properties.of());
+    }
+
+    private static Block registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Identifier blockId = Constants.modId(name);
         ResourceKey<Block> blockResourceKey = ResourceKey.create(Registries.BLOCK, blockId);
-        Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(blockResourceKey));
+        Block toRegister = function.apply(properties.setId(blockResourceKey));
         return Registry.register(BuiltInRegistries.BLOCK, blockId, toRegister);
     }
 

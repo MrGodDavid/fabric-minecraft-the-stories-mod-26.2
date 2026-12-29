@@ -20,8 +20,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks;
 import net.mrgoddavid.minecraftthestoriesmod.block.abstraction.FruitTreeLeavesBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.BlueberryBushBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.StrawberryCropBlock;
@@ -33,6 +35,7 @@ import net.mrgoddavid.minecraftthestoriesmod.block.content.SuperCrafterBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.WoodlinPotBlock;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsArmorMaterials;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItemModelTemplates;
+import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
@@ -100,9 +103,6 @@ public class MtsModelProvider extends FabricModelProvider {
         blockModelGenerators.woodProvider(LEMON_TREE_LOG).log(LEMON_TREE_LOG);
         blockModelGenerators.woodProvider(STRIPPED_LEMON_TREE_LOG).log(STRIPPED_LEMON_TREE_LOG);
         blockModelGenerators.family(LEMON_TREE_PLANKS);
-//        blockModelGenerators.createTintedLeaves(LEMON_TREE_LEAVES, TexturedModel.LEAVES, 0x819604);
-//        blockModelGenerators.createTintedLeaves(FLOWERING_LEMON_TREE_LEAVES, TexturedModel.LEAVES, 0x819604);
-//        blockModelGenerators.createTintedLeaves(MATURED_LEMON_TREE_LEAVES, TexturedModel.LEAVES, 0x819604);
         this.generateFruitTreeLeavesModels(LEMON_TREE_LEAVES, blockModelGenerators);
         blockModelGenerators.createPlantWithDefaultItem(LEMON_TREE_SAPLING, POTTED_LEMON_TREE_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
         // ANCIENT OAK
@@ -113,12 +113,12 @@ public class MtsModelProvider extends FabricModelProvider {
         blockModelGenerators.family(ANCIENT_OAK_PLANKS)
                 .fence(ANCIENT_OAK_FENCE)
                 .fenceGate(ANCIENT_OAK_FENCE_GATE);
+        this.createStandingSign(blockModelGenerators, MtsBlocks.ANCIENT_OAK_SIGN, ANCIENT_OAK_PLANKS);
+        this.createWallSign(blockModelGenerators, MtsBlocks.ANCIENT_OAK_WALL_SIGN, MtsBlocks.ANCIENT_OAK_SIGN, ANCIENT_OAK_PLANKS);
         blockModelGenerators.createTintedLeaves(ANCIENT_OAK_LEAVES, TexturedModel.LEAVES, 0x2D6464);
         blockModelGenerators.createPlantWithDefaultItem(ANCIENT_OAK_SAPLING, POTTED_ANCIENT_OAK_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
         // DENSE OAKLIN GRASS BLOCKS
-//        blockModelGenerators.createTrivialBlock(DENSE_OAKLIN_GRASS_BLOCK_SNOW, );
         blockModelGenerators.createTrivialCube(DENSE_OAKLIN_DIRT);
-//        blockModelGenerators.createTrivialBlock(DENSE_OAKLIN_GRASS_BLOCK, TexturedModel.CUBE_TOP_BOTTOM);
         this.createSnowyMyceliumVariation(blockModelGenerators, DENSE_OAKLIN_GRASS_BLOCK, DENSE_OAKLIN_MYCELIUM, DENSE_OAKLIN_DIRT);
 
         // #################################################################################################################
@@ -133,6 +133,40 @@ public class MtsModelProvider extends FabricModelProvider {
 
         blockModelGenerators.createCropBlock(STRAWBERRY_CROP, StrawberryCropBlock.AGE, 0, 1, 2, 3, 4, 5);
         blockModelGenerators.createCrossBlock(BLUEBERRY_BUSH, BlockModelGenerators.PlantType.NOT_TINTED, BlueberryBushBlock.AGE, 0, 1, 2, 3);
+    }
+
+    public void createStandingSign(BlockModelGenerators blockModelGenerators, Block sign, Block materialPlanks) {
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.ALL, TextureMapping.getBlockTexture(sign))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(materialPlanks));
+        Identifier rot0 = ModelTemplates.SIGN_ROT_0.createWithSuffix(sign, "_rot_0", textures, blockModelGenerators.modelOutput);
+        Identifier rot1 = ModelTemplates.SIGN_ROT_1.createWithSuffix(sign, "_rot_1", textures, blockModelGenerators.modelOutput);
+        Identifier rot2 = ModelTemplates.SIGN_ROT_2.createWithSuffix(sign, "_rot_2", textures, blockModelGenerators.modelOutput);
+        Identifier rot3 = ModelTemplates.SIGN_ROT_3.createWithSuffix(sign, "_rot_3", textures, blockModelGenerators.modelOutput);
+        blockModelGenerators.blockStateOutput.accept(
+                BlockModelGenerators.createSign(sign,
+                        BlockModelGenerators.plainVariant(rot0),
+                        BlockModelGenerators.plainVariant(rot1),
+                        BlockModelGenerators.plainVariant(rot2),
+                        BlockModelGenerators.plainVariant(rot3)
+                ));
+    }
+
+    public void createWallSign(BlockModelGenerators blockModelGenerators, Block wallSign, Block sign, Block materialPlank) {
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.ALL, TextureMapping.getBlockTexture(sign))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(materialPlank));
+        Identifier modelID = ModelTemplates.WALL_SIGN.create(wallSign, textures, blockModelGenerators.modelOutput);
+        MultiVariant variant = BlockModelGenerators.plainVariant(modelID);
+        blockModelGenerators.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(wallSign)
+                        .with(PropertyDispatch.initial(WallSignBlock.FACING)
+                                .select(Direction.SOUTH, variant)
+                                .select(Direction.WEST, variant.with(BlockModelGenerators.Y_ROT_90))
+                                .select(Direction.NORTH, variant.with(BlockModelGenerators.Y_ROT_180))
+                                .select(Direction.EAST, variant.with(BlockModelGenerators.Y_ROT_270))
+                        )
+        );
     }
 
     public void generateFruitTreeLeavesModels(Block leaves, BlockModelGenerators blockModelGenerators) {
@@ -409,6 +443,7 @@ public class MtsModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateFlatItem(ANCIENT_OAK_BOAT, flatItemTemplate);
         itemModelGenerators.generateFlatItem(ANCIENT_OAK_CHEST_BOAT, flatItemTemplate);
+        itemModelGenerators.generateFlatItem(MtsItems.ANCIENT_OAK_SIGN, flatItemTemplate);
 
         itemModelGenerators.generateFlatItem(BROWN_BEAR_SPAWN_EGG, flatItemTemplate);
         itemModelGenerators.generateFlatItem(ACACIANIA_SPAWN_EGG, flatItemTemplate);
