@@ -7,11 +7,17 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
+import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.boat.ChestBoat;
+import net.minecraft.world.item.Item;
 import net.mrgoddavid.minecraftthestoriesmod.entity.content.*;
+import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
+
+import java.util.function.Supplier;
 
 /**
  * @author Mr. GodDavid
@@ -59,6 +65,28 @@ public final class MtsEntityTypes {
     public static final EntityType<WitherSkeletonArcher> WITHER_SKELETON_ARCHER = register("wither_skeleton_archer",
             EntityType.Builder.<WitherSkeletonArcher>of(WitherSkeletonArcher::new, MobCategory.MONSTER)
                     .fireImmune().sized(0.7F, 2.4F).eyeHeight(2.1F).clientTrackingRange(8));
+
+    public static final EntityType<Boat> ANCIENT_OAK_BOAT = register("ancient_oak_boat",
+            EntityType.Builder.<Boat>of(MtsEntityTypes.boatFactory(() -> MtsItems.ANCIENT_OAK_BOAT), MobCategory.MISC)
+                    .noLootTable()
+                    .sized(1.375F, 0.5625F)
+                    .eyeHeight(0.5625F)
+                    .clientTrackingRange(10));
+
+    public static final EntityType<ChestBoat> ANCIENT_OAK_CHEST_BOAT = register("ancient_oak_chest_boat",
+            EntityType.Builder.<ChestBoat>of(MtsEntityTypes.chestBoatFactory(() -> MtsItems.ANCIENT_OAK_CHEST_BOAT), MobCategory.MISC)
+                    .noLootTable()
+                    .sized(1.375F, 0.5625F)
+                    .eyeHeight(0.5625F)
+                    .clientTrackingRange(10));
+
+    private static EntityType.EntityFactory<ChestBoat> chestBoatFactory(final Supplier<Item> dropItem) {
+        return (entityType, level) -> new ChestBoat(entityType, level, dropItem);
+    }
+
+    private static EntityType.EntityFactory<Boat> boatFactory(final Supplier<Item> boatItem) {
+        return (entityType, level) -> new Boat(entityType, level, boatItem);
+    }
 
     private static <T extends Entity> EntityType<T> register(final String name, final EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Constants.modId(name));

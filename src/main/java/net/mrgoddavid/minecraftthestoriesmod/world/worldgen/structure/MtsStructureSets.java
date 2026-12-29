@@ -14,12 +14,12 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
  */
 public final class MtsStructureSets {
 
-    public static void boostrap(BootstrapContext<StructureSet> context) {
+    public static void bootstrap(BootstrapContext<StructureSet> context) {
         context.register(
                 MtsStructureSetKeys.ABANDONED_HAY_KEY,
                 new StructureSet(
                         context.lookup(Registries.STRUCTURE).getOrThrow(MtsStructureKeys.ABANDONED_HAY_WAGON),
-                        new RandomSpreadStructurePlacement(32, 8, RandomSpreadType.LINEAR, 137421)
+                        new RandomSpreadStructurePlacement(16, 4, RandomSpreadType.LINEAR, 137421)
                 ));
     }
 

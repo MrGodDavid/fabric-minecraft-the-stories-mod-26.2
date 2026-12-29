@@ -22,7 +22,7 @@ public final class MtsEntityTextures {
     public static final Identifier BIRCHIA = register("birchia");
     public static final Identifier CHERRINIA = register("cherrinia");
     public static final Identifier DENSE_OAKIE = register("dense_oakie");
-    public static final Identifier JUNMI =  register("junmi");
+    public static final Identifier JUNMI = register("junmi");
     public static final Identifier MANGROLINO = register("mangrolino");
     public static final Identifier OAKIE = register("oakie");
     public static final Identifier OAKIE_EYES = register("oakie", "oakie_eyes");
@@ -32,11 +32,11 @@ public final class MtsEntityTextures {
     public static final Identifier SPRUCIA = register("sprucia");
 
     private static Identifier register(@NonNull final String name) {
-        return Constants.modId(Directory.builder().textures().entity().build() + name + "/" + name + ".png");
+        return Constants.modId(Directory.builder().textures().entity().mob().build() + name + "/" + name + ".png");
     }
 
     private static Identifier register(@NonNull final String type, @NonNull final String name) {
-        return Constants.modId(Directory.builder().textures().entity().build() + type + "/" + name + ".png");
+        return Constants.modId(Directory.builder().textures().entity().mob().build() + type + "/" + name + ".png");
     }
 
     public static void register() {

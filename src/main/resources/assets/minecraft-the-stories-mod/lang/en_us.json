@@ -162,6 +162,9 @@
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_four": "Legendary Upgrade Scroll Stage Four",
   "item.minecraft-the-stories-mod.legendary_upgrade_scroll_stage_five": "Legendary Upgrade Scroll Stage Five",
 
+  "item.minecraft-the-stories-mod.ancient_oak_boat": "Ancient Oak Boat",
+  "item.minecraft-the-stories-mod.ancient_oak_chest_boat": "Ancient Oak Chest Boat with Chest",
+
   "item.minecraft-the-stories-mod.wither_bow": "Wither Bow",
   "item.minecraft-the-stories-mod.emerald_forbidden_warbow": "Emerald Forbidden Warbow",
   "item.minecraft-the-stories-mod.hammer_of_crafter": "Hammer Of Crafter",
@@ -261,9 +264,10 @@
   "block.minecraft-the-stories-mod.woodlin_pot_default": "Woodlin Pot",
   "block.minecraft-the-stories-mod.strawberry_crop": "Strawberry Crop",
 
-  "creative_mode_tab.mts.strong_diamond_items": "MTS Overworld Items",
-  "creative_mode_tab.mts.strong_diamond_blocks": "MTS Overworld Blocks",
-  "creative_mode_tab.mts.epic_upgrade_scroll_stage_four": "Mts Upgrade Scrolls",
+  "creative_mode_tab.mts.overworld.strong_diamond_items": "MTS Overworld Items",
+  "creative_mode_tab.mts.overworld.strong_diamond_blocks": "MTS Overworld Blocks",
+  "creative_mode_tab.mts.overworld.epic_upgrade_scroll_stage_four": "Mts Upgrade Scrolls",
+  "creative_mode_tab.mts.overworld.tools_and_utilities": "Mts Overworld Tools & Utilities",
 
   "death.attack.leech_of_oakie": "%s was too happy about being cursed by the Oakies.",
   "death.attack.leech_of_oakie.player": "%1s was cursed to death while trying to flee from %2s.",
@@ -289,6 +293,8 @@
   "entity.minecraft-the-stories-mod.oakie_healing_ball": "Oakie Healing Ball",
   "entity.minecraft-the-stories-mod.sprucia": "Sprucia",
   "entity.minecraft-the-stories-mod.wither_skeleton_archer": "Wither Skeleton Archer",
+  "entity.minecraft-the-stories-mod.ancient_oak_boat": "Ancient Oak Boat",
+  "entity.minecraft-the-stories-mod.ancient_oak_chest_boat": "Ancient Oak Boat",
 
   "tooltip.minecraft-the-stories.enricher_waste_bucket.shift_down": "A bucket of dangerous waste from the Enricher. This waste is perhaps the most toxic thing on this land. You don't want to take a bath with it nor drink it.",
   "tooltip.minecraft-the-stories.blue_fuel_bucket.shift_down": "A bucket of organic fuel, which is used for powering strange machines. Do not underestimate the power of nature.",

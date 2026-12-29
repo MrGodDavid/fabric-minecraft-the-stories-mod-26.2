@@ -1,5 +1,6 @@
 package net.mrgoddavid.minecraftthestoriesmod.registries.entity;
 
+import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.WitherSkeletonRenderer;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.render.BrownBearEntityRenderer;
@@ -42,6 +43,9 @@ public final class MtsEntityRenderers {
         EntityRenderers.register(MtsEntityTypes.SPRUCIA, SpruciaEntityRenderer::new);
 
         EntityRenderers.register(MtsEntityTypes.WITHER_SKELETON_ARCHER, WitherSkeletonRenderer::new);
+
+        EntityRenderers.register(MtsEntityTypes.ANCIENT_OAK_BOAT, context -> new BoatRenderer(context, MtsEntityModelLayers.ANCIENT_OAK_BOAT));
+        EntityRenderers.register(MtsEntityTypes.ANCIENT_OAK_CHEST_BOAT, context -> new BoatRenderer(context, MtsEntityModelLayers.ANCIENT_OAK_CHEST_BOAT));
     }
 
     private MtsEntityRenderers() {

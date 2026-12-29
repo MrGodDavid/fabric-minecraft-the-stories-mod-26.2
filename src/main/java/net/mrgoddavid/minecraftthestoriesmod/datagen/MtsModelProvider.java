@@ -407,6 +407,9 @@ public class MtsModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateFlatItem(STORY_BOOK, flatItemTemplate);
 
+        itemModelGenerators.generateFlatItem(ANCIENT_OAK_BOAT, flatItemTemplate);
+        itemModelGenerators.generateFlatItem(ANCIENT_OAK_CHEST_BOAT, flatItemTemplate);
+
         itemModelGenerators.generateFlatItem(BROWN_BEAR_SPAWN_EGG, flatItemTemplate);
         itemModelGenerators.generateFlatItem(ACACIANIA_SPAWN_EGG, flatItemTemplate);
         itemModelGenerators.generateFlatItem(BIRCHIA_SPAWN_EGG, flatItemTemplate);

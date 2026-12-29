@@ -49,7 +49,7 @@ public class MinecraftTheStoriesModDataGenerator implements DataGeneratorEntrypo
         registryBuilder.add(Registries.PLACED_FEATURE, MtsWorldGenBootstrapper::bootstrapPlacedFeatures);
         registryBuilder.add(Registries.DAMAGE_TYPE, MtsDamageTypes::bootstrap);
         registryBuilder.add(Registries.STRUCTURE, MtsStructures::bootstrap);
-        registryBuilder.add(Registries.STRUCTURE_SET, MtsStructureSets::boostrap);
+        registryBuilder.add(Registries.STRUCTURE_SET, MtsStructureSets::bootstrap);
         registryBuilder.add(Registries.TEMPLATE_POOL, MtsTemplatePools::bootstrap);
 
         // put bootstrap methods of structure, structure_set, and template_pool_sets here.

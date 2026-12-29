@@ -221,6 +221,11 @@ public final class Directory {
             return this;
         }
 
+        public Builder mob() {
+            this.directory = this.directory.concat(FILES.MOB.getName());
+            return this;
+        }
+
         public Directory build() {
             return new Directory(this);
         }
@@ -267,7 +272,8 @@ public final class Directory {
         OAKIE,
         ACACIANIA,
         SKELETON_KING,
-        STRUCTURE;
+        STRUCTURE,
+        MOB;
 
         String getName() {
             return ((this == MINECRAFT_THE_STORIES_MOD) ? "minecraft-the-stories-mod" : this.name().toLowerCase()).concat("/");

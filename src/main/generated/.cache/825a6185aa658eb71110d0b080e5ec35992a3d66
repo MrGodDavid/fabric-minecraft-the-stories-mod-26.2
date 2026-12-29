@@ -70,6 +70,8 @@ e852a950522f650e6299f0ca292afdd1c39edaf8 assets/minecraft-the-stories-mod/items/
 ce97fc417cada76ec1548447b24df249a3849e16 assets/minecraft-the-stories-mod/items/acacia_sword.json
 38f992d5313f08760ce41b97b243cb817d01d666 assets/minecraft-the-stories-mod/items/acaciania_spawn_egg.json
 e1e74db5144ec0bcc820aa2785812769de7b713a assets/minecraft-the-stories-mod/items/amethyst_long_knife.json
+0fc196d4b697f33070d360a186b8394bb62290a7 assets/minecraft-the-stories-mod/items/ancient_oak_boat.json
+6731f16a1dbdfd4de2029ed0080b6a145e0f607f assets/minecraft-the-stories-mod/items/ancient_oak_chest_boat.json
 24581893db63a959b8f811d62945320d98d6fe9f assets/minecraft-the-stories-mod/items/ancient_oak_fence.json
 59534c056045d9badb310f62d8764c2e7daa4c85 assets/minecraft-the-stories-mod/items/ancient_oak_fence_gate.json
 f54256123ad3a257dd9b9faf14e9fb53dc4bc60f assets/minecraft-the-stories-mod/items/ancient_oak_leaves.json
@@ -401,6 +403,8 @@ c7daa1984984a596bcafdea79ac69dfb66ff14af assets/minecraft-the-stories-mod/models
 241ac3dbf814386f0c2ef266a56c5525f2772be1 assets/minecraft-the-stories-mod/models/item/acacia_stick.json
 3ad10086b8c36e0198c9d425a83736ea7f44e1c3 assets/minecraft-the-stories-mod/models/item/acacia_sword.json
 dc27b16cc8fb8366a1a1c5da9f0ab258455cc6e3 assets/minecraft-the-stories-mod/models/item/acaciania_spawn_egg.json
+746f87c740c19ce9a56b542b196acfdc4389b094 assets/minecraft-the-stories-mod/models/item/ancient_oak_boat.json
+f9358bbffe289c5a5826989302fe2000ad731fdb assets/minecraft-the-stories-mod/models/item/ancient_oak_chest_boat.json
 531c72e4e718897b559ecbec25badee605d94359 assets/minecraft-the-stories-mod/models/item/ancient_oak_sapling.json
 7bdedf3f16606995f60fcafabc739a56f05b389f assets/minecraft-the-stories-mod/models/item/birch_axe.json
 9fee4193e20c48d3176ba7ff3bcb875266545e55 assets/minecraft-the-stories-mod/models/item/birch_bow.json

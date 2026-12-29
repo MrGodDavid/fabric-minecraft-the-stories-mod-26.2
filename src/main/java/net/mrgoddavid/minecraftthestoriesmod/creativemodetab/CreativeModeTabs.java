@@ -31,7 +31,7 @@ public class CreativeModeTabs {
             Constants.modId("mts_overworld_items"),
             FabricCreativeModeTab.builder()
                     .icon(() -> new ItemStack(MtsItems.STRONG_AMETHYST))
-                    .title(Component.translatable("creative_mode_tab.mts.strong_diamond_items"))
+                    .title(Component.translatable("creative_mode_tab.mts.overworld.strong_diamond_items"))
                     .displayItems((parameters, output) -> {
                         output.accept(RAW_STRONG_AMETHYST);
                         output.accept(STRONG_AMETHYST);
@@ -226,10 +226,10 @@ public class CreativeModeTabs {
 
     public static final CreativeModeTab MTS_OVERWORLD_BLOCKS_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
-            Constants.modId( "mts_overworld_blocks"),
+            Constants.modId("mts_overworld_blocks"),
             FabricCreativeModeTab.builder()
                     .icon(() -> new ItemStack(STONE_AMETHYST_ORE))
-                    .title(Component.translatable("creative_mode_tab.mts.strong_diamond_blocks"))
+                    .title(Component.translatable("creative_mode_tab.mts.overworld.strong_diamond_blocks"))
                     .displayItems((parameters, output) -> {
                         output.accept(DEEPSLATE_AMETHYST_ORE);
                         output.accept(DEEPSLATE_RUBY_ORE);
@@ -304,7 +304,7 @@ public class CreativeModeTabs {
             Constants.modId("mts_upgrade_scrolls"),
             FabricCreativeModeTab.builder()
                     .icon(() -> new ItemStack(EPIC_UPGRADE_SCROLL_STAGE_FOUR))
-                    .title(Component.translatable("creative_mode_tab.mts.epic_upgrade_scroll_stage_four"))
+                    .title(Component.translatable("creative_mode_tab.mts.overworld.epic_upgrade_scroll_stage_four"))
                     .displayItems((parameters, output) -> {
                         output.accept(RARE_UPGRADE_SCROLL_STAGE_ONE);
                         output.accept(RARE_UPGRADE_SCROLL_STAGE_TWO);
@@ -319,6 +319,18 @@ public class CreativeModeTabs {
                         output.accept(LEGENDARY_UPGRADE_SCROLL_STAGE_FOUR);
                         output.accept(LEGENDARY_UPGRADE_SCROLL_STAGE_FIVE);
                     }).build()
+    );
+
+    public static final CreativeModeTab MTS_OVERWORLD_TOOLS_AND_UTILITIES = Registry.register(
+            BuiltInRegistries.CREATIVE_MODE_TAB,
+            Constants.modId("mts_tools_and_utilities"),
+            FabricCreativeModeTab.builder()
+                    .icon(() -> new ItemStack(STRONG_AMETHYST_PICKAXE))
+                    .title(Component.translatable("creative_mode_tab.mts.overworld.tools_and_utilities"))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ANCIENT_OAK_BOAT);
+                    })
+                    .build()
     );
 
     public static void register() {

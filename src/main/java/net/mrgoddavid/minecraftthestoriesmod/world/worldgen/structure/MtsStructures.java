@@ -3,6 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.world.worldgen.structure;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -28,12 +29,12 @@ public final class MtsStructures {
 
         context.register(MtsStructureKeys.ABANDONED_HAY_WAGON, new JigsawStructure(
                 new Structure.StructureSettings.Builder(
-                        biomes.getOrThrow(MtsTags.Biomes.HAS_ABANDONED_HAY_WAGON))
+                        biomes.getOrThrow(BiomeTags.IS_OVERWORLD))
                         .generationStep(GenerationStep.Decoration.SURFACE_STRUCTURES)
                         .terrainAdapation(TerrainAdjustment.BEARD_THIN)
                         .build(),
                 pools.getOrThrow(MtsTemplatePoolKeys.ABANDONED_HAY_WAGON),
-                0,
+                1,
                 ConstantHeight.of(VerticalAnchor.absolute(-1)),
                 false,
                 Heightmap.Types.WORLD_SURFACE_WG));

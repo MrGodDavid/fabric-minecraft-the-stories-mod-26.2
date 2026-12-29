@@ -1,6 +1,7 @@
 package net.mrgoddavid.minecraftthestoriesmod.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -77,6 +78,12 @@ public final class MtsItems {
 
     public static final Item HAMMER_OF_CRAFTER = registerItem("hammer_of_crafter", properties -> new AxeItem(MtsItemToolMaterials.STRONG_RUBY,
             5.8f, -3.3f, properties.durability(1200).enchantable(20).rarity(Rarity.UNCOMMON)));
+
+    // #################################################################################################################
+    // #                                              MTS CUSTOM NATURES                                               #
+    // #################################################################################################################
+    public static final Item ANCIENT_OAK_BOAT = registerItem("ancient_oak_boat", properties -> new BoatItem(MtsEntityTypes.ANCIENT_OAK_BOAT, properties.stacksTo(1)));
+    public static final Item ANCIENT_OAK_CHEST_BOAT = registerItem("ancient_oak_chest_boat", properties -> new BoatItem(MtsEntityTypes.ANCIENT_OAK_CHEST_BOAT, properties.stacksTo(1)));
 
     // #################################################################################################################
     // #                                              MTS CUSTOM FOOD                                                  #
@@ -636,6 +643,8 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(STRONG_AMETHYST_PICKAXE);
             fabricCreativeModeTabOutput.accept(STRONG_AMETHYST_SHOVEL);
             fabricCreativeModeTabOutput.accept(FRUIT_PICKER);
+            fabricCreativeModeTabOutput.accept(ANCIENT_OAK_BOAT);
+            fabricCreativeModeTabOutput.accept(ANCIENT_OAK_CHEST_BOAT);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(fabricCreativeModeTabOutput -> {

@@ -110,6 +110,8 @@ public class MinecraftTheStoriesMod implements ModInitializer, TerraBlenderApi {
         LootTableEvents.REPLACE.register(MtsLootTableModifiers::replaceLootTables);
         LootTableEvents.MODIFY.register(MtsLootTableModifiers::modifyLootTables);
 
+        MtsWoodTypes.register();
+        MtsBlockSetTypes.register();
         MtsFlammableBlocks.register();
         MtsStrippableBlocks.register();
         MtsEntityAttributes.register();
@@ -117,6 +119,7 @@ public class MinecraftTheStoriesMod implements ModInitializer, TerraBlenderApi {
         MtsEntityRenderers.register();
         MtsRenderTypes.register();
         MtsEntityTypes.register();
+        MtsDispenseItemBehavior.register();
         WoodlinEventRegistries.register();
 
         MtsLogger.tailer();

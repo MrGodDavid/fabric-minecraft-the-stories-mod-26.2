@@ -81,10 +81,10 @@ public final class MtsWorldGen {
 
         BiomeModifications.addFeature(BiomeSelectors.foundInTheEnd(), GenerationStep.Decoration.UNDERGROUND_ORES, MtsWorldGen.STRONG_AMETHYST_END_ORE_PLACED);
 
-        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST),
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey( Biomes.FOREST, Biomes.FLOWER_FOREST),
                 GenerationStep.Decoration.VEGETAL_DECORATION, ANCIENT_OAK_TREE_PLACED);
 
-        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.FLOWER_FOREST),
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey( Biomes.FLOWER_FOREST),
                 GenerationStep.Decoration.VEGETAL_DECORATION, LEMON_TREE_PLACED);
     }
 

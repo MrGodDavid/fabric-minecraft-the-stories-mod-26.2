@@ -2,6 +2,7 @@ package net.mrgoddavid.minecraftthestoriesmod.registries.entity;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.object.boat.BoatModel;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.model.BrownBearEntityModel;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.model.TargetDummyModel;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.model.AcacianiaEntityModel;
@@ -14,6 +15,7 @@ import net.mrgoddavid.minecraftthestoriesmod.entity.client.model.MangrolinoEntit
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.model.OakieEntityModel;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.model.OakieHealingBallEntityModel;
 import net.mrgoddavid.minecraftthestoriesmod.entity.client.model.SpruciaEntityModel;
+import net.mrgoddavid.minecraftthestoriesmod.registries.MtsBlockEntities;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
@@ -43,8 +45,19 @@ public final class MtsEntityModelLayers {
     public static final ModelLayerLocation LIGHT_OAKIE = createMain("light_oakie");
     public static final ModelLayerLocation SPRUCIA = createMain("sprucia");
 
+    public static final ModelLayerLocation ANCIENT_OAK_BOAT = createBoatMain("ancient_oak_boat");
+    public static final ModelLayerLocation ANCIENT_OAK_CHEST_BOAT = createChestBoatMain("ancient_oak_chest_boat");
+
     private static ModelLayerLocation createMain(@NonNull final String name) {
         return new ModelLayerLocation(Constants.modId(name), "main");
+    }
+
+    private static ModelLayerLocation createBoatMain(@NonNull final String name) {
+        return new ModelLayerLocation(Constants.modId("boat/" + name), "main");
+    }
+
+    private static ModelLayerLocation createChestBoatMain(@NonNull final String name) {
+        return new ModelLayerLocation(Constants.modId("chest_boat/" + name), "main");
     }
 
     public static void register() {
@@ -63,6 +76,9 @@ public final class MtsEntityModelLayers {
         ModelLayerRegistry.registerModelLayer(MtsEntityModelLayers.OAKIE_HEALING_BALL, OakieHealingBallEntityModel::getTexturedModelData);
         ModelLayerRegistry.registerModelLayer(MtsEntityModelLayers.LIGHT_OAKIE, LightOakieEntityModel::getTexturedModelData);
         ModelLayerRegistry.registerModelLayer(MtsEntityModelLayers.SPRUCIA, SpruciaEntityModel::getTexturedModelData);
+
+        ModelLayerRegistry.registerModelLayer(MtsEntityModelLayers.ANCIENT_OAK_BOAT, BoatModel::createBoatModel);
+        ModelLayerRegistry.registerModelLayer(MtsEntityModelLayers.ANCIENT_OAK_CHEST_BOAT, BoatModel::createChestBoatModel);
     }
 
     private MtsEntityModelLayers() {
