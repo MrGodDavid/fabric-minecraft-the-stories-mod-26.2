@@ -3,6 +3,7 @@ package net.mrgoddavid.minecraftthestoriesmod.item;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -10,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
@@ -34,6 +36,7 @@ import net.mrgoddavid.minecraftthestoriesmod.world.food.DietaryWaterProperties;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 import static net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks.*;
 
@@ -89,6 +92,8 @@ public final class MtsItems {
     public static final Item ANCIENT_OAK_SIGN = registerBlock(
             "ancient_oak_sign", MtsBlocks.ANCIENT_OAK_SIGN, (block, properties) -> new SignItem(block, ANCIENT_OAK_WALL_SIGN,
                     properties.stacksTo(16)));
+    public static final Item ANCIENT_OAK_SHELF = registerBlock(
+            "ancient_oak_shelf", MtsBlocks.ANCIENT_OAK_SHELF, properties -> properties.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 
     // #################################################################################################################
     // #                                              MTS CUSTOM FOOD                                                  #
@@ -108,8 +113,8 @@ public final class MtsItems {
             properties.food(MtsFoods.RAW_STRAWBERRY, MtsFoods.RAW_STRAWBERRY_CONSUMABLE)));
     public static final Item RAW_BLUEBERRY = registerItem("raw_blueberry", properties -> new HydratableItem(
             new DietaryWaterProperties.Builder()
-                    .thirstRestoration(-2
-                    ).thirstExhaustion(3)
+                    .thirstRestoration(-2)
+                    .thirstExhaustion(3)
                     .build(),
             properties.food(MtsFoods.RAW_BLUEBERRY, MtsFoods.RAW_BLUEBERRY_CONSUMABLE)));
     public static final Item BLUEBERRY = registerItem("blueberry", properties -> new HydratableItem(
@@ -465,6 +470,10 @@ public final class MtsItems {
 
     public static Item registerBlock(String name, Block block, BiFunction<Block, Item.Properties, Item> itemFactory) {
         return registerItem(name, properties -> itemFactory.apply(block, properties.useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures())));
+    }
+
+    public static Item registerBlock(String name, Block block, UnaryOperator<Item.Properties> propertiesFunction) {
+        return registerBlock(name, block, (b, p) -> new BlockItem(b, propertiesFunction.apply(p)));
     }
 
     private static void appendConditionalTooltip(Consumer<Component> builder, boolean condition, Function<Boolean, Component[]> factory) {

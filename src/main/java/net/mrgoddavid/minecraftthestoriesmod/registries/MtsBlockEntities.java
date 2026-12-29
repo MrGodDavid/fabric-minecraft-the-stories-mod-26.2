@@ -47,6 +47,8 @@ public class MtsBlockEntities {
 
         BlockEntityTypes.SIGN.addValidBlock(ANCIENT_OAK_SIGN);
         BlockEntityTypes.SIGN.addValidBlock(ANCIENT_OAK_WALL_SIGN);
+
+        BlockEntityTypes.SHELF.addValidBlock(ANCIENT_OAK_SHELF);
     }
 
     public static <T extends BlockEntity> BlockEntityType<T> register(String path, FabricBlockEntityTypeBuilder.Factory<T> factory, Block block) {

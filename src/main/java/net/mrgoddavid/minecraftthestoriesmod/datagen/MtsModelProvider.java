@@ -115,6 +115,7 @@ public class MtsModelProvider extends FabricModelProvider {
                 .fenceGate(ANCIENT_OAK_FENCE_GATE);
         this.createStandingSign(blockModelGenerators, MtsBlocks.ANCIENT_OAK_SIGN, ANCIENT_OAK_PLANKS);
         this.createWallSign(blockModelGenerators, MtsBlocks.ANCIENT_OAK_WALL_SIGN, MtsBlocks.ANCIENT_OAK_SIGN, ANCIENT_OAK_PLANKS);
+        blockModelGenerators.createShelf(MtsBlocks.ANCIENT_OAK_SHELF, STRIPPED_ANCIENT_OAK_LOG);
         blockModelGenerators.createTintedLeaves(ANCIENT_OAK_LEAVES, TexturedModel.LEAVES, 0x2D6464);
         blockModelGenerators.createPlantWithDefaultItem(ANCIENT_OAK_SAPLING, POTTED_ANCIENT_OAK_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
         // DENSE OAKLIN GRASS BLOCKS

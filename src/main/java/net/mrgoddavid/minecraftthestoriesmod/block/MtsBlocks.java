@@ -447,6 +447,13 @@ public class MtsBlocks {
                     .strength(1.0F)
                     .ignitedByLava());
 
+    public static final Block ANCIENT_OAK_SHELF = registerBlockWithoutBlockItem("ancient_oak_shelf", properties -> new ShelfBlock(properties
+            .mapColor(ANCIENT_OAK_PLANKS.defaultMapColor())
+            .instrument(NoteBlockInstrument.BASS)
+            .sound(SoundType.SHELF)
+            .ignitedByLava()
+            .strength(2.0F, 3.0F)));
+
     public static final Block DENSE_OAKLIN_GRASS_BLOCK = registerBlock("dense_oaklin_grass_block", properties -> new DenseOaklinGrassBlock(properties
             .mapColor(MapColor.GRASS)
             .strength(0.6F)
