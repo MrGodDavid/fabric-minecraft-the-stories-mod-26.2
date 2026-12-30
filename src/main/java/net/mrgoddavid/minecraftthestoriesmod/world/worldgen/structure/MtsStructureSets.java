@@ -21,6 +21,13 @@ public final class MtsStructureSets {
                         context.lookup(Registries.STRUCTURE).getOrThrow(MtsStructureKeys.ABANDONED_HAY_WAGON),
                         new RandomSpreadStructurePlacement(16, 4, RandomSpreadType.LINEAR, 137421)
                 ));
+
+        context.register(
+                MtsStructureSetKeys.TEST_BEACONS,
+                new StructureSet(
+                        context.lookup(Registries.STRUCTURE).getOrThrow(MtsStructureKeys.TEST_BEACONS),
+                        new RandomSpreadStructurePlacement(12, 3, RandomSpreadType.LINEAR, 927374)
+                ));
     }
 
     private MtsStructureSets() {

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 927374,
+    "separation": 3,
+    "spacing": 12
+  },
+  "structures": [
+    {
+      "structure": "minecraft-the-stories-mod:test_beacons",
+      "weight": 1
+    }
+  ]
+}

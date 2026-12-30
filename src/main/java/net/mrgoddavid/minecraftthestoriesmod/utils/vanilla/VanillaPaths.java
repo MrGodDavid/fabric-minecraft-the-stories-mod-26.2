@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.vanilla;
+package net.mrgoddavid.minecraftthestoriesmod.utils.vanilla;
 
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;

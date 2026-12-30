@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.food;
+package net.mrgoddavid.minecraftthestoriesmod.registries.food;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.component.Consumable;

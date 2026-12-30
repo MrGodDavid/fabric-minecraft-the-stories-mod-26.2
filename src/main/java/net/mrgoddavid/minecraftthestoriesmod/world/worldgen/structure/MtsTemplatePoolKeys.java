@@ -17,6 +17,9 @@ public final class MtsTemplatePoolKeys {
 
     public static final ResourceKey<StructureTemplatePool> ABANDONED_HAY_WAGON = register("abandoned_hay_wagon");
 
+    public static final ResourceKey<StructureTemplatePool> TEST_BEACONS_START_POOL = register("test_beacons_start_pool");
+    public static final ResourceKey<StructureTemplatePool> TEST_BEACONS_SIDE_POOL = register("test_beacons_side_pool");
+
     private static ResourceKey<StructureTemplatePool> register(String name) {
         return ResourceKey.create(Registries.TEMPLATE_POOL, Constants.modId(name));
     }

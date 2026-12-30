@@ -15,6 +15,7 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 public final class MtsStructureSetKeys {
 
     public static final ResourceKey<StructureSet> ABANDONED_HAY_KEY = register("abandoned_hay_wagon");
+    public static final ResourceKey<StructureSet> TEST_BEACONS = register("test_beacons");
 
     private static ResourceKey<StructureSet> register(String name) {
         return ResourceKey.create(Registries.STRUCTURE_SET, Constants.modId(name));

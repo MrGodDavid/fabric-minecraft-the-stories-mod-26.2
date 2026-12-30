@@ -22,7 +22,7 @@ import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
-import net.mrgoddavid.minecraftthestoriesmod.vanilla.VanillaPaths;
+import net.mrgoddavid.minecraftthestoriesmod.utils.vanilla.VanillaPaths;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 

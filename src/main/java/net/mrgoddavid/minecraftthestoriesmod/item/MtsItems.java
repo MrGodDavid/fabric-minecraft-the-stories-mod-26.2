@@ -22,7 +22,7 @@ import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.Hydratable
 import net.mrgoddavid.minecraftthestoriesmod.item.content.abstraction.MtsBowItem;
 import net.mrgoddavid.minecraftthestoriesmod.world.mob_effect.MtsMobEffects;
 import net.mrgoddavid.minecraftthestoriesmod.fluid.MtsFluids;
-import net.mrgoddavid.minecraftthestoriesmod.food.MtsFoods;
+import net.mrgoddavid.minecraftthestoriesmod.registries.food.MtsFoods;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.AnimationTestItem;
 import net.mrgoddavid.minecraftthestoriesmod.item.content.story_block.StoryBookItem;
 import net.mrgoddavid.minecraftthestoriesmod.registries.entity.MtsEntityTypes;

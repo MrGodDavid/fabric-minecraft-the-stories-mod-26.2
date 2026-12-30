@@ -33,7 +33,7 @@ import net.mrgoddavid.minecraftthestoriesmod.sound.MtsSounds;
 import net.mrgoddavid.minecraftthestoriesmod.test.MtsTestWorldServer;
 import net.mrgoddavid.minecraftthestoriesmod.event.content.thirst.ThirstEvents;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.MtsLogger;
-import net.mrgoddavid.minecraftthestoriesmod.vanilla.VanillaPaths;
+import net.mrgoddavid.minecraftthestoriesmod.utils.vanilla.VanillaPaths;
 import net.mrgoddavid.minecraftthestoriesmod.world.potion.MtsPotions;
 import net.mrgoddavid.minecraftthestoriesmod.world.worldgen.MtsWorldGen;
 import net.mrgoddavid.minecraftthestoriesmod.world.worldgen.structure.MtsStructureKeys;
