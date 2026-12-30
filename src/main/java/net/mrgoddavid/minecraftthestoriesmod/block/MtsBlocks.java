@@ -31,6 +31,7 @@ import net.mrgoddavid.minecraftthestoriesmod.block.content.SqueezerBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.SuperCrafterBlock;
 import net.mrgoddavid.minecraftthestoriesmod.block.content.WoodlinPotBlock;
 import net.mrgoddavid.minecraftthestoriesmod.fluid.MtsFluids;
+import net.mrgoddavid.minecraftthestoriesmod.registries.MtsBlockSetTypes;
 import net.mrgoddavid.minecraftthestoriesmod.registries.MtsWoodTypes;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
@@ -454,6 +455,17 @@ public class MtsBlocks {
             .ignitedByLava()
             .strength(2.0F, 3.0F)));
 
+    public static final Block ANCIENT_OAK_STAIRS = registerLegacyStair("ancient_oak_stairs", MtsBlocks.ANCIENT_OAK_PLANKS);
+
+    public static final Block ANCIENT_OAK_BUTTON = registerBlock("ancient_oak_button", properties -> new ButtonBlock(MtsBlockSetTypes.ANCIENT_OAK, 30, properties), Blocks.buttonProperties());
+
+    public static final Block ANCIENT_OAK_SLAB = registerBlock("ancient_oak_slab", properties -> new SlabBlock(properties
+            .mapColor(ANCIENT_OAK_PLANKS.defaultMapColor())
+            .instrument(NoteBlockInstrument.BASS)
+            .strength(2.0F, 3.0F)
+            .sound(SoundType.WOOD)
+            .ignitedByLava()));
+
     public static final Block DENSE_OAKLIN_GRASS_BLOCK = registerBlock("dense_oaklin_grass_block", properties -> new DenseOaklinGrassBlock(properties
             .mapColor(MapColor.GRASS)
             .strength(0.6F)
@@ -488,6 +500,10 @@ public class MtsBlocks {
             wallProperties = wallProperties.overrideDescription(standingBlock.getDescriptionId());
         }
         return wallProperties;
+    }
+
+    private static Block registerLegacyStair(String name, Block woodMaterial) {
+        return registerBlock(name, properties -> new StairBlock(woodMaterial.defaultBlockState(), properties), BlockBehaviour.Properties.ofLegacyCopy(woodMaterial));
     }
 
     /**

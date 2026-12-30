@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "minecraft-the-stories-mod:block/ancient_oak_planks",
+    "side": "minecraft-the-stories-mod:block/ancient_oak_planks",
+    "top": "minecraft-the-stories-mod:block/ancient_oak_planks"
+  }
+}

@@ -145,27 +145,33 @@ public class MtsBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MtsBlocks.getResourceKey(STRIPPED_COMPRESSED_WOOD))
                 .add(MtsBlocks.getResourceKey(STRIPPED_COMPRESSED_WOOD_LOG))
                 .add(MtsBlocks.getResourceKey(COMPRESSED_WOOD_PLANKS));
+
         tag(MtsTags.Blocks.LEMON_TREE_LOGS)
                 .add(MtsBlocks.getResourceKey(LEMON_TREE_WOOD))
                 .add(MtsBlocks.getResourceKey(LEMON_TREE_LOG))
                 .add(MtsBlocks.getResourceKey(LEMON_TREE_WOOD))
                 .add(MtsBlocks.getResourceKey(LEMON_TREE_LOG));
+
         tag(MtsTags.Blocks.ANCIENT_OAK_LOGS)
                 .add(MtsBlocks.getResourceKey(ANCIENT_OAK_WOOD))
                 .add(MtsBlocks.getResourceKey(ANCIENT_OAK_LOG))
                 .add(MtsBlocks.getResourceKey(ANCIENT_OAK_WOOD))
                 .add(MtsBlocks.getResourceKey(ANCIENT_OAK_LOG));
+
         tag(BlockTags.LOGS)
                 .addTag(MtsTags.Blocks.COMPRESSED_LOGS)
                 .addTag(MtsTags.Blocks.LEMON_TREE_LOGS)
                 .addTag(MtsTags.Blocks.ANCIENT_OAK_LOGS);
+
         tag(BlockTags.PLANKS)
                 .add(MtsBlocks.getResourceKey(COMPRESSED_WOOD_PLANKS))
                 .add(MtsBlocks.getResourceKey(LEMON_TREE_PLANKS))
                 .add(MtsBlocks.getResourceKey(ANCIENT_OAK_PLANKS));
+
         tag(BlockTags.LEAVES)
                 .add(MtsBlocks.getResourceKey(LEMON_TREE_LEAVES))
                 .add(MtsBlocks.getResourceKey(ANCIENT_OAK_LEAVES));
+
         tag(BlockTags.FLOWER_POTS)
                 .add(MtsBlocks.getResourceKey(POTTED_LEMON_TREE_SAPLING))
                 .add(MtsBlocks.getResourceKey(POTTED_ANCIENT_OAK_SAPLING));
@@ -175,6 +181,15 @@ public class MtsBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
         tag(BlockTags.WALL_SIGNS)
                 .add(MtsBlocks.getResourceKey(ANCIENT_OAK_WALL_SIGN));
+
+        tag(BlockTags.WOODEN_STAIRS)
+                .add(MtsBlocks.getResourceKey(ANCIENT_OAK_STAIRS));
+
+        tag(BlockTags.WOODEN_BUTTONS)
+                .add(MtsBlocks.getResourceKey(ANCIENT_OAK_BUTTON));
+
+        tag(BlockTags.WOODEN_SLABS)
+                .add(MtsBlocks.getResourceKey(ANCIENT_OAK_SLAB));
 
         tag(MtsTags.Entities.OAKIE_GROWABLE)
                 .add(BlockItemIds.SWEET_BERRY_CROP.block())

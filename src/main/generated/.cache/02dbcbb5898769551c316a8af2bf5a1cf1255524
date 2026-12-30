@@ -36,4 +36,7 @@ a4429d09f7d2592f146bc7c0cae92ad41a9444ed data/minecraft/tags/block/mineable/axe.
 a83cc884e9a3b0dd67d4783a6ea35e73e2d12c3c data/minecraft/tags/block/signs.json
 91ebdbe589096652403e2c8b8b6e1b9fe7b50b59 data/minecraft/tags/block/wall_signs.json
 c02564d2471bf8137399a5c22230a9bf8d04fcf1 data/minecraft/tags/block/walls.json
+0c3444c377b077e13603d4e8dff1906954e352b4 data/minecraft/tags/block/wooden_buttons.json
 d9cfe56515462bde575954aaba4d8b6fae7401ed data/minecraft/tags/block/wooden_fences.json
+e192ed43fabaf6650109412354165b2b64cca951 data/minecraft/tags/block/wooden_slabs.json
+6af3b85b3d03a1c3151957fc6448380eaecce978 data/minecraft/tags/block/wooden_stairs.json

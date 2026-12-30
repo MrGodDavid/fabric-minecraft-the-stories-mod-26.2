@@ -112,7 +112,10 @@ public class MtsModelProvider extends FabricModelProvider {
         blockModelGenerators.woodProvider(STRIPPED_ANCIENT_OAK_LOG).log(STRIPPED_ANCIENT_OAK_LOG);
         blockModelGenerators.family(ANCIENT_OAK_PLANKS)
                 .fence(ANCIENT_OAK_FENCE)
-                .fenceGate(ANCIENT_OAK_FENCE_GATE);
+                .fenceGate(ANCIENT_OAK_FENCE_GATE)
+                .slab(ANCIENT_OAK_SLAB)
+                .stairs(ANCIENT_OAK_STAIRS)
+                .button(ANCIENT_OAK_BUTTON);
         this.createStandingSign(blockModelGenerators, MtsBlocks.ANCIENT_OAK_SIGN, ANCIENT_OAK_PLANKS);
         this.createWallSign(blockModelGenerators, MtsBlocks.ANCIENT_OAK_WALL_SIGN, MtsBlocks.ANCIENT_OAK_SIGN, ANCIENT_OAK_PLANKS);
         blockModelGenerators.createShelf(MtsBlocks.ANCIENT_OAK_SHELF, STRIPPED_ANCIENT_OAK_LOG);

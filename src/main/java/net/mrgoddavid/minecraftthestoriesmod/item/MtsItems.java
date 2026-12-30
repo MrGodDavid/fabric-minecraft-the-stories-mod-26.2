@@ -689,6 +689,8 @@ public final class MtsItems {
             fabricCreativeModeTabOutput.accept(ANCIENT_OAK_LEAVES);
             fabricCreativeModeTabOutput.accept(ANCIENT_OAK_FENCE);
             fabricCreativeModeTabOutput.accept(ANCIENT_OAK_FENCE_GATE);
+            fabricCreativeModeTabOutput.accept(ANCIENT_OAK_SLAB);
+            fabricCreativeModeTabOutput.accept(ANCIENT_OAK_STAIRS);
 
             fabricCreativeModeTabOutput.accept(STRONG_IRON_BLOCK);
             fabricCreativeModeTabOutput.accept(STRONG_GOLD_BLOCK);

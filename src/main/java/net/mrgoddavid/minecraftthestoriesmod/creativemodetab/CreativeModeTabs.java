@@ -280,6 +280,10 @@ public class CreativeModeTabs {
                         output.accept(ANCIENT_OAK_SAPLING);
                         output.accept(ANCIENT_OAK_FENCE);
                         output.accept(ANCIENT_OAK_FENCE_GATE);
+                        output.accept(ANCIENT_OAK_SLAB);
+                        output.accept(ANCIENT_OAK_STAIRS);
+                        output.accept(ANCIENT_OAK_BUTTON);
+
                         output.accept(DENSE_OAKLIN_GRASS_BLOCK);
                         output.accept(DENSE_OAKLIN_MYCELIUM);
                         output.accept(DENSE_OAKLIN_DIRT);
