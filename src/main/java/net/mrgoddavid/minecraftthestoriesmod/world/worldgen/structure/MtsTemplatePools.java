@@ -8,11 +8,18 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.Pools;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
+import oshi.util.platform.unix.openbsd.FstatUtil;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * @author Mr. GodDavid
@@ -21,34 +28,75 @@ import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
 public final class MtsTemplatePools {
 
     public static void bootstrap(BootstrapContext<StructureTemplatePool> context) {
-        Holder<StructureTemplatePool> emptyPool = context.lookup(Registries.TEMPLATE_POOL).getOrThrow(Pools.EMPTY);
-
-        register(context, MtsTemplatePoolKeys.ABANDONED_HAY_WAGON, emptyPool, "abandoned_hay_wagon");
-
-        context.register(MtsTemplatePoolKeys.TEST_BEACONS_START_POOL,
-                new StructureTemplatePool(
-                        emptyPool,
-                        ImmutableList.of(Pair.of(StructurePoolElement.single(Constants.modId("test_beacon_anchor").toString()), 1)
-                        ), StructureTemplatePool.Projection.RIGID));
-
-        context.register(MtsTemplatePoolKeys.TEST_BEACONS_SIDE_POOL,
-                new StructureTemplatePool(
-                        emptyPool,
-                        ImmutableList.of(
-                                Pair.of(StructurePoolElement.single(Constants.modId("test_beacons1").toString()), 1),
-                                Pair.of(StructurePoolElement.single(Constants.modId("test_beacons2").toString()), 4),
-                                Pair.of(StructurePoolElement.single(Constants.modId("test_beacons3").toString()), 5)
-                        ), StructureTemplatePool.Projection.RIGID));
+        register(context, MtsTemplatePoolKeys.ABANDONED_HAY_WAGON, MtsTemplatePools.abandonedHayWagon(context));
+        register(context, MtsTemplatePoolKeys.TEST_BEACONS_START_POOL, MtsTemplatePools.testBeaconsStartPool(context));
+        register(context, MtsTemplatePoolKeys.TEST_BEACONS_SIDE_POOL, MtsTemplatePools.testBeaconsSidePool(context));
     }
 
-    private static void register(BootstrapContext<StructureTemplatePool> context, ResourceKey<StructureTemplatePool> structureKey, Holder<StructureTemplatePool> fallback, String name) {
-        context.register(
-                structureKey,
-                new StructureTemplatePool(
-                        fallback,
-                        ImmutableList.of(Pair.of(StructurePoolElement.single(Constants.modId(name).toString()), 1)),
-                        StructureTemplatePool.Projection.RIGID
-                ));
+    private static Supplier<StructureTemplatePool> testBeaconsStartPool(BootstrapContext<StructureTemplatePool> context) {
+        return () -> builder(context)
+                .addSinglePoolStructure("test_beacon_anchor", 1)
+                .structureProjection(StructureTemplatePool.Projection.RIGID)
+                .build();
+    }
+
+    private static Supplier<StructureTemplatePool> testBeaconsSidePool(BootstrapContext<StructureTemplatePool> context) {
+        return () -> builder(context)
+                .addSinglePoolStructure("test_beacons1", 1)
+                .addSinglePoolStructure("test_beacons2", 4)
+                .addSinglePoolStructure("test_beacons3", 5)
+                .structureProjection(StructureTemplatePool.Projection.RIGID)
+                .build();
+    }
+
+    private static Supplier<StructureTemplatePool> abandonedHayWagon(BootstrapContext<StructureTemplatePool> context) {
+        return () -> builder(context)
+                .addSinglePoolStructure("abandoned_hay_wagon", 1)
+                .structureProjection(StructureTemplatePool.Projection.RIGID)
+                .build();
+    }
+
+    private static void register(
+            final BootstrapContext<StructureTemplatePool> context,
+            final ResourceKey<StructureTemplatePool> poolKey,
+            final Supplier<StructureTemplatePool> templatePoolFactory) {
+        context.register(poolKey, templatePoolFactory.get());
+    }
+
+    private static MtsTemplatePools.Builder builder(BootstrapContext<StructureTemplatePool> context) {
+        return new MtsTemplatePools.Builder(context);
+    }
+
+    /**
+     * @author Mr. GodDavid
+     * @since 12/31/2026
+     */
+    private static class Builder {
+
+        private final Holder<StructureTemplatePool> emptyPool;
+        private final ImmutableList.Builder<Pair<Function<StructureTemplatePool.Projection, ? extends StructurePoolElement>, Integer>> builder;
+        private StructureTemplatePool.Projection projection;
+
+        private Builder(BootstrapContext<StructureTemplatePool> context) {
+            this.emptyPool = context.lookup(Registries.TEMPLATE_POOL).getOrThrow(Pools.EMPTY);
+            this.builder = ImmutableList.builder();
+        }
+
+        public MtsTemplatePools.Builder addSinglePoolStructure(final String name, final int weight) {
+            this.builder.add(Pair.of(StructurePoolElement.single(Constants.modId(name).toString()), weight));
+            return this;
+        }
+
+        public MtsTemplatePools.Builder structureProjection(final StructureTemplatePool.Projection projection) {
+            this.projection = projection;
+            return this;
+        }
+
+        public StructureTemplatePool build() {
+            Objects.requireNonNull(this.projection, "StructureTemplatePool.Projection cannot be null");
+
+            return new StructureTemplatePool(this.emptyPool, this.builder.build().stream().toList(), this.projection);
+        }
     }
 
     private MtsTemplatePools() {

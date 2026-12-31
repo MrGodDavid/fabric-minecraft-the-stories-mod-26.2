@@ -232,9 +232,12 @@ LINKS
 Ancient Oak Tint Color. (Base color is Oak.)
 https://vayce.app/tools/tint-effect/?color=%23386006&strength=87&sat=166
 
-Constants
+#Constants
 minecraft-the-stories-mod:
 minecraft-the-stories-mod:herobrine_great_dungeon
+minecraft-the-stories-mod:hdg_room
+hdg_room
 
 Commands
 //set stone,infested_stone,cobblestone,stone_bricks,infested_stone_bricks,mossy_stone_bricks,cracked_stone_bricks,cobblestone,infested_cobblestone
+//set waxed_copper_grate,waxed_exposed_copper_grate,waxed_weathered_copper_grate,oxidized_copper_grate
