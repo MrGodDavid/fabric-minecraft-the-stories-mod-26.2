@@ -11,15 +11,20 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
+import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
+import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ErrorMessageBuilder;
 import net.mrgoddavid.minecraftthestoriesmod.utils.log.ThrowReason;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
@@ -32,6 +37,21 @@ public final class MtsStructures {
 
         registerStructure(context, MtsStructureKeys.ABANDONED_HAY_WAGON, abandonedHayWagon(context));
         registerStructure(context, MtsStructureKeys.TEST_BEACONS, testBeacons(context));
+        registerStructure(context, MtsStructureKeys.HEROBRINE_GREAT_DUNGEON, herobrineGreatDungeon(context));
+    }
+
+    private static Supplier<JigsawStructure> herobrineGreatDungeon(BootstrapContext<Structure> context) {
+        return () -> builder(context)
+                .biomesCanSpawn(BiomeTags.IS_OVERWORLD)
+                .generationStep(GenerationStep.Decoration.UNDERGROUND_STRUCTURES)
+                .terrainAdjustment(TerrainAdjustment.BURY)
+                .startPool(MtsTemplatePoolKeys.HEROBRINE_GREAT_DUNGEON_START_POOL)
+                .jigsawBlockGenDepth(16)
+                .floorHeight(-40, -20)
+                .maxDistanceFromCenter(80)
+                .dontUseExpansionHack()
+                .heightmap(Heightmap.Types.WORLD_SURFACE_WG)
+                .build();
     }
 
     private static @NonNull Supplier<JigsawStructure> testBeacons(BootstrapContext<Structure> context) {
@@ -87,10 +107,15 @@ public final class MtsStructures {
         private int floorHeight;
         private boolean useExpansionHack;
         private Heightmap.Types heightmap;
+        private int maxDistanceFromCenter;
+        private boolean isConstantHeight;
+        private int inclusiveMin, inclusiveMax;
 
         public MtsStructureBuilder(BootstrapContext<Structure> context) {
             this.biomes = context.lookup(Registries.BIOME);
             this.pools = context.lookup(Registries.TEMPLATE_POOL);
+            this.maxDistanceFromCenter = 80;
+            this.isConstantHeight = true;
         }
 
         public JigsawStructure build() {
@@ -100,16 +125,34 @@ public final class MtsStructures {
             Objects.requireNonNull(this.startPool, "\"startPool\" of custom jigsaw structure cannot be null!");
             Objects.requireNonNull(this.heightmap, "\"heightmap\" of generation of custom jigsaw structure cannot be null!");
 
-            return new JigsawStructure(new Structure.StructureSettings.Builder(
-                    this.biomes.getOrThrow(this.biomesCanSpawn))
-                    .generationStep(this.generationStep)
-                    .terrainAdapation(this.terrainAdjustment)
-                    .build(),
+            return new JigsawStructure(
+                    new Structure.StructureSettings.Builder(
+                            this.biomes.getOrThrow(this.biomesCanSpawn))
+                            .generationStep(this.generationStep)
+                            .terrainAdapation(this.terrainAdjustment)
+                            .build(),
                     this.pools.getOrThrow(this.startPool),
+                    Optional.empty(),
                     this.maxDepth,
-                    ConstantHeight.of(VerticalAnchor.absolute(this.floorHeight)),
+                    this.isConstantHeight
+                            ? ConstantHeight.of(VerticalAnchor.absolute(this.floorHeight))
+                            : UniformHeight.of(VerticalAnchor.absolute(this.inclusiveMin), VerticalAnchor.absolute(this.inclusiveMax)),
                     this.useExpansionHack,
-                    this.heightmap);
+                    Optional.of(this.heightmap),
+                    new JigsawStructure.MaxDistance(this.maxDistanceFromCenter),
+                    List.of(),
+                    JigsawStructure.DEFAULT_DIMENSION_PADDING,
+                    JigsawStructure.DEFAULT_LIQUID_SETTINGS
+            );
+        }
+
+        public MtsStructureBuilder maxDistanceFromCenter(int distance) {
+            if (distance < 1) {
+                ErrorMessageBuilder.infoAndThrow(this.getClass(), "Maximum distance from center must be greater than 0.");
+            }
+
+            this.maxDistanceFromCenter = distance;
+            return this;
         }
 
         public MtsStructureBuilder biomesCanSpawn(TagKey<Biome> biomesCanSpawn) {
@@ -147,6 +190,20 @@ public final class MtsStructures {
 
         public MtsStructureBuilder floorHeight() {
             this.floorHeight = -1;
+            this.isConstantHeight = true;
+            return this;
+        }
+
+        public MtsStructureBuilder floorHeight(int floorHeight) {
+            this.floorHeight = floorHeight;
+            this.isConstantHeight = true;
+            return this;
+        }
+
+        public MtsStructureBuilder floorHeight(int inclusiveMin, int inclusiveMax) {
+            this.inclusiveMin = inclusiveMin;
+            this.inclusiveMax = inclusiveMax;
+            this.isConstantHeight = false;
             return this;
         }
 

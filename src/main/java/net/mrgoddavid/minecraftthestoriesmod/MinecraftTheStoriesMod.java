@@ -5,6 +5,8 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.mrgoddavid.minecraftthestoriesmod.advancement_trigger.MtsAdvancementTriggers;
 import net.mrgoddavid.minecraftthestoriesmod.block.MtsBlocks;
+import net.mrgoddavid.minecraftthestoriesmod.datagen.loot.MtsLootConditions;
+import net.mrgoddavid.minecraftthestoriesmod.datagen.loot.MtsLootTables;
 import net.mrgoddavid.minecraftthestoriesmod.registries.MtsScreenTextures;
 import net.mrgoddavid.minecraftthestoriesmod.registries.MtsBlockEntities;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.geometry.MtsParticlePatterns;
@@ -23,7 +25,7 @@ import net.mrgoddavid.minecraftthestoriesmod.gui.hud.MtsHud;
 import net.mrgoddavid.minecraftthestoriesmod.registries.MtsWidgetTextures;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItemModelTemplates;
 import net.mrgoddavid.minecraftthestoriesmod.item.MtsItems;
-import net.mrgoddavid.minecraftthestoriesmod.loot.MtsLootTableModifiers;
+import net.mrgoddavid.minecraftthestoriesmod.datagen.loot.MtsLootTableModifiers;
 import net.mrgoddavid.minecraftthestoriesmod.networking.MtsPackets;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticleTypes;
 import net.mrgoddavid.minecraftthestoriesmod.client.particle.MtsParticles;
@@ -107,6 +109,7 @@ public class MinecraftTheStoriesMod implements ModInitializer, TerraBlenderApi {
         MtsDamageTypes.register();
         MtsMobEffects.register();
 
+        MtsLootConditions.register();
         LootTableEvents.REPLACE.register(MtsLootTableModifiers::replaceLootTables);
         LootTableEvents.MODIFY.register(MtsLootTableModifiers::modifyLootTables);
 

@@ -16,6 +16,7 @@ public final class MtsStructureKeys {
 
     public static final ResourceKey<Structure> ABANDONED_HAY_WAGON = register("abandoned_hay_wagon");
     public static final ResourceKey<Structure> TEST_BEACONS = register("test_beacons");
+    public static final ResourceKey<Structure> HEROBRINE_GREAT_DUNGEON = register("hdg_room");
 
     private static ResourceKey<Structure> register(String name) {
         return ResourceKey.create(Registries.STRUCTURE, Constants.modId(name));

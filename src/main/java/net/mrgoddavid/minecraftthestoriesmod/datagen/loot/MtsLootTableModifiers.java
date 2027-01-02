@@ -1,4 +1,4 @@
-package net.mrgoddavid.minecraftthestoriesmod.loot;
+package net.mrgoddavid.minecraftthestoriesmod.datagen.loot;
 
 import net.fabricmc.fabric.api.loot.v3.FabricLootTableBuilder;
 import net.fabricmc.fabric.api.loot.v3.LootTableSource;

@@ -1,5 +1,6 @@
 package net.mrgoddavid.minecraftthestoriesmod.world.worldgen.structure;
 
+import com.mojang.datafixers.types.Func;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -22,6 +23,17 @@ public final class MtsStructureSets {
     public static void bootstrap(BootstrapContext<StructureSet> context) {
         register(context, MtsStructureSetKeys.ABANDONED_HAY_KEY, MtsStructureKeys.ABANDONED_HAY_WAGON, abandonedHayWagon(context));
         register(context, MtsStructureSetKeys.TEST_BEACONS, MtsStructureKeys.TEST_BEACONS, testBeacons(context));
+        register(context, MtsStructureSetKeys.HEROBRINE_GREAT_DUNGEON, MtsStructureKeys.HEROBRINE_GREAT_DUNGEON, herobrineGreatDungeon(context));
+    }
+
+    private static Function<ResourceKey<Structure>, StructureSet> herobrineGreatDungeon(BootstrapContext<StructureSet> context) {
+        return structureKey -> new MtsStructureSetBuilder(context)
+                .structureKey(structureKey)
+                .spacing(32)
+                .separation(16)
+                .randomSpreadType(RandomSpreadType.LINEAR)
+                .salt(123445)
+                .build();
     }
 
     private static Function<ResourceKey<Structure>, StructureSet> testBeacons(BootstrapContext<StructureSet> context) {

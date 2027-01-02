@@ -241,3 +241,4 @@ hdg_room
 Commands
 //set stone,infested_stone,cobblestone,stone_bricks,infested_stone_bricks,mossy_stone_bricks,cracked_stone_bricks,cobblestone,infested_cobblestone
 //set waxed_copper_grate,waxed_exposed_copper_grate,waxed_weathered_copper_grate,oxidized_copper_grate
+//set cobblestone_wall,mossy_cobblestone_wall,stone_brick_wall

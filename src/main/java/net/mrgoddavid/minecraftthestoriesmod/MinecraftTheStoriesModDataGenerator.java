@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.*;
+import net.mrgoddavid.minecraftthestoriesmod.datagen.loot.MtsLootTableProvider;
 import net.mrgoddavid.minecraftthestoriesmod.world.worldgen.MtsWorldGenBootstrapper;
 import net.mrgoddavid.minecraftthestoriesmod.datagen.MtsWorldGenProvider;
 import net.mrgoddavid.minecraftthestoriesmod.utils.mod.Constants;
@@ -40,6 +41,7 @@ public class MinecraftTheStoriesModDataGenerator implements DataGeneratorEntrypo
         pack.addProvider(MtsWorldGenProvider::new);
         pack.addProvider(MtsBiomeTagKeysProvider::new);
         pack.addProvider(MtsSoundsProvider::new);
+        pack.addProvider(MtsLootTableProvider::new);
     }
 
     @Override
